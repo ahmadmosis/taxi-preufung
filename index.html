@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxi-Prüfung Lernapp</title>
+<meta name="theme-color" content="#17150f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, focused study companion – a tool that opens mid-use
+   IDEA: the taxi roof sign + the IHK answer sheet: black/yellow sign band, ivory paper (RAL 1015)
+   PICTURE: the working thing itself – progress ring + subject list at the top
+   COLOUR and TYPE: taxi yellow #f7c81e, sign black #17150f, ivory #f4ecd6; Archivo headings, Inter body, Noto Kufi Arabic for AR
+   LAYOUT: sticky sign bar, one calm column up to 860px, cards stack on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4ecd6,#14120c);--paper:light-dark(#fffaf0,#1f1c14);--ink:light-dark(#17150f,#f3ecd8);
+--mute:light-dark(#6b6352,#b4aa92);--line:light-dark(#e2d6b6,#3a3426);--y:#f7c81e;--blk:#17150f;
+--ok:light-dark(#1d7a46,#5fd08f);--okbg:light-dark(#e3f4e8,#173222);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fbe4e1,#3a1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,44px);font-weight:800}h2{font-size:24px;font-weight:700}h3{font-size:18px;font-weight:700}
+.ar{direction:rtl;text-align:right;font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.9;white-space:pre-line}
+.top{position:sticky;top:0;z-index:5;background:var(--blk);color:#fff;border-bottom:4px solid var(--y)}
+.top .in{max-width:860px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.sign{background:var(--y);color:var(--blk);font:800 15px Archivo,sans-serif;padding:4px 10px;border-radius:4px;letter-spacing:.04em}
+.top a{color:#fff;text-decoration:none}.top .sp{flex:1}
+.top button{background:none;border:1px solid #555;color:#fff;border-radius:999px;padding:6px 12px;font:600 14px Inter;min-height:36px;cursor:pointer}
+main{max-width:860px;margin:auto;padding:20px 16px 80px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:center;background:var(--blk);color:#fff;border-radius:18px;padding:22px;margin-bottom:22px}
+.hero p{color:#d9cfb5;margin:.2em 0}.hero .ar{color:#f3e7c4;font-size:15px}
+.ring{width:150px;height:150px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:12px;border:2px solid var(--blk);background:var(--y);color:var(--blk);font:700 15px Archivo,sans-serif;cursor:pointer;text-decoration:none}
+.b.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.hero .b.o{color:#fff;border-color:#5a523f}
+.b:focus-visible,button:focus-visible,label:focus-within{outline:3px solid var(--y);outline-offset:2px}
+.list{display:grid;gap:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.subj{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;color:inherit}
+.num{width:44px;height:44px;border-radius:10px;background:var(--y);color:var(--blk);display:grid;place-items:center;font:800 18px Archivo}
+.subj small{display:block;color:var(--mute);font-size:13px}
+.subj .arname{display:block;font-family:"Noto Kufi Arabic",sans-serif;font-size:13px;color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px;width:90px}.bar i{display:block;height:100%;background:var(--ok)}
+.pct{font:700 14px Archivo;text-align:right;white-space:nowrap}
+.tabs{display:flex;gap:6px;margin:10px 0 16px;flex-wrap:wrap}
+.tabs button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px Inter;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blk);color:var(--y);border-color:var(--blk)}
+.sec{margin-bottom:14px}.sec h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec h3 span{font-family:"Noto Kufi Arabic",sans-serif;font-weight:600;font-size:15px;color:var(--mute)}
+.sec ul{margin:.4em 0 0;padding-inline-start:1.2em}.sec li{margin:.25em 0}
+.expl{margin-top:12px;padding:12px 14px;border-radius:10px;background:light-dark(#fbf3d9,#29241a);border-inline-end:4px solid var(--y)}
+.crumb{color:var(--mute);font-size:14px;margin-bottom:6px}.crumb a{color:inherit}
+.q{font:700 19px/1.35 Archivo,sans-serif;margin:6px 0 4px}
+.hint{color:var(--mute);font-size:13px;margin-bottom:12px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:8px 0;border:2px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;min-height:48px}
+.opt input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blk);flex:none}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px}.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb b{display:block;margin-bottom:4px}
+.prog{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:4px}
+.pbar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}.pbar i{display:block;height:100%;background:var(--y)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+input[type=text]{font:600 18px Inter;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-height:48px;width:200px}
+.steps{margin:.4em 0 0;padding-inline-start:1.3em}.steps li{margin:.3em 0;font-variant-numeric:tabular-nums}
+.big{font:800 clamp(40px,10vw,64px) Archivo;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px Inter;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--y);color:var(--blk);border-color:var(--blk)}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.ring{width:120px;height:120px;justify-self:start}.bar{width:60px}}
+@media(prefers-reduced-motion:no-preference){.pbar i,.bar i{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a href="#home" class="sign">TAXI</a><a href="#home"><b>Unternehmerprüfung</b></a><span class="sp"></span><button id="langBtn" type="button">DE + عربي</button></div></header>
+<main id="app"><p>Lädt …</p></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$('#app');
+let D=[];
+const store={get(k,d){try{const v=localStorage.getItem('tp_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('tp_'+k,JSON.stringify(v))}catch(e){}}};
+let stats=store.get('stats',{}); // {qid:{r:n,w:n}}
+let lang=store.get('lang','both'); // both|de|ar
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(n,d=2)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
+const rnd=(a,b,s=1)=>a+s*Math.floor(Math.random()*((b-a)/s+1));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const langLabel={both:'DE + عربي',de:'Nur DE',ar:'عربي فقط'};
+$('#langBtn').textContent=langLabel[lang];
+$('#langBtn').onclick=()=>{lang={both:'de',de:'ar',ar:'both'}[lang];store.set('lang',lang);$('#langBtn').textContent=langLabel[lang];route()};
+const qid=(s,i)=>s+'#'+i;
+function subjStats(s){const n=s.quiz.length;let done=0,right=0;s.quiz.forEach((q,i)=>{const t=stats[qid(s.id,i)];if(t){done++;if(t.last)right++}});return{n,done,right,pct:n?Math.round(right/n*100):0}}
+function ring(p){const c=2*Math.PI*52;return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${p}% richtig"><circle cx="60" cy="60" r="52" fill="none" stroke="#3a3426" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#f7c81e" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" fill="#fff" font-family="Archivo" font-weight="800" font-size="28">${p}%</text><text x="60" y="80" text-anchor="middle" fill="#d9cfb5" font-family="Inter" font-size="11">richtig</text></svg>`}
+
+function home(){
+  let tot=0,ok=0;D.forEach(s=>{const t=subjStats(s);tot+=t.n;ok+=t.right});
+  const p=tot?Math.round(ok/tot*100):0;
+  app.innerHTML=`<section class="hero"><div><h1>Fachkundeprüfung Taxi &amp; Mietwagen</h1>
+  <p>${D.length} Fächer · ${tot} Prüfungsfragen · unbegrenzte Rechenaufgaben</p>
+  <p class="ar">شرح بالألماني وبالعربي، وأسئلة على نمط امتحان IHK. ابدأ بمادة، أو جرّب امتحان تجريبي.</p>
+  <div class="btns"><a class="b" href="#exam">Prüfungssimulation</a><a class="b o" href="#calc">Rechentrainer</a><a class="b o" href="#wrong">Fehler wiederholen</a></div></div>${ring(p)}</section>
+  <h2>Fächer</h2><div class="list">${D.map((s,i)=>{const t=subjStats(s);return `<a class="card subj" href="#s-${s.id}"><span class="num">${i+1}</span><span><b>${esc(s.de)}</b><span class="arname">${esc(s.ar)}</span><small>${s.sections.length} Kapitel · ${t.n} Fragen · ${t.done} bearbeitet</small></span><span class="pct">${t.pct}%<span class="bar"><i style="width:${t.pct}%"></i></span></span></a>`}).join('')}</div>
+  <p class="note">Erklärungen und Fragen sind eigene Formulierungen auf Basis der Lerninhalte; Stand Nov. 2026. Örtliche Taxiordnung und Tarif immer selbst prüfen.</p>`;
+}
+
+function subject(id){
+  const s=D.find(x=>x.id===id);if(!s)return home();
+  const t=subjStats(s);
+  app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › ${esc(s.de)}</div><h1>${esc(s.de)}</h1><p class="ar" style="margin:0">${esc(s.ar)}</p>
+  <div class="btns"><a class="b" href="#q-${s.id}">Quiz starten (${t.n} Fragen)</a>${s.id==='kostenrechnung'?'<a class="b o" href="#calc">Rechentrainer</a>':''}</div>
+  <div class="tabs" role="group" aria-label="Sprache">${['both','de','ar'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${lang===l}">${langLabel[l]}</button>`).join('')}</div>
+  ${s.sections.map((x,i)=>`<article class="card sec"><h3>${i+1}. ${esc(x.de)} <span>${esc(x.ar)}</span></h3>
+  ${lang!=='ar'?`<ul>${x.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+  ${lang!=='de'?`<div class="expl ar">${esc(x.exp)}</div>`:''}</article>`).join('')}
+  <div class="btns"><a class="b" href="#q-${s.id}">Weiter zum Quiz</a></div>`;
+  app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);$('#langBtn').textContent=langLabel[lang];subject(id)});
+  scrollTo(0,0);
+}
+
+// ---------- Quiz engine ----------
+let Q=null;
+function startQuiz(list,title,back){Q={list,i:0,score:0,title,back,answered:false};drawQ()}
+function drawQ(){
+  if(Q.i>=Q.list.length)return endQuiz();
+  const it=Q.list[Q.i],q=it.q;
+  const order=it.order||(it.order=shuffle(q.o.map((_,k)=>k)));
+  const multi=q.c.length>1;
+  app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › ${esc(Q.title)}</div>
+  <div class="prog"><span>Frage ${Q.i+1} / ${Q.list.length}</span><span>${Q.score} richtig</span></div><div class="pbar"><i style="width:${Q.i/Q.list.length*100}%"></i></div>
+  ${it.sname?`<div class="hint">${esc(it.sname)}</div>`:''}
+  <div class="q">${esc(q.q)}</div><div class="hint">${multi?'Mehrere Antworten richtig · أكتر من جواب صح':'Eine Antwort richtig · جواب واحد صح'}</div>
+  <form id="qf">${order.map(k=>`<label class="opt" data-k="${k}"><input type="${multi?'checkbox':'radio'}" name="a" value="${k}"><span>${esc(q.o[k])}</span></label>`).join('')}
+  <div id="fb"></div><div class="row"><button class="b" id="go" type="submit">Prüfen</button><a class="b o" href="${Q.back}">Beenden</a></div></form>`;
+  $('#qf').onsubmit=e=>{e.preventDefault();if(Q.answered){Q.i++;Q.answered=false;return drawQ()}
+    const sel=[...app.querySelectorAll('input:checked')].map(x=>+x.value);if(!sel.length)return;
+    const ok=sel.length===q.c.length&&sel.every(k=>q.c.includes(k));
+    app.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(q.c.includes(k))l.classList.add('right');else if(sel.includes(k))l.classList.add('wrong')});
+    const st=stats[it.id]||{r:0,w:0};ok?st.r++:st.w++;st.last=ok;stats[it.id]=st;store.set('stats',stats);
+    if(ok)Q.score++;
+    $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Richtig! ✓ صح':'Leider falsch ✗ غلط'}</b><div class="ar">${esc(q.ex)}</div></div>`;
+    Q.answered=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';$('#go').focus()};
+  scrollTo(0,0);
+}
+function endQuiz(){
+  const p=Math.round(Q.score/Q.list.length*100),pass=p>=50;
+  app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › ${esc(Q.title)}</div><h1>Ergebnis</h1><div class="big">${p}%</div>
+  <p>${Q.score} von ${Q.list.length} richtig.</p><p class="ar">${pass?'منيح! كمّل هيك، وارجع للأسئلة اللي غلطت فيها.':'لسا بدها تدريب. اقرأ الشرح مرة تانية وجرّب كمان مرة.'}</p>
+  <div class="row"><button class="b" id="again" type="button">Nochmal</button><a class="b o" href="#wrong">Fehler wiederholen</a><a class="b o" href="${Q.back}">Zurück</a></div>`;
+  $('#again').onclick=()=>{const l=shuffle(Q.list).map(x=>({...x,order:null}));startQuiz(l,Q.title,Q.back)};
+}
+function allItems(){const a=[];D.forEach(s=>s.quiz.forEach((q,i)=>a.push({q,id:qid(s.id,i),sname:s.de})));return a}
+function quizFor(id){const s=D.find(x=>x.id===id);if(!s)return home();startQuiz(shuffle(s.quiz.map((q,i)=>({q,id:qid(s.id,i)}))),s.de,'#s-'+id)}
+function exam(){
+  // like IHK: questions from all subjects, weighted, 40 questions
+  const total=D.reduce((a,s)=>a+s.quiz.length,0);const pick=[];D.forEach(s=>{const n=Math.max(2,Math.round(s.quiz.length/total*40));pick.push(...shuffle(s.quiz.map((q,i)=>({q,id:qid(s.id,i),sname:s.de}))).slice(0,n))});
+  startQuiz(shuffle(pick).slice(0,40),'Prüfungssimulation','#home');
+}
+function wrong(){const l=allItems().filter(x=>stats[x.id]&&stats[x.id].last===false);
+  if(!l.length){app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › Fehler</div><h1>Keine offenen Fehler</h1><p class="ar">ما في أسئلة غلطت فيها لهلّق. حل أسئلة أول، والغلط بيتجمّع هون.</p><div class="row"><a class="b" href="#exam">Prüfungssimulation</a></div>`;return}
+  startQuiz(shuffle(l),'Fehler wiederholen','#home')}
+
+// ---------- Rechentrainer ----------
+const G={
+reifen(){const p=rnd(90,180,5),L=rnd(40000,90000,5000),t=p*4,v=t/L*100;return{t:'Reifenkosten',ar:'تكلفة الدواليب',q:`Ein Reifen kostet ${fmt(p)} € netto. Ein Satz (4 Reifen) hält ${fmt(L,0)} km. Wie hoch sind die Reifenkosten pro km in Cent?`,a:r2(v),u:'Cent/km',s:[`${fmt(p)} € × 4 = ${fmt(t)} €`,`${fmt(t)} € ÷ ${fmt(L,0)} km = ${(t/L).toFixed(5).replace('.',',')} €/km`,`× 100 = ${fmt(v)} Cent/km`],x:'سعر 4 دواليب ÷ عدد الكيلومترات اللي بتعيشها = يورو لكل كم. اضرب بـ 100 لتحوّل لسنت.'}},
+ust(){const rate=Math.random()<.6?7:19,b=r2(rnd(1500,25000)/100),n=b/(1+rate/100),u=b-n;return{t:'Umsatzsteuer herausrechnen',ar:'استخراج الضريبة',q:`Der Fahrpreis beträgt ${fmt(b)} € brutto (${rate} % USt). Wie hoch ist die enthaltene Umsatzsteuer?`,a:r2(u),u:'€',s:[`Netto = ${fmt(b)} ÷ ${rate===7?'1,07':'1,19'} = ${fmt(n)} €`,`USt = ${fmt(b)} − ${fmt(n)} = ${fmt(u)} €`],x:`قسّم الإجمالي على ${rate===7?'1,07':'1,19'} بتطلع الصافي، والفرق هو الضريبة. ما بتحسب ${rate}% من الإجمالي مباشرة.`}},
+ausland(){const tk=rnd(60,500,5),ik=rnd(10,Math.min(tk-10,120),1),P=rnd(150,1200,5),rate=7,pk=P/tk,ia=pk*ik,u=ia/1.07*0.07;return{t:'Auslandsfahrt – Inlandsanteil',ar:'رحلة للخارج: الجزء الألماني',q:`Fahrt ins EU-Ausland: ${tk} km gesamt, davon ${ik} km im Inland. Vereinbarter Preis ${fmt(P)} € brutto. Wie viel Umsatzsteuer (7 %) fällt auf den Inlandsanteil an? (ungerundet weiterrechnen)`,a:r2(u),u:'€',s:[`Preis je km = ${fmt(P)} ÷ ${tk} = ${pk.toFixed(5).replace('.',',')} €`,`Inlandsanteil = ${pk.toFixed(5).replace('.',',')} × ${ik} = ${fmt(ia)} €`,`USt = ${fmt(ia)} ÷ 1,07 × 0,07 = ${fmt(u)} €`],x:'سعر الكيلو × كيلومترات ألمانيا = الجزء الألماني. منه بتستخرج الضريبة.'}},
+taxameter(){const last=r2(rnd(800,6000)/100),km=rnd(5,70),kp=r2(rnd(150,260,5)/100),min=rnd(0,40,5),wh=rnd(20,40,2),kv=km*kp,wv=wh/60*min,t=last+kv+wv;return{t:'Taxameter-Ausfall',ar:'تعطل العداد',q:`Der Taxameter fällt bei ${fmt(last)} € aus. Bis zum Ziel fahren Sie noch ${km} km (km-Preis ${fmt(kp)} €) und stehen ${min} Minuten im Stau (Wartezeit ${fmt(wh)} €/Std.). Fahrpreis gesamt?`,a:r2(t),u:'€',s:[`Kilometer: ${km} × ${fmt(kp)} = ${fmt(kv)} €`,`Wartezeit: ${fmt(wh)} ÷ 60 × ${min} = ${fmt(wv)} €`,`Gesamt: ${fmt(last)} + ${fmt(kv)} + ${fmt(wv)} = ${fmt(t)} €`],x:'آخر رقم عالعداد + الكيلومترات الباقية × سعر الكيلو + وقت الانتظار.'}},
+ausfall(){const d=rnd(250,330,5),U=rnd(60000,110000,100),km=rnd(50000,90000,1000),vk=r2(rnd(15,35)/100),t=rnd(3,12),un=U/1.07/d,kd=km/d*vk,per=r2(un)-r2(kd),tot=per*t;return{t:'Nutzungsausfall (Unfall)',ar:'تعويض توقف السيارة',q:`Ihr Taxi steht nach einem unverschuldeten Unfall ${t} Tage in der Werkstatt. Jahresumsatz ${fmt(U,0)} € inkl. 7 % USt, ${d} Einsatztage, ${fmt(km,0)} km/Jahr, km-abhängige Kosten ${fmt(vk)} €/km. Wie hoch ist der Anspruch an die Versicherung? (Zwischenergebnisse runden)`,a:r2(tot),u:'€',s:[`Netto-Umsatz/Tag: ${fmt(U,0)} ÷ 1,07 ÷ ${d} = ${fmt(un)} €`,`km/Tag: ${fmt(km,0)} ÷ ${d} = ${fmt(km/d)} km → × ${fmt(vk)} € = ${fmt(kd)} €`,`Schaden/Tag: ${fmt(un)} − ${fmt(kd)} = ${fmt(per)} €`,`× ${t} Tage = ${fmt(tot)} €`],x:'الدخل الصافي باليوم ناقص التكاليف المتغيرة اللي وفّرتها، ضرب أيام التوقف. التكاليف الثابتة ما بتنطرح.'}},
+kraftstoff(){const km=rnd(40000,110000,1000),l=r2(rnd(45,95)/10),p=r2(rnd(150,195)/100),lit=km*l/100,t=lit*p;return{t:'Kraftstoffkosten pro Jahr',ar:'تكلفة البنزين بالسنة',q:`Jahresfahrleistung ${fmt(km,0)} km, Verbrauch ${fmt(l,1)} l/100 km, Kraftstoffpreis ${fmt(p)} €/l. Kraftstoffkosten pro Jahr?`,a:r2(t),u:'€',s:[`Liter: ${fmt(km,0)} × ${fmt(l,1)} ÷ 100 = ${fmt(lit)} l`,`Kosten: ${fmt(lit)} × ${fmt(p)} = ${fmt(t)} €`],x:'الكيلومترات × الاستهلاك ÷ 100 = عدد اللترات، ضرب سعر اللتر.'}},
+fixtag(){const F=rnd(30000,60000,100),V=rnd(6000,16000,100),d=rnd(240,330,5),ft=F/d,mt=(F+V)/d,ask=Math.random()<.5;return{t:ask?'Fixkosten pro Einsatztag':'Täglicher Mindestumsatz',ar:ask?'التكاليف الثابتة باليوم':'أقل دخل لازم باليوم',q:`Fixkosten ${fmt(F,0)} €/Jahr, variable Kosten ${fmt(V,0)} €/Jahr, ${d} Einsatztage. ${ask?'Wie hoch sind die Fixkosten pro Einsatztag?':'Welcher tägliche Mindestumsatz (netto) deckt alle Kosten?'}`,a:r2(ask?ft:mt),u:'€',s:ask?[`${fmt(F,0)} ÷ ${d} = ${fmt(ft)} €`]:[`Gesamtkosten: ${fmt(F,0)} + ${fmt(V,0)} = ${fmt(F+V,0)} €`,`÷ ${d} Tage = ${fmt(mt)} €`],x:ask?'الثابت ÷ أيام الشغل.':'كل التكاليف (ثابت + متغير) ÷ أيام الشغل.'}},
+breakeven(){const F=rnd(30000,60000,500),e=r2(rnd(120,190)/100),v=r2(rnd(20,45)/100),db=e-v,km=Math.ceil(F/db-1e-9);return{t:'Gewinnschwelle (Break-even)',ar:'نقطة التعادل',q:`Fixkosten ${fmt(F,0)} €/Jahr, Nettoerlös ${fmt(e)} €/km, variable Kosten ${fmt(v)} €/km. Ab wie vielen ganzen km pro Jahr arbeitet der Betrieb kostendeckend?`,a:km,u:'km',dec:0,s:[`Deckungsbeitrag = ${fmt(e)} − ${fmt(v)} = ${fmt(db)} €/km`,`${fmt(F,0)} ÷ ${fmt(db)} = ${fmt(F/db)} km`,`aufrunden → ${fmt(km,0)} km`],x:'الإيراد بالكيلو ناقص المتغير = الهامش. الثابت ÷ الهامش = عدد الكيلومترات، وبتقرّب لفوق.'}},
+zinsen(){const K=rnd(2000,30000,500),p=r2(rnd(5,60)/10),t=rnd(20,360,1),z=K*p/100*t/360;return{t:'Zinsrechnung (30/360)',ar:'حساب الفائدة',q:`Kapital ${fmt(K,0)} €, Zinssatz ${fmt(p,1)} % p. a., Laufzeit ${t} Tage (Deutsche Zinsmethode). Wie hoch sind die Zinsen?`,a:r2(z),u:'€',s:[`Z = ${fmt(K,0)} × ${fmt(p,1)} ÷ 100 × ${t} ÷ 360`,`Z = ${fmt(z)} €`],x:'رأس المال × النسبة ÷ 100 × الأيام ÷ 360.'}},
+afa(){const AK=rnd(24000,52000,500),N=Math.random()<.7?6:5,m=rnd(1,12),y=AK/N,mo=13-m,f=y/12*mo,M=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];return{t:'Lineare AfA im Anschaffungsjahr',ar:'الإهلاك بسنة الشراء',q:`Ein Taxi kostet ${fmt(AK,0)} € netto, Nutzungsdauer ${N} Jahre. Kauf im ${M[m-1]}. Wie hoch ist die Abschreibung im ersten Jahr?`,a:r2(f),u:'€',s:[`Jahres-AfA: ${fmt(AK,0)} ÷ ${N} = ${fmt(y)} €`,`Monate ab ${M[m-1]}: ${mo}`,`${fmt(y)} ÷ 12 × ${mo} = ${fmt(f)} €`],x:'السعر ÷ سنين الاستخدام = إهلاك السنة. بسنة الشراء بتحسب بس الشهور من شهر الشراء لآخر السنة.'}},
+verkauf(){const AK=rnd(24000,48000,600),N=6,yrs=rnd(2,5),bw=AK-AK/N*yrs,vp=r2(bw+rnd(-3000,4000,100)),g=vp-bw;return{t:'Verkauf: Gewinn oder Verlust',ar:'بيع السيارة: ربح أو خسارة',q:`Ein Taxi (Anschaffung ${fmt(AK,0)} €, Nutzungsdauer 6 Jahre, lineare AfA) wird nach ${yrs} vollen Jahren für ${fmt(vp)} € netto verkauft. Wie hoch ist der Gewinn (negativ = Verlust)?`,a:r2(g),u:'€',s:[`AfA/Jahr: ${fmt(AK,0)} ÷ 6 = ${fmt(AK/6)} €`,`Buchwert: ${fmt(AK,0)} − ${yrs} × ${fmt(AK/6)} = ${fmt(bw)} €`,`${fmt(vp)} − ${fmt(bw)} = ${fmt(g)} €`],x:'القيمة الدفترية = سعر الشراء ناقص الإهلاك المتراكم. سعر البيع ناقص القيمة الدفترية = ربح (أو خسارة إذا سالب).'}},
+zuschlag(){const g=r2(rnd(5500,8500)/100),vw=rnd(5,10),ri=rnd(3,8),gw=rnd(3,8),km=rnd(15,80),z=g*(vw+ri+gw)/100,tot=g+z,c=tot/100*km;return{t:'Zuschlagskalkulation Festpreis',ar:'حساب سعر ثابت بالإضافات',q:`Grundkosten ${fmt(g)} € je 100 km. Zuschläge: Verwaltung ${vw} %, Risiko ${ri} %, Gewinn ${gw} % (jeweils auf die Grundkosten). Welcher Nettopreis ergibt sich für eine Fahrt von ${km} km?`,a:r2(c),u:'€',s:[`Zuschläge: ${fmt(g)} × ${vw+ri+gw} % = ${fmt(z)} €`,`Je 100 km: ${fmt(g)} + ${fmt(z)} = ${fmt(tot)} €`,`${km} km: ${fmt(tot)} ÷ 100 × ${km} = ${fmt(c)} €`],x:'الإضافات نسبة من التكاليف الأساسية. بتحسب التكلفة لكل 100 كم، وبعدين للمسافة المطلوبة.'}},
+lohn(){const b=rnd(2200,3600,10),sv=r2(rnd(195,215)/10),ag=b*sv/100,t=b+ag;return{t:'Lohnkosten des Arbeitgebers',ar:'كلفة الموظف على صاحب العمل',q:`Bruttolohn ${fmt(b,0)} €. Der Arbeitgeberanteil zur Sozialversicherung beträgt ${fmt(sv,1)} %. Wie hoch sind die monatlichen Lohnkosten (ohne BG/Umlagen)?`,a:r2(t),u:'€',s:[`AG-Anteil: ${fmt(b,0)} × ${fmt(sv,1)} % = ${fmt(ag)} €`,`Lohnkosten: ${fmt(b,0)} + ${fmt(ag)} = ${fmt(t)} €`],x:'الراتب الإجمالي + حصة صاحب العمل من الضمان = الكلفة الحقيقية عليك.'}}
+};
+const GN=Object.keys(G);let calcSel=store.get('calcSel',GN),cur=null;
+function calc(){
+  if(!calcSel.length)calcSel=GN;
+  const k=calcSel[Math.floor(Math.random()*calcSel.length)];cur=G[k]();cur.k=k;const dec=cur.dec??2;
+  app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › Rechentrainer</div><h1>Rechentrainer</h1>
+  <p class="ar" style="margin:0 0 10px">مسائل بأرقام جديدة كل مرة. اكتب الجواب بالأرقام (بفاصلة أو نقطة)، وبعدين شوف الحل خطوة بخطوة.</p>
+  <details class="card"><summary><b>Aufgabentypen wählen</b></summary><div class="chips" style="margin-top:10px">${GN.map(g=>`<button type="button" class="chip" data-g="${g}" aria-pressed="${calcSel.includes(g)}">${esc(G[g]().t)}</button>`).join('')}</div></details>
+  <article class="card" style="margin-top:14px"><h2>${esc(cur.t)} <span class="arname" style="font-size:15px;color:var(--mute);font-family:'Noto Kufi Arabic'">${esc(cur.ar)}</span></h2>
+  <p class="q" style="font-size:17px">${esc(cur.q)}</p>
+  <form id="cf"><div class="row" style="align-items:center"><input type="text" inputmode="decimal" id="ans" aria-label="Antwort" autocomplete="off"><b>${esc(cur.u)}</b></div>
+  <div id="cfb"></div><div class="row"><button class="b" type="submit" id="cgo">Prüfen</button><button class="b o" type="button" id="show">Lösung zeigen</button><button class="b o" type="button" id="next">Neue Aufgabe</button></div></form></article>`;
+  app.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const g=c.dataset.g;calcSel=calcSel.includes(g)?calcSel.filter(x=>x!==g):[...calcSel,g];store.set('calcSel',calcSel);c.setAttribute('aria-pressed',calcSel.includes(g))});
+  const sol=ok=>{$('#cfb').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:var(--paper);border:1px solid var(--line)':''}">${ok!=null?`<b>${ok?'Richtig! ✓ صح':'Nicht ganz ✗ مش مزبوط'}</b>`:''}<div>Lösung: <b>${fmt(cur.a,dec)} ${esc(cur.u)}</b></div><ol class="steps">${cur.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="ar" style="margin-top:8px">${esc(cur.x)}</div></div>`};
+  $('#cf').onsubmit=e=>{e.preventDefault();let v=$('#ans').value.trim().replace(/\s|€/g,'');if(!v)return;
+    if(/,\d{1,2}$/.test(v)||v.includes(','))v=v.replace(/\./g,'').replace(',','.');
+    const n=parseFloat(v);const ok=Math.abs(n-cur.a)<=(dec?0.011:0.5);
+    const st=stats['calc#'+cur.k]||{r:0,w:0};ok?st.r++:st.w++;stats['calc#'+cur.k]=st;store.set('stats',stats);sol(ok)};
+  $('#show').onclick=()=>sol(null);$('#next').onclick=calc;
+  scrollTo(0,0);
+}
+
+function route(){
+  const h=location.hash.slice(1)||'home';
+  if(h==='home')home();else if(h==='exam')exam();else if(h==='calc')calc();else if(h==='wrong')wrong();
+  else if(h.startsWith('s-'))subject(h.slice(2));else if(h.startsWith('q-'))quizFor(h.slice(2));else home();
+}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();route()}});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;route()}).catch(()=>{app.innerHTML='<p>Daten konnten nicht geladen werden.</p>'});
+}
+</script>
+</body>
+</html>
