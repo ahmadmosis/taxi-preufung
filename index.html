@@ -9,8 +9,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE: friendly, focused study companion – a tool that opens mid-use
    IDEA: the taxi roof sign + the IHK answer sheet: black/yellow sign band, ivory paper (RAL 1015)
@@ -97,8 +96,8 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const langLabel={both:'DE + عربي',de:'Nur DE',ar:'عربي فقط'};
 $('#langBtn').textContent=langLabel[lang];
 $('#langBtn').onclick=()=>{lang={both:'de',de:'ar',ar:'both'}[lang];store.set('lang',lang);$('#langBtn').textContent=langLabel[lang];route()};
-const qid=(s,i)=>s+'#'+i;
-function subjStats(s){const n=s.quiz.length;let done=0,right=0;s.quiz.forEach((q,i)=>{const t=stats[qid(s.id,i)];if(t){done++;if(t.last)right++}});return{n,done,right,pct:n?Math.round(right/n*100):0}}
+const qid=q=>q.id; // stable question id from data.json (e.g. pbefg-q001)
+function subjStats(s){const n=s.quiz.length;let done=0,right=0;s.quiz.forEach(q=>{const t=stats[qid(q)];if(t){done++;if(t.last)right++}});return{n,done,right,pct:n?Math.round(right/n*100):0}}
 function ring(p){const c=2*Math.PI*52;return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${p}% richtig"><circle cx="60" cy="60" r="52" fill="none" stroke="#3a3426" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#f7c81e" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" fill="#fff" font-family="Archivo" font-weight="800" font-size="28">${p}%</text><text x="60" y="80" text-anchor="middle" fill="#d9cfb5" font-family="Inter" font-size="11">richtig</text></svg>`}
 
 function home(){
@@ -157,11 +156,11 @@ function endQuiz(){
   <div class="row"><button class="b" id="again" type="button">Nochmal</button><a class="b o" href="#wrong">Fehler wiederholen</a><a class="b o" href="${Q.back}">Zurück</a></div>`;
   $('#again').onclick=()=>{const l=shuffle(Q.list).map(x=>({...x,order:null}));startQuiz(l,Q.title,Q.back)};
 }
-function allItems(){const a=[];D.forEach(s=>s.quiz.forEach((q,i)=>a.push({q,id:qid(s.id,i),sname:s.de})));return a}
-function quizFor(id){const s=D.find(x=>x.id===id);if(!s)return home();startQuiz(shuffle(s.quiz.map((q,i)=>({q,id:qid(s.id,i)}))),s.de,'#s-'+id)}
+function allItems(){const a=[];D.forEach(s=>s.quiz.forEach(q=>a.push({q,id:qid(q),sname:s.de})));return a}
+function quizFor(id){const s=D.find(x=>x.id===id);if(!s)return home();startQuiz(shuffle(s.quiz.map(q=>({q,id:qid(q)}))),s.de,'#s-'+id)}
 function exam(){
   // like IHK: questions from all subjects, weighted, 40 questions
-  const total=D.reduce((a,s)=>a+s.quiz.length,0);const pick=[];D.forEach(s=>{const n=Math.max(2,Math.round(s.quiz.length/total*40));pick.push(...shuffle(s.quiz.map((q,i)=>({q,id:qid(s.id,i),sname:s.de}))).slice(0,n))});
+  const total=D.reduce((a,s)=>a+s.quiz.length,0);const pick=[];D.forEach(s=>{const n=Math.max(2,Math.round(s.quiz.length/total*40));pick.push(...shuffle(s.quiz.map(q=>({q,id:qid(q),sname:s.de}))).slice(0,n))});
   startQuiz(shuffle(pick).slice(0,40),'Prüfungssimulation','#home');
 }
 function wrong(){const l=allItems().filter(x=>stats[x.id]&&stats[x.id].last===false);
@@ -205,6 +204,28 @@ function calc(){
   scrollTo(0,0);
 }
 
+// ---------- One-time migration: progress keys "subject#index" -> stable ids "subject-q001" ----------
+// Safe to run any number of times: it backs up the old stats once, never double-counts,
+// keeps keys it does not recognise (e.g. calc#...), and records a marker when done.
+function migrateProgressKeys(){
+  try{
+    const M=store.get('migrations',{});
+    if(M.qidV1)return;
+    const raw=localStorage.getItem('tp_stats');
+    if(raw&&localStorage.getItem('tp_stats_backup_v0')===null)localStorage.setItem('tp_stats_backup_v0',raw);
+    const old=raw?JSON.parse(raw):{};
+    const ids=new Set();D.forEach(s=>s.quiz.forEach(q=>ids.add(q.id)));
+    const out={};let moved=0;
+    Object.keys(old).forEach(k=>{
+      const m=/^([a-z]+)#(\d+)$/.exec(k);
+      const nk=m&&m[1]!=='calc'?m[1]+'-q'+String(+m[2]+1).padStart(3,'0'):null;
+      if(nk&&ids.has(nk)){if(!old[nk]&&!out[nk]){out[nk]=old[k];moved++}}
+      else if(!out[k])out[k]=old[k];
+    });
+    if(raw){localStorage.setItem('tp_stats',JSON.stringify(out));stats=out}
+    M.qidV1={at:new Date().toISOString(),moved};store.set('migrations',M);
+  }catch(e){/* never block the app; old data stays untouched in tp_stats_backup_v0 */}
+}
 function route(){
   const h=location.hash.slice(1)||'home';
   if(h==='home')home();else if(h==='exam')exam();else if(h==='calc')calc();else if(h==='wrong')wrong();
@@ -213,7 +234,7 @@ function route(){
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();route()}});
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;route()}).catch(()=>{app.innerHTML='<p>Daten konnten nicht geladen werden.</p>'});
+fetch('data.json').then(r=>r.json()).then(d=>{D=Array.isArray(d)?d:d.subjects;migrateProgressKeys();route()}).catch(()=>{app.innerHTML='<p>Daten konnten nicht geladen werden.</p>'});
 }
 </script>
 </body>
