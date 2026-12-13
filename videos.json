@@ -1,0 +1,355 @@
+{
+ "note": "Video-Katalog. src leer = Video kommt bald. Sprachen: de, ar, tr.",
+ "subjects": {
+  "pbefg": [
+   {
+    "k": "1-2",
+    "de": "Allgemeines und Verkehrsarten",
+    "ar": "أحكام عامة وأنواع النقل",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "3",
+    "de": "Genehmigung",
+    "ar": "الترخيص",
+    "src": {
+     "de": "videos/pbefg-k3-de.mp4",
+     "ar": "videos/pbefg-k3-ar.mp4",
+     "tr": ""
+    }
+   },
+   {
+    "k": "4",
+    "de": "Voraussetzungen",
+    "ar": "شروط الترخيص",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "5",
+    "de": "Genehmigungsurkunde",
+    "ar": "وثيقة الترخيص",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "6",
+    "de": "Pflichten Taxi und Mietwagen",
+    "ar": "واجبات التاكسي والميتفاغن",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "7",
+    "de": "Mobilitätsdaten",
+    "ar": "بيانات التنقل",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "8",
+    "de": "Datenschutz",
+    "ar": "حماية البيانات",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "9",
+    "de": "Betriebsleiter",
+    "ar": "مدير التشغيل",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   }
+  ],
+  "gewerberecht": [
+   {
+    "k": "1",
+    "de": "Unternehmer, Gewerbe, Kaufmann",
+    "ar": "صاحب العمل والمهنة والتاجر",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "2",
+    "de": "Rechtsformen und Haftung",
+    "ar": "الأشكال القانونية والمسؤولية",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "3",
+    "de": "Handelsregister und Firmenname",
+    "ar": "السجل التجاري واسم الشركة",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "4",
+    "de": "Verbände, Vereine, Genossenschaft",
+    "ar": "الاتحادات والجمعيات والتعاونيات",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "5",
+    "de": "Taxizentrale und Funk",
+    "ar": "مركز التاكسي والاتصال",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "6",
+    "de": "Verträge und Unternehmensverkauf",
+    "ar": "العقود وبيع الشركة",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   }
+  ],
+  "arbeitsrecht": [
+   {
+    "k": "1",
+    "de": "Grundlagen, Betriebsrat, Arbeitsgericht",
+    "ar": "الأساسيات ومجلس العمال ومحكمة العمل",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "2",
+    "de": "Arbeitsvertrag, Urlaub, Probezeit, Befristung",
+    "ar": "عقد العمل والإجازة وفترة التجربة",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "3",
+    "de": "Kündigung",
+    "ar": "إنهاء العقد",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "4",
+    "de": "Arbeitszeit und Pausen",
+    "ar": "ساعات العمل والاستراحات",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "5",
+    "de": "Einstellung, Lohnsteuer, Minijob",
+    "ar": "التوظيف وضريبة الأجور والميني جوب",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "6",
+    "de": "Sozialversicherung",
+    "ar": "التأمينات الاجتماعية",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "7",
+    "de": "BG Verkehr, Umlagen, Krankheit, Mutterschutz",
+    "ar": "BG والمرض وحماية الأمومة",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   }
+  ],
+  "kaufmaennisch": [
+   {
+    "k": "1",
+    "de": "Buchführungspflicht und Grundsätze",
+    "ar": "واجب المحاسبة ومبادئها",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "2",
+    "de": "Kassenbuch, Journal, GuV, Bilanz",
+    "ar": "دفتر الصندوق والميزانية",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "3",
+    "de": "Abschreibung (AfA)",
+    "ar": "الإهلاك",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "4",
+    "de": "Betriebsfahrzeug, Privatnutzung, Leasing",
+    "ar": "سيارة الشركة والاستخدام الخاص والليزنغ",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "5",
+    "de": "Steuerarten",
+    "ar": "أنواع الضرائب",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "6",
+    "de": "Umsatzsteuer 7 oder 19 Prozent",
+    "ar": "ضريبة المبيعات 7 أو 19 بالمية",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "7",
+    "de": "Quittung, Rechnung, E-Rechnung",
+    "ar": "الإيصال والفاتورة",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "8",
+    "de": "Zahlungsverkehr, Kredite, Sicherheiten",
+    "ar": "الدفع والقروض والضمانات",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "9",
+    "de": "Mahnung, Verjährung, Geschäftsfähigkeit, Insolvenz",
+    "ar": "الإنذار والتقادم والإفلاس",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   }
+  ],
+  "kostenrechnung": [
+   {
+    "k": "1",
+    "de": "Grundregeln für die Prüfung",
+    "ar": "قواعد أساسية للامتحان",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "2",
+    "de": "Umsatzsteuer herausrechnen",
+    "ar": "استخراج الضريبة",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "3",
+    "de": "Fixe und variable Kosten",
+    "ar": "التكاليف الثابتة والمتغيرة",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "4",
+    "de": "Nutzungsausfall nach Unfall",
+    "ar": "تعويض توقف السيارة بعد حادث",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   }
+  ]
+ }
+}

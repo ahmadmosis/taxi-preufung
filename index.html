@@ -3,83 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taxi-Prüfung Lernapp</title>
-<meta name="theme-color" content="#17150f">
+<title>Taxameter Akademie – Fachkunde Taxi &amp; Mietwagen</title>
+<meta name="theme-color" content="#23246B">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-/* VOICE: friendly, focused study companion – a tool that opens mid-use
-   IDEA: the taxi roof sign + the IHK answer sheet: black/yellow sign band, ivory paper (RAL 1015)
-   PICTURE: the working thing itself – progress ring + subject list at the top
-   COLOUR and TYPE: taxi yellow #f7c81e, sign black #17150f, ivory #f4ecd6; Archivo headings, Inter body, Noto Kufi Arabic for AR
-   LAYOUT: sticky sign bar, one calm column up to 860px, cards stack on phones */
-:root{color-scheme:light dark;
---bg:light-dark(#f4ecd6,#14120c);--paper:light-dark(#fffaf0,#1f1c14);--ink:light-dark(#17150f,#f3ecd8);
---mute:light-dark(#6b6352,#b4aa92);--line:light-dark(#e2d6b6,#3a3426);--y:#f7c81e;--blk:#17150f;
---ok:light-dark(#1d7a46,#5fd08f);--okbg:light-dark(#e3f4e8,#173222);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fbe4e1,#3a1a17)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* DESIGN v1 (approved 13.12.2026): soft 3D tiles, deep navy + indigo / teal / coral / violet accents on a cool light ground.
+   Big targets (>=44px), every action = icon + German word + Arabic helper. Brand name lives in BRAND (one place). */
+:root{color-scheme:light;
+--bg:#EEF0FA;--card:#FFFFFF;--ink:#1B1D3A;--mute:#5B5F7E;--navy:#23246B;--navy2:#C9CBF2;--line:#D9DCF2;--track:#E3E5F6;
+--indigo:#4F46E5;--teal:#0E9F8A;--teal2:#14B8A6;--coral:#F26B3A;--violet:#7C4DDB;
+--ok:#0B6E61;--okbg:#E6F7F4;--bad:#B42318;--badbg:#FDECEA;--y:#14B8A6;--blk:#23246B;--paper:#FFFFFF}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
-h1{font-size:clamp(28px,6vw,44px);font-weight:800}h2{font-size:24px;font-weight:700}h3{font-size:18px;font-weight:700}
-.ar{direction:rtl;text-align:right;font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.9;white-space:pre-line}
-.top{position:sticky;top:0;z-index:5;background:var(--blk);color:#fff;border-bottom:4px solid var(--y)}
-.top .in{max-width:860px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
-.sign{background:var(--y);color:var(--blk);font:800 15px Archivo,sans-serif;padding:4px 10px;border-radius:4px;letter-spacing:.04em}
-.top a{color:#fff;text-decoration:none}.top .sp{flex:1}
-.top button{background:none;border:1px solid #555;color:#fff;border-radius:999px;padding:6px 12px;font:600 14px Inter;min-height:36px;cursor:pointer}
-main{max-width:860px;margin:auto;padding:20px 16px 80px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:center;background:var(--blk);color:#fff;border-radius:18px;padding:22px;margin-bottom:22px}
-.hero p{color:#d9cfb5;margin:.2em 0}.hero .ar{color:#f3e7c4;font-size:15px}
-.ring{width:150px;height:150px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:12px;border:2px solid var(--blk);background:var(--y);color:var(--blk);font:700 15px Archivo,sans-serif;cursor:pointer;text-decoration:none}
-.b.o{background:transparent;color:var(--ink);border-color:var(--line)}
-.hero .b.o{color:#fff;border-color:#5a523f}
-.b:focus-visible,button:focus-visible,label:focus-within{outline:3px solid var(--y);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em;text-wrap:balance;font-weight:800}
+h1,h2,h3,b{hyphens:auto;overflow-wrap:break-word}
+h1{font-size:clamp(24px,5.5vw,32px)}h2{font-size:20px}h3{font-size:17px}
+a{color:inherit}
+.ar{direction:rtl;text-align:right;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.85;white-space:pre-line}
+.ari{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;direction:rtl;unicode-bidi:isolate}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(35,36,107,.25)}
+.top .in{max-width:720px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--teal2);color:#0B2F2B;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 4px 10px rgba(20,184,166,.45);text-decoration:none;flex:none}
+.brand{display:flex;flex-direction:column;text-decoration:none;color:#fff;flex:1}
+.brand b{font-size:16px;letter-spacing:.01em}.brand small{font-size:12px;color:var(--navy2)}
+.top button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:700 13px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+main{max-width:720px;margin:auto;padding:18px 16px 120px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 5px 0 var(--line),0 10px 18px rgba(35,36,107,.06)}
 .list{display:grid;gap:10px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.subj{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;color:inherit}
-.num{width:44px;height:44px;border-radius:10px;background:var(--y);color:var(--blk);display:grid;place-items:center;font:800 18px Archivo}
-.subj small{display:block;color:var(--mute);font-size:13px}
-.subj .arname{display:block;font-family:"Noto Kufi Arabic",sans-serif;font-size:13px;color:var(--mute)}
-.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px;width:90px}.bar i{display:block;height:100%;background:var(--ok)}
-.pct{font:700 14px Archivo;text-align:right;white-space:nowrap}
-.tabs{display:flex;gap:6px;margin:10px 0 16px;flex-wrap:wrap}
-.tabs button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px Inter;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--blk);color:var(--y);border-color:var(--blk)}
-.sec{margin-bottom:14px}.sec h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.sec h3 span{font-family:"Noto Kufi Arabic",sans-serif;font-weight:600;font-size:15px;color:var(--mute)}
-.sec ul{margin:.4em 0 0;padding-inline-start:1.2em}.sec li{margin:.25em 0}
-.expl{margin-top:12px;padding:12px 14px;border-radius:10px;background:light-dark(#fbf3d9,#29241a);border-inline-end:4px solid var(--y)}
-.crumb{color:var(--mute);font-size:14px;margin-bottom:6px}.crumb a{color:inherit}
-.q{font:700 19px/1.35 Archivo,sans-serif;margin:6px 0 4px}
-.hint{color:var(--mute);font-size:13px;margin-bottom:12px}
-.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:8px 0;border:2px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;min-height:48px}
-.opt input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blk);flex:none}
-.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
-.fb{margin-top:12px;padding:12px 14px;border-radius:10px}.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
-.fb b{display:block;margin-bottom:4px}
-.prog{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:4px}
-.pbar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}.pbar i{display:block;height:100%;background:var(--y)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-input[type=text]{font:600 18px Inter;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-height:48px;width:200px}
+.crumb{color:var(--mute);font-size:14px;margin-bottom:8px}.crumb a{color:inherit;font-weight:700;text-decoration:none}
+/* home */
+.hello{background:var(--navy);color:#fff;border-radius:24px;padding:20px;margin:-4px 0 18px;box-shadow:0 10px 24px rgba(35,36,107,.28)}
+.hello h1{font-size:24px;margin:0}.hello .ari{color:var(--navy2);font-size:14px;display:block;margin:2px 0 14px}
+.cont{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px;text-decoration:none;box-shadow:0 6px 0 #C5C8EC}
+.cont .k{font-size:12px;font-weight:800;color:var(--ok);text-transform:uppercase;letter-spacing:.06em}
+.cont>span:nth-child(2){flex:1}.cont b{display:block;font-size:16px}.cont small{color:var(--mute);font-size:13px}
+.go{width:44px;height:44px;border-radius:14px;background:var(--teal);display:grid;place-items:center;flex:none;margin-inline-start:auto;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{background:#fff;border-radius:22px;padding:16px;min-height:150px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);box-shadow:0 6px 0 var(--line),0 12px 20px rgba(35,36,107,.10);transition:transform .12s}
+.tile:active{transform:translateY(3px);box-shadow:0 3px 0 var(--line)}
+.tile b{font-size:18px}.tile .ari{font-size:13px;color:var(--mute)}
+.ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.25)}
+.ic{color:#fff}.ic svg{width:28px;height:28px}
+.c0{background:var(--indigo)}.c1{background:var(--teal)}.c2{background:var(--coral)}.c3{background:var(--violet)}
+.ring{width:58px;height:58px;flex:none}
+.small-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+/* subject rows */
+.subj{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:10px 12px;border-radius:18px}
+.num{width:44px;height:44px;border-radius:13px;color:#fff;display:grid;place-items:center;font-weight:800;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.25)}
+.subj .t{flex:1;display:flex;flex-direction:column}.subj .t b{font-size:15px}
+.subj .ari,.subj small{font-size:12px;color:var(--mute)}
+.pct{font-weight:800;font-size:13px;text-align:end;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.bar{height:6px;background:var(--track);border-radius:6px;overflow:hidden;width:56px}.bar i{display:block;height:100%;background:var(--teal)}
+/* subject page */
+.shead{color:#fff;border-radius:24px;padding:18px;margin-bottom:16px;box-shadow:0 10px 24px rgba(35,36,107,.25)}
+.shead h1{margin:0}.shead .ari{color:rgba(255,255,255,.85);display:block}
+.shead .crumb{color:rgba(255,255,255,.8)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#DDE0F3;border-radius:16px;padding:5px;margin:0 0 16px}
+.seg button,.seg a{min-height:46px;border-radius:12px;border:0;background:transparent;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--mute);cursor:pointer;display:grid;place-items:center;text-decoration:none}
+.seg [aria-pressed=true],.seg [aria-current=page]{background:#fff;color:var(--ink);box-shadow:0 3px 0 #C5C8EC}
+.sec{margin-bottom:12px}.sec h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec h3 span{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:15px;color:var(--mute)}
+.sec ul{margin:.4em 0 0;padding-inline-start:1.2em}.sec li{margin:.3em 0}
+.expl{margin-top:12px;padding:12px 14px;border-radius:14px;background:#EEEDFF}
+/* buttons */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 18px;border-radius:16px;border:0;background:var(--teal);color:#fff;font:800 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 6px 12px rgba(14,159,138,.25)}
+.b.o{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.b.i{background:var(--indigo);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 6px 12px rgba(79,70,229,.25)}
+.b.co{background:var(--coral);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 6px 12px rgba(242,107,58,.3)}
+.b:focus-visible,button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--indigo);outline-offset:2px}
+.btns,.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+/* videos */
+.vrow{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.vrow .play{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:#FFF1EB;color:#B8431A}
+.vrow.off{opacity:.55}
+.vrow .t{flex:1}.vrow small{color:var(--mute);font-size:12px}
+.player{border-radius:22px;overflow:hidden;background:#1E1F55;box-shadow:0 8px 0 #C5C8EC,0 16px 28px rgba(35,36,107,.25)}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.soon{aspect-ratio:16/9;display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.langs button{min-height:62px;border-radius:16px;border:2px solid #fff;background:#fff;color:var(--ink);font:800 15px "Plus Jakarta Sans",sans-serif;box-shadow:0 4px 0 var(--line);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.langs button small{font-size:11px;font-weight:600;opacity:.8}
+.langs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.langs button:disabled{opacity:.45;cursor:default}
+/* quiz + calc (same markup as before, new look) */
+.q{font-weight:800;font-size:19px;line-height:1.35;margin:6px 0 4px}
+.qcard{background:var(--navy);color:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 0 #C5C8EC;margin-bottom:6px}
+.qcard .hint{color:var(--navy2)}
+.hint{color:var(--mute);font-size:13px;margin-bottom:8px}
+.opt{display:flex;gap:12px;align-items:center;padding:12px 14px;margin:10px 0;border:3px solid #fff;border-radius:18px;background:#fff;cursor:pointer;min-height:60px;box-shadow:0 4px 0 var(--line);font-weight:600}
+.opt input{width:22px;height:22px;margin:0;accent-color:var(--indigo);flex:none}
+.opt:has(input:checked){border-color:var(--indigo)}
+.opt.right{border-color:var(--teal);background:var(--okbg)}.opt.wrong{border-color:#D23C2C;background:var(--badbg)}
+.fb{margin-top:12px;padding:14px 16px;border-radius:18px}.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb b{display:block;margin-bottom:4px}.fb.ok>b{color:var(--ok)}.fb.no>b{color:var(--bad)}
+.prog{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700;margin-bottom:6px}
+.pbar{height:10px;background:#DDE0F3;border-radius:10px;overflow:hidden;margin-bottom:14px}.pbar i{display:block;height:100%;background:var(--teal);border-radius:10px}
+input[type=text]{font:700 18px "Plus Jakarta Sans",sans-serif;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:54px;width:220px}
 .steps{margin:.4em 0 0;padding-inline-start:1.3em}.steps li{margin:.3em 0;font-variant-numeric:tabular-nums}
-.big{font:800 clamp(40px,10vw,64px) Archivo;color:var(--ink)}
+.big{font-weight:800;font-size:clamp(44px,12vw,64px);color:var(--navy)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px Inter;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--y);color:var(--blk);border-color:var(--blk)}
+.chip{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid #fff;background:#fff;color:var(--ink);font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.chip[aria-pressed=true]{background:var(--violet);color:#fff;border-color:var(--violet)}
+details.card summary{cursor:pointer;min-height:28px}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
-@media(max-width:600px){.hero{grid-template-columns:1fr}.ring{width:120px;height:120px;justify-self:start}.bar{width:60px}}
+/* about */
+.founder{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.photo{width:140px;height:140px;border-radius:36px;background:var(--indigo);color:#fff;display:grid;place-items:center;font-size:48px;font-weight:800;box-shadow:inset 0 -8px 0 rgba(0,0,0,.2),0 14px 28px rgba(79,70,229,.35);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:0 10px max(10px,env(safe-area-inset-bottom))}
+.nav .in{max-width:560px;margin:auto;background:#fff;border-radius:24px;padding:7px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;box-shadow:0 10px 26px rgba(35,36,107,.18)}
+.nav a{min-height:56px;border-radius:18px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:700;text-decoration:none}
+.nav a svg{width:22px;height:22px}
+.nav a[aria-current=page]{background:var(--navy);color:#fff}
 @media(prefers-reduced-motion:no-preference){.pbar i,.bar i{transition:width .4s}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><a href="#home" class="sign">TAXI</a><a href="#home"><b>Unternehmerprüfung</b></a><span class="sp"></span><button id="langBtn" type="button">DE + عربي</button></div></header>
+<header class="top"><div class="in"><a href="#home" class="logo" id="logo" aria-label="Start">T</a><a href="#home" class="brand"><b id="bname">Taxameter Akademie</b><small id="btag">Taxi &amp; Mietwagen · Fachkunde</small></a><button id="langBtn" type="button">DE + عربي</button></div></header>
 <main id="app"><p>Lädt …</p></main>
+<nav class="nav" aria-label="Hauptmenü"><div class="in" id="nav"></div></nav>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -97,31 +144,95 @@ const langLabel={both:'DE + عربي',de:'Nur DE',ar:'عربي فقط'};
 $('#langBtn').textContent=langLabel[lang];
 $('#langBtn').onclick=()=>{lang={both:'de',de:'ar',ar:'both'}[lang];store.set('lang',lang);$('#langBtn').textContent=langLabel[lang];route()};
 const qid=q=>q.id; // stable question id from data.json (e.g. pbefg-q001)
+// ---------- Brand (name still open: change it here only) ----------
+const BRAND={name:'Taxameter Akademie',letter:'T',tag:'Taxi & Mietwagen · Fachkunde'};
+$('#bname').textContent=BRAND.name;$('#btag').textContent=BRAND.tag;$('#logo').textContent=BRAND.letter;
+let V={subjects:{}}; // video catalog (videos.json)
+const COL=['c0','c1','c2','c3'],HEX=['#4F46E5','#0E9F8A','#F26B3A','#7C4DDB'];
+const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={
+ home:svg('<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+ book:svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>'),
+ video:svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>'),
+ exam:svg('<path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="m9 13 2 2 4-4"/>'),
+ calc:svg('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h1M12 11h1M8.5 14.5h1M12 14.5h1M8.5 18h1M12 18h1M15.5 11v7"/>'),
+ user:svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
+ play:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>'
+};
+const white=x=>x.replace('stroke="currentColor"','stroke="#fff"');
+function nav(){const h=(location.hash.slice(1)||'home');const cur=h==='home'?'home':/^(learn|s-)/.test(h)?'learn':/^(videos|v-|p-)/.test(h)?'videos':/^(exam|q-|wrong|calc)/.test(h)?'exam':h==='about'?'about':'';
+  $('#nav').innerHTML=[['home','Start',I.home],['learn','Lernen',I.book],['videos','Videos',I.video],['exam','Prüfung',I.exam],['about','Über uns',I.user]].map(([k,t,ic])=>`<a href="#${k}"${cur===k?' aria-current="page"':''}>${ic}${t}</a>`).join('')}
+
 function subjStats(s){const n=s.quiz.length;let done=0,right=0;s.quiz.forEach(q=>{const t=stats[qid(q)];if(t){done++;if(t.last)right++}});return{n,done,right,pct:n?Math.round(right/n*100):0}}
-function ring(p){const c=2*Math.PI*52;return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${p}% richtig"><circle cx="60" cy="60" r="52" fill="none" stroke="#3a3426" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#f7c81e" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" fill="#fff" font-family="Archivo" font-weight="800" font-size="28">${p}%</text><text x="60" y="80" text-anchor="middle" fill="#d9cfb5" font-family="Inter" font-size="11">richtig</text></svg>`}
+function ring(p){const c=2*Math.PI*24;return `<svg class="ring" viewBox="0 0 58 58" role="img" aria-label="${p}% richtig"><circle cx="29" cy="29" r="24" fill="none" stroke="#E3E5F6" stroke-width="7"/><circle cx="29" cy="29" r="24" fill="none" stroke="#14B8A6" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="13" fill="#1B1D3A">${p}%</text></svg>`}
 
 function home(){
   let tot=0,ok=0;D.forEach(s=>{const t=subjStats(s);tot+=t.n;ok+=t.right});
   const p=tot?Math.round(ok/tot*100):0;
-  app.innerHTML=`<section class="hero"><div><h1>Fachkundeprüfung Taxi &amp; Mietwagen</h1>
-  <p>${D.length} Fächer · ${tot} Prüfungsfragen · unbegrenzte Rechenaufgaben</p>
-  <p class="ar">شرح بالألماني وبالعربي، وأسئلة على نمط امتحان IHK. ابدأ بمادة، أو جرّب امتحان تجريبي.</p>
-  <div class="btns"><a class="b" href="#exam">Prüfungssimulation</a><a class="b o" href="#calc">Rechentrainer</a><a class="b o" href="#wrong">Fehler wiederholen</a></div></div>${ring(p)}</section>
-  <h2>Fächer</h2><div class="list">${D.map((s,i)=>{const t=subjStats(s);return `<a class="card subj" href="#s-${s.id}"><span class="num">${i+1}</span><span><b>${esc(s.de)}</b><span class="arname">${esc(s.ar)}</span><small>${s.sections.length} Kapitel · ${t.n} Fragen · ${t.done} bearbeitet</small></span><span class="pct">${t.pct}%<span class="bar"><i style="width:${t.pct}%"></i></span></span></a>`}).join('')}</div>
+  const last=D.find(x=>x.id===store.get('last',''))||D[0];
+  const nWrong=allItems().filter(x=>stats[x.id]&&stats[x.id].last===false).length;
+  app.innerHTML=`<section class="hello"><h1>Hallo!</h1><span class="ari">أهلاً! كمّل من وين ما وقفت.</span>
+  <a class="cont" href="#s-${last.id}">${ring(p)}<span><span class="k">Weiterlernen</span><b>${esc(last.de)}</b><small>${D.length} Fächer · ${tot} Prüfungsfragen</small></span><span class="go">${I.play.replace('currentColor','#fff')}</span></a></section>
+  <h2>Was möchtest du machen?</h2>
+  <div class="tiles">
+   <a class="tile" href="#learn"><span class="ic c0">${white(I.book)}</span><b>Lernen</b><span class="ari">الدروس والشرح</span></a>
+   <a class="tile" href="#videos"><span class="ic c2">${white(I.video)}</span><b>Videos</b><span class="ari">فيديوهات قصيرة</span></a>
+   <a class="tile" href="#exam"><span class="ic c1">${white(I.exam)}</span><b>Prüfung üben</b><span class="ari">امتحان تجريبي (40 سؤال)</span></a>
+   <a class="tile" href="#calc"><span class="ic c3">${white(I.calc)}</span><b>Rechnen</b><span class="ari">تمارين الحساب</span></a>
+  </div>
+  <div class="small-links"><a class="b o" href="#wrong">Fehler wiederholen${nWrong?` (${nWrong})`:''}</a><a class="b o" href="#about">Über uns</a></div>
   <p class="note">Erklärungen und Fragen sind eigene Formulierungen auf Basis der Lerninhalte; Stand Nov. 2026. Örtliche Taxiordnung und Tarif immer selbst prüfen.</p>`;
 }
-
+function subjRow(s,i,href,extra){const t=subjStats(s);return `<a class="card subj" href="${href}"><span class="num ${COL[i%4]}">${i+1}</span><span class="t"><b>${esc(s.de)}</b><span class="ari">${esc(s.ar)}</span><small>${extra||`${s.sections.length} Kapitel · ${t.n} Fragen · ${t.done} bearbeitet`}</small></span><span class="pct">${t.pct}%<span class="bar"><i style="width:${t.pct}%"></i></span></span></a>`}
+function learn(){
+  app.innerHTML=`<h1>Lernen</h1><p class="ar" style="margin:0 0 12px">${D.length} مادة · اختار مادة وابدأ</p><div class="list">${D.map((s,i)=>subjRow(s,i,'#s-'+s.id)).join('')}</div>`;scrollTo(0,0);
+}
+function shead(s,tab){const i=D.indexOf(s);return `<section class="shead" style="background:${HEX[i%4]}"><div class="crumb"><a href="#learn">Lernen</a> › Fach ${i+1} von ${D.length}</div><h1>${esc(s.de)}</h1><span class="ari">${esc(s.ar)}</span></section>
+  <nav class="seg" aria-label="Bereich"><a href="#s-${s.id}"${tab==='read'?' aria-current="page"':''}>Lesen</a><a href="#v-${s.id}"${tab==='video'?' aria-current="page"':''}>Videos</a><a href="#q-${s.id}">Quiz</a></nav>`}
 function subject(id){
   const s=D.find(x=>x.id===id);if(!s)return home();
+  store.set('last',id);
   const t=subjStats(s);
-  app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › ${esc(s.de)}</div><h1>${esc(s.de)}</h1><p class="ar" style="margin:0">${esc(s.ar)}</p>
-  <div class="btns"><a class="b" href="#q-${s.id}">Quiz starten (${t.n} Fragen)</a>${s.id==='kostenrechnung'?'<a class="b o" href="#calc">Rechentrainer</a>':''}</div>
-  <div class="tabs" role="group" aria-label="Sprache">${['both','de','ar'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${lang===l}">${langLabel[l]}</button>`).join('')}</div>
-  ${s.sections.map((x,i)=>`<article class="card sec"><h3>${i+1}. ${esc(x.de)} <span>${esc(x.ar)}</span></h3>
+  app.innerHTML=shead(s,'read')+`${s.sections.map((x,i)=>`<article class="card sec"><h3>${i+1}. ${esc(x.de)} <span>${esc(x.ar)}</span></h3>
   ${lang!=='ar'?`<ul>${x.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
   ${lang!=='de'?`<div class="expl ar">${esc(x.exp)}</div>`:''}</article>`).join('')}
-  <div class="btns"><a class="b" href="#q-${s.id}">Weiter zum Quiz</a></div>`;
-  app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);$('#langBtn').textContent=langLabel[lang];subject(id)});
+  <div class="btns"><a class="b" href="#q-${s.id}">Quiz starten (${t.n} Fragen)</a>${s.id==='kostenrechnung'?'<a class="b o" href="#calc">Rechentrainer</a>':''}</div>`;
+  scrollTo(0,0);
+}
+// ---------- Videos ----------
+const VL=[['de','Deutsch','Einfache Sprache'],['ar','العربية','شرح بالعربي'],['tr','Türkçe','Türkçe anlatım']];
+let vlang=store.get('vlang',lang==='ar'?'ar':'de');
+const vcount=id=>(V.subjects[id]||[]).filter(c=>c.src[vlang]).length;
+function videos(){
+  app.innerHTML=`<h1>Videos</h1><p class="ar" style="margin:0 0 12px">فيديو قصير لكل فصل. اختار اللغة جوا الفيديو.</p><div class="list">${D.map((s,i)=>{const ch=V.subjects[s.id]||[];return subjRow(s,i,'#v-'+s.id,ch.length?`${ch.length} Videos`:'Videos kommen bald')}).join('')}</div>`;scrollTo(0,0);
+}
+function vsubj(id){
+  const s=D.find(x=>x.id===id);if(!s)return videos();
+  const ch=V.subjects[id]||[];
+  app.innerHTML=shead(s,'video')+(ch.length?`<div class="list">${ch.map(c=>{const any=c.src.de||c.src.ar||c.src.tr;return `<a class="card vrow${any?'':' off'}" href="#p-${id}~${encodeURIComponent(c.k)}"><span class="play">${I.play}</span><span class="t"><b>Kap. ${esc(c.k)} – ${esc(c.de)}</b><br><span class="ari" style="font-size:13px;color:var(--mute)">${esc(c.ar)}</span><br><small>${any?['de','ar','tr'].filter(l=>c.src[l]).map(l=>l.toUpperCase()).join(' · '):'kommt bald · قريباً'}</small></span></a>`}).join('')}</div>`:`<div class="card"><b>Videos kommen bald.</b><p class="ar" style="margin:4px 0 0">الفيديوهات لهالمادة قيد التحضير.</p></div>`);
+  scrollTo(0,0);
+}
+function play(id,k){
+  const s=D.find(x=>x.id===id),ch=V.subjects[id]||[],i=ch.findIndex(c=>c.k===k);if(!s||i<0)return vsubj(id);
+  const c=ch[i],src=c.src[vlang],prev=ch[i-1],next=ch[i+1];
+  app.innerHTML=`<div class="crumb"><a href="#v-${id}">${esc(s.de)}</a> › Kapitel ${esc(c.k)}</div><h1>${esc(c.de)}</h1><p class="ar" style="margin:0 0 12px">${esc(c.ar)}</p>
+  <section class="player" aria-label="Video">${src?`<video controls playsinline preload="metadata" src="${esc(src)}"></video>`:`<div class="soon"><div><b>Dieses Video kommt bald.</b><br><span class="ari">هالفيديو رح يكون جاهز قريباً</span></div></div>`}</section>
+  <div class="langs" role="group" aria-label="Sprache des Videos">${VL.map(([l,n,h])=>`<button type="button" data-l="${l}" aria-pressed="${vlang===l}">${n}<small>${c.src[l]?h:'bald · قريباً'}</small></button>`).join('')}</div>
+  <div class="row"><a class="b" href="#q-${id}">Quiz zum Fach</a>${next?`<a class="b o" href="#p-${id}~${encodeURIComponent(next.k)}">Nächstes Video</a>`:''}${prev?`<a class="b o" href="#p-${id}~${encodeURIComponent(prev.k)}">Vorheriges</a>`:''}</div>`;
+  app.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{vlang=b.dataset.l;store.set('vlang',vlang);play(id,k)});
+  scrollTo(0,0);
+}
+// ---------- Über uns ----------
+function about(){
+  app.innerHTML=`<section class="card founder"><div class="photo" id="fphoto">AM</div>
+  <div><h1 style="margin:0">Ahmad Mosis</h1><span class="hint">Gründer von ${esc(BRAND.name)} · مؤسس التطبيق</span></div></section>
+  <article class="card" style="margin-top:14px"><h2>Warum diese App?</h2>
+  <p>Ich lebe in Paderborn und arbeite in der Personenbeförderung. Als ich mich selbst auf die Fachkundeprüfung für Taxi und Mietwagen vorbereitet habe, habe ich gemerkt: Die Bücher sind schwer, und fast alles gibt es nur auf Deutsch.</p>
+  <p>Viele Fahrer und Unternehmer sprechen gut Deutsch im Alltag – aber Paragrafen, Steuern und Kostenrechnung in einer Fremdsprache zu lernen, ist hart. Deshalb erklärt diese App jedes Thema in einfachem Deutsch und zusätzlich auf Arabisch, mit kurzen Videos und Übungsfragen wie in der Prüfung.</p>
+  <p>Ich arbeite auch als Sprachmittler. Mein Ziel: Niemand soll an der Prüfung scheitern, nur weil die Sprache im Weg ist.</p></article>
+  <article class="card" style="margin-top:14px"><h2 class="ari" style="text-align:right">ليش هالتطبيق؟</h2>
+  <p class="ar" style="margin:0">أنا أحمد موسيس، عايش بمدينة بادربورن وبشتغل بمجال نقل الركاب. لما كنت أحضّر لامتحان الـ IHK للتاكسي والميتفاغن، لاحظت إنه الكتب صعبة وكلها بالألماني بس. عشان هيك عملت هالتطبيق: شرح بالألماني البسيط وبالعربي، فيديوهات قصيرة، وأسئلة متل الامتحان. هدفي إنه ما حدا يرسب بس لأنه اللغة صعبة عليه.</p></article>
+  <div class="row"><a class="b o" href="#home">Zur Startseite</a></div>`;
   scrollTo(0,0);
 }
 
@@ -135,8 +246,8 @@ function drawQ(){
   const multi=q.c.length>1;
   app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › ${esc(Q.title)}</div>
   <div class="prog"><span>Frage ${Q.i+1} / ${Q.list.length}</span><span>${Q.score} richtig</span></div><div class="pbar"><i style="width:${Q.i/Q.list.length*100}%"></i></div>
-  ${it.sname?`<div class="hint">${esc(it.sname)}</div>`:''}
-  <div class="q">${esc(q.q)}</div><div class="hint">${multi?'Mehrere Antworten richtig · أكتر من جواب صح':'Eine Antwort richtig · جواب واحد صح'}</div>
+  ${it.sname?`<div class="hint" style="font-weight:700">${esc(it.sname)}</div>`:''}
+  <div class="qcard"><div class="hint">${multi?'Mehrere Antworten richtig · أكتر من جواب صح':'Eine Antwort richtig · جواب واحد صح'}</div><div class="q">${esc(q.q)}</div></div>
   <form id="qf">${order.map(k=>`<label class="opt" data-k="${k}"><input type="${multi?'checkbox':'radio'}" name="a" value="${k}"><span>${esc(q.o[k])}</span></label>`).join('')}
   <div id="fb"></div><div class="row"><button class="b" id="go" type="submit">Prüfen</button><a class="b o" href="${Q.back}">Beenden</a></div></form>`;
   $('#qf').onsubmit=e=>{e.preventDefault();if(Q.answered){Q.i++;Q.answered=false;return drawQ()}
@@ -229,12 +340,17 @@ function migrateProgressKeys(){
 function route(){
   const h=location.hash.slice(1)||'home';
   if(h==='home')home();else if(h==='exam')exam();else if(h==='calc')calc();else if(h==='wrong')wrong();
-  else if(h.startsWith('s-'))subject(h.slice(2));else if(h.startsWith('q-'))quizFor(h.slice(2));else home();
+  else if(h==='learn')learn();else if(h==='videos')videos();else if(h==='about')about();
+  else if(h.startsWith('s-'))subject(h.slice(2));else if(h.startsWith('q-'))quizFor(h.slice(2));
+  else if(h.startsWith('v-'))vsubj(h.slice(2));
+  else if(h.startsWith('p-')){const [id,k]=h.slice(2).split('~');play(id,decodeURIComponent(k||''))}
+  else home();
+  nav();
 }
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();route()}});
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-fetch('data.json').then(r=>r.json()).then(d=>{D=Array.isArray(d)?d:d.subjects;migrateProgressKeys();route()}).catch(()=>{app.innerHTML='<p>Daten konnten nicht geladen werden.</p>'});
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('videos.json').then(r=>r.json()).catch(()=>({subjects:{}}))]).then(([d,v])=>{D=Array.isArray(d)?d:d.subjects;V=v&&v.subjects?v:{subjects:{}};migrateProgressKeys();route()}).catch(()=>{app.innerHTML='<p>Daten konnten nicht geladen werden.</p>'});
 }
 </script>
 </body>

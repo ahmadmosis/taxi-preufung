@@ -1,21 +1,23 @@
 // Service worker – offline cache for the app shell (same origin only).
 // Bump VERSION whenever any precached file changes; old caches of THIS app are removed on activate.
-const VERSION = '2026-12-12-p0';
+const VERSION = '2026-12-13-design1';
 const PREFIX = 'cabro-static-';
 const CACHE = PREFIX + VERSION;
 const LEGACY = ['taxi-v1']; // cache name used before Phase 0
 const PRECACHE = [
-  './', 'index.html', 'data.json', 'manifest.json', 'icon.svg',
+  './', 'index.html', 'data.json', 'videos.json', 'manifest.json', 'icon.svg',
   'fonts/fonts.css',
-  'fonts/archivo-latin-500-normal.woff2', 'fonts/archivo-latin-ext-500-normal.woff2',
-  'fonts/archivo-latin-700-normal.woff2', 'fonts/archivo-latin-ext-700-normal.woff2',
-  'fonts/archivo-latin-800-normal.woff2', 'fonts/archivo-latin-ext-800-normal.woff2',
-  'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-ext-400-normal.woff2',
-  'fonts/inter-latin-600-normal.woff2', 'fonts/inter-latin-ext-600-normal.woff2',
-  'fonts/noto-kufi-arabic-arabic-400-normal.woff2', 'fonts/noto-kufi-arabic-latin-400-normal.woff2',
-  'fonts/noto-kufi-arabic-latin-ext-400-normal.woff2',
-  'fonts/noto-kufi-arabic-arabic-600-normal.woff2', 'fonts/noto-kufi-arabic-latin-600-normal.woff2',
-  'fonts/noto-kufi-arabic-latin-ext-600-normal.woff2'
+  'fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2',
+  'fonts/plus-jakarta-sans-latin-500-normal.woff2',
+  'fonts/plus-jakarta-sans-latin-600-normal.woff2',
+  'fonts/plus-jakarta-sans-latin-700-normal.woff2',
+  'fonts/plus-jakarta-sans-latin-800-normal.woff2',
+  'fonts/plus-jakarta-sans-latin-ext-500-normal.woff2',
+  'fonts/plus-jakarta-sans-latin-ext-600-normal.woff2',
+  'fonts/plus-jakarta-sans-latin-ext-700-normal.woff2',
+  'fonts/plus-jakarta-sans-latin-ext-800-normal.woff2'
 ];
 
 self.addEventListener('install', e => {
@@ -40,6 +42,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // Never touch other domains (APIs, auth, Supabase, CDNs): the browser handles them directly.
   if (url.origin !== self.location.origin) return;
+  // Videos are large and streamed in parts (range requests): never cache them here.
+  if (url.pathname.includes('/videos/') || req.headers.has('range')) return;
 
   // Network first, cache as fallback (offline).
   e.respondWith(
