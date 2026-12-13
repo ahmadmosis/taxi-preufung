@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MOSIS Akademie – Fachkunde Taxi &amp; Mietwagen</title>
+<title>Taxi Fachkunde – Lern-App Taxi &amp; Mietwagen</title>
 <meta name="claude:search" content="Lern-App zur Fachkundeprüfung für Taxi- und Mietwagenunternehmer mit Erklärungen auf Deutsch und Arabisch, Quizfragen, Prüfungssimulation, Rechentrainer und Video-Lektionen. Dunkelblaue Kopfzeile, große farbige 3D-Kacheln und eine Navigationsleiste unten, wie eine mobile Lern-App.">
 <meta name="theme-color" content="#23246B">
 <link rel="manifest" href="manifest.json">
@@ -125,7 +125,7 @@ details.card summary{cursor:pointer;min-height:28px}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><a href="#home" class="logo" id="logo" aria-label="Start">M</a><a href="#home" class="brand"><b id="bname">MOSIS Akademie</b><small id="btag">Taxi &amp; Mietwagen · Fachkunde</small></a><button id="langBtn" type="button">DE + عربي</button></div></header>
+<header class="top"><div class="in"><a href="#home" class="logo" id="logo" aria-label="Start">T</a><a href="#home" class="brand"><b id="bname">Taxi Fachkunde</b><small id="btag">Taxi &amp; Mietwagen · Fachkunde</small></a><button id="langBtn" type="button">DE + عربي</button></div></header>
 <main id="app"><p>Lädt …</p></main>
 <nav class="nav" aria-label="Hauptmenü"><div class="in" id="nav"></div></nav>
 <script>
@@ -154,7 +154,7 @@ function readNum(v){v=String(v).trim().replace(/\s|€|%/g,'');if(!v)return NaN;
 function near(n,a,dec){if(!isFinite(n))return false;const d=Math.abs(n-a);
   return d<=(dec?0.011:0.5)||Math.round(n)===Math.round(a)||d<=Math.abs(a)*0.001}
 // ---------- Brand (name still open: change it here only) ----------
-const BRAND={name:'MOSIS Akademie',letter:'M',tag:'Taxi & Mietwagen · Fachkunde'};
+const BRAND={name:'Taxi Fachkunde',letter:'T',tag:'Arbeitstitel · Name folgt',email:''}; // email: e.g. info@<domain>.de once the domain exists
 $('#bname').textContent=BRAND.name;$('#btag').textContent=BRAND.tag;$('#logo').textContent=BRAND.letter;
 let V={subjects:{}}; // video catalog (videos.json)
 const COL=['c0','c1','c2','c3'],HEX=['#4F46E5','#0E9F8A','#F26B3A','#7C4DDB'];
@@ -169,8 +169,8 @@ const I={
  play:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>'
 };
 const white=x=>x.replace('stroke="currentColor"','stroke="#fff"');
-function nav(){const h=(location.hash.slice(1)||'home');const cur=h==='home'?'home':/^(learn|s-)/.test(h)?'learn':/^(videos|v-|p-)/.test(h)?'videos':/^(exam|q-|wrong|calc|case)/.test(h)?'exam':h==='about'?'about':'';
-  $('#nav').innerHTML=[['home','Start',I.home],['learn','Lernen',I.book],['videos','Videos',I.video],['exam','Prüfung',I.exam],['about','Über uns',I.user]].map(([k,t,ic])=>`<a href="#${k}"${cur===k?' aria-current="page"':''}>${ic}${t}</a>`).join('')}
+function nav(){const h=(location.hash.slice(1)||'home');const cur=h==='home'?'home':/^(learn|s-)/.test(h)?'learn':/^(videos|v-|p-)/.test(h)?'videos':/^(exam|q-|wrong|calc|case)/.test(h)?'exam':/^(konto|login|abo|about|kontakt|impressum|datenschutz)$/.test(h)?'konto':'';
+  $('#nav').innerHTML=[['home','Start',I.home],['learn','Lernen',I.book],['videos','Videos',I.video],['exam','Prüfung',I.exam],['konto','Konto',I.user]].map(([k,t,ic])=>`<a href="#${k}"${cur===k?' aria-current="page"':''}>${ic}${t}</a>`).join('')}
 
 function subjStats(s){const n=s.quiz.length;let done=0,right=0;s.quiz.forEach(q=>{const t=stats[qid(q)];if(t){done++;if(t.last)right++}});return{n,done,right,pct:n?Math.round(right/n*100):0}}
 function ring(p){const c=2*Math.PI*24;return `<svg class="ring" viewBox="0 0 58 58" role="img" aria-label="${p}% richtig"><circle cx="29" cy="29" r="24" fill="none" stroke="#E3E5F6" stroke-width="7"/><circle cx="29" cy="29" r="24" fill="none" stroke="#14B8A6" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="13" fill="#1B1D3A">${p}%</text></svg>`}
@@ -231,6 +231,74 @@ function play(id,k){
   app.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{vlang=b.dataset.l;store.set('vlang',vlang);play(id,k)});
   scrollTo(0,0);
 }
+
+// ---------- Konto: Anmelden / Registrieren, Abo, Kontakt, Rechtliches (Vorschau: noch ohne Backend) ----------
+const PREVIEW_NOTE='Vorschau: Anmelden und Bezahlen funktionieren erst, wenn das Backend (Supabase) angeschlossen ist. · معاينة: التسجيل والدفع بيشتغلوا بعد ربط السيرفر.';
+const row=(href,ic,t,ar)=>`<a class="card vrow" href="${href}"><span class="play" style="background:#EEEDFF;color:#3730A3">${ic}</span><span class="t"><b>${t}</b><br><span class="ari" style="font-size:13px;color:var(--mute)">${ar}</span></span></a>`;
+function konto(){
+  app.innerHTML=`<section class="hello"><h1>Konto</h1><span class="ari">حسابك والاشتراك</span>
+  <div class="row" style="margin-top:0"><a class="b" href="#login" data-tab="in">Anmelden</a><a class="b o" href="#login" data-tab="up">Registrieren</a></div></section>
+  <div class="list">
+   ${row('#abo',I.exam,'Abo &amp; Preise','الاشتراك والأسعار')}
+   ${row('#about',I.user,'Über uns','من نحن')}
+   ${row('#kontakt',svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/>'),'Kontakt','تواصل معنا')}
+   ${row('#impressum',I.book,'Impressum','بيانات الناشر')}
+   ${row('#datenschutz',I.book,'Datenschutz','حماية البيانات')}
+  </div>`;
+  app.querySelectorAll('[data-tab]').forEach(a=>a.onclick=()=>store.set('loginTab',a.dataset.tab));
+  scrollTo(0,0);
+}
+function login(){
+  const up=store.get('loginTab','in')==='up';
+  app.innerHTML=`<div class="crumb"><a href="#konto">Konto</a> › ${up?'Registrieren':'Anmelden'}</div>
+  <nav class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))" aria-label="Anmelden oder registrieren"><button type="button" data-t="in" aria-pressed="${!up}">Anmelden</button><button type="button" data-t="up" aria-pressed="${up}">Registrieren</button></nav>
+  <form class="card" id="lf">${up?`<label style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px"><b>Vorname</b><input type="text" autocomplete="given-name" style="width:100%"></label>`:''}
+   <label style="display:flex;flex-direction:column;gap:6px"><b>E-Mail-Adresse</b><input type="text" inputmode="email" autocomplete="email" placeholder="name@beispiel.de" style="width:100%"></label>
+   <p class="ar" style="margin:8px 0 0">ما في كلمة سر. بنبعتلك كود على الإيميل وبتدخل فيه.</p>
+   ${up?`<label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px"><input type="checkbox" style="width:22px;height:22px;flex:none"><span>Ich akzeptiere die <a href="#impressum">AGB</a> und die <a href="#datenschutz">Datenschutzerklärung</a>.</span></label>`:''}
+   <div class="row"><button class="b i" type="submit" style="flex:1">${up?'Konto erstellen':'Code senden'}</button></div>
+   <div id="lmsg"></div></form>
+  <div class="row"><a class="b o" href="#home" style="flex:1">Ohne Konto weiter (Gast)</a></div>`;
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{store.set('loginTab',b.dataset.t);login()});
+  $('#lf').onsubmit=e=>{e.preventDefault();$('#lmsg').innerHTML=`<div class="fb" style="background:#EEEDFF">${esc(PREVIEW_NOTE)}</div>`};
+  scrollTo(0,0);
+}
+function abo(){
+  const ok='<span style="color:var(--teal);font-weight:800">✓</span>',no='<span style="color:#9AA0C4">–</span>';
+  const F=[['PBefG komplett lernen',1,1],['Alle 11 Fächer',0,1],['Alle 189+ Prüfungsfragen',0,1],['Videos (DE · AR · TR)',0,1],['Rechentrainer &amp; Fallstudien',0,1],['Prüfungssimulation',0,1],['Fortschritt auf allen Geräten',0,1]];
+  app.innerHTML=`<div class="crumb"><a href="#konto">Konto</a> › Abo</div><h1>Abo &amp; Preise</h1><p class="ar" style="margin:0 0 14px">جرّب مجاناً، وبعدين اختار الاشتراك اللي بيناسبك.</p>
+  <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+   <article class="card"><h2>Kostenlos</h2><div class="big" style="font-size:36px">0 €</div><p class="hint">Zum Ausprobieren · للتجربة</p>
+    <ul class="steps" style="list-style:none;padding:0">${F.map(f=>`<li>${f[1]?ok:no} ${f[0]}</li>`).join('')}</ul><a class="b o" href="#home" style="width:100%">Weiter kostenlos</a></article>
+   <article class="card" style="outline:3px solid var(--indigo)"><span class="hint" style="font-weight:800;color:var(--indigo)">EMPFOHLEN · الأفضل</span><h2>Premium</h2>
+    <div class="big" style="font-size:36px">[Preis] €</div><p class="hint">pro Monat oder bis zur Prüfung · شهري أو لحد الامتحان</p>
+    <ul class="steps" style="list-style:none;padding:0">${F.map(f=>`<li>${f[2]?ok:no} ${f[0]}</li>`).join('')}</ul><button class="b i" type="button" id="buy" style="width:100%">Premium starten</button></article>
+  </div><div id="amsg"></div>
+  <p class="note">Preise werden vor dem Start festgelegt. In der App für iPhone/Android läuft das Abo über den App Store bzw. Google Play.</p>`;
+  $('#buy').onclick=()=>{$('#amsg').innerHTML=`<div class="fb" style="background:#EEEDFF;margin-top:12px">${esc(PREVIEW_NOTE)}</div>`};
+  scrollTo(0,0);
+}
+function kontakt(){
+  const mail=BRAND.email;
+  app.innerHTML=`<div class="crumb"><a href="#konto">Konto</a> › Kontakt</div><h1>Kontakt</h1><p class="ar" style="margin:0 0 14px">عندك سؤال أو اقتراح؟ اكتبلنا.</p>
+  <article class="card"><b>E-Mail</b><p style="margin:.3em 0 0;font-size:18px;font-weight:800">${mail?`<a href="mailto:${esc(mail)}">${esc(mail)}</a>`:'info@[name-der-app].de'}</p>
+   <p class="hint" style="margin-top:6px">${mail?'Wir antworten in der Regel innerhalb von 2 Werktagen.':'Die Adresse folgt, sobald Name und Domain feststehen.'}</p></article>
+  <form class="card" id="kf" style="margin-top:14px"><h2>Nachricht schreiben</h2>
+   <label style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px"><b>Name</b><input type="text" autocomplete="name" style="width:100%"></label>
+   <label style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px"><b>E-Mail</b><input type="text" inputmode="email" autocomplete="email" style="width:100%"></label>
+   <label style="display:flex;flex-direction:column;gap:6px"><b>Nachricht</b><textarea rows="5" style="font:500 16px 'Plus Jakarta Sans',sans-serif;padding:12px 14px;border-radius:16px;border:2px solid var(--line);width:100%"></textarea></label>
+   <div class="row"><button class="b" type="submit" style="flex:1">Senden</button></div><div id="kmsg"></div></form>`;
+  $('#kf').onsubmit=e=>{e.preventDefault();$('#kmsg').innerHTML=`<div class="fb" style="background:#EEEDFF;margin-top:12px">Vorschau: Das Formular wird mit dem Backend verbunden. · المعاينة: النموذج بيشتغل بعد ربط السيرفر.</div>`};
+  scrollTo(0,0);
+}
+function legal(kind){
+  const t=kind==='impressum'?'Impressum':'Datenschutzerklärung';
+  app.innerHTML=`<div class="crumb"><a href="#konto">Konto</a> › ${t}</div><h1>${t}</h1>
+  <article class="card"><p><b>Wird vor dem Start ergänzt.</b></p><p>${kind==='impressum'?'Pflichtangaben nach § 5 DDG: Name und Anschrift des Anbieters, E-Mail-Adresse, ggf. Umsatzsteuer-ID.':'Welche Daten die App speichert (z. B. E-Mail, Lernfortschritt), wo (Server in der EU), wie lange, und welche Rechte Nutzer haben (DSGVO).'}</p>
+  <p class="ar">${kind==='impressum'?'بيانات الناشر الإلزامية بألمانيا، بتنضاف قبل إطلاق التطبيق.':'سياسة الخصوصية حسب قانون حماية البيانات الأوروبي، بتنضاف قبل الإطلاق.'}</p></article>`;
+  scrollTo(0,0);
+}
+
 // ---------- Über uns (DE / AR / TR) ----------
 const ABOUT={
 de:{dir:'ltr',tab:'Deutsch',title:'Über uns',lead:'Eine Idee mit einem klaren Ziel',blocks:[
@@ -266,7 +334,7 @@ function about(){
   <p class="qcard" style="text-align:center;font-weight:800;font-size:18px;margin:18px 0 8px">${esc(L.motto)}</p>
   <p style="margin-top:14px"><b>Ahmad Mosis</b><br>${esc(L.role)}</p>
   <p class="note">${esc(L.note)}</p></article>
-  <div class="row"><a class="b o" href="#home">Zur Startseite</a></div>`;
+  <div class="row"><a class="b" href="#kontakt">Kontakt</a><a class="b o" href="#home">Zur Startseite</a></div>`;
   app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{aboutLang=b.dataset.l;store.set('aboutLang',aboutLang);about()});
   scrollTo(0,0);
 }
@@ -435,7 +503,7 @@ function migrateProgressKeys(){
 function route(){
   const h=location.hash.slice(1)||'home';
   if(h==='home')home();else if(h==='exam')exam();else if(h==='calc')calc();else if(h==='wrong')wrong();
-  else if(h==='learn')learn();else if(h==='case')fallstudie();else if(h==='videos')videos();else if(h==='about')about();
+  else if(h==='learn')learn();else if(h==='case')fallstudie();else if(h==='videos')videos();else if(h==='about')about();else if(h==='konto')konto();else if(h==='login')login();else if(h==='abo')abo();else if(h==='kontakt')kontakt();else if(h==='impressum'||h==='datenschutz')legal(h);
   else if(h.startsWith('s-'))subject(h.slice(2));else if(h.startsWith('q-'))quizFor(h.slice(2));
   else if(h.startsWith('v-'))vsubj(h.slice(2));
   else if(h.startsWith('p-')){const [id,k]=h.slice(2).split('~');play(id,decodeURIComponent(k||''))}
