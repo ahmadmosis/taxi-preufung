@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taxameter Akademie – Fachkunde Taxi &amp; Mietwagen</title>
+<title>MOSIS Akademie – Fachkunde Taxi &amp; Mietwagen</title>
 <meta name="claude:search" content="Lern-App zur Fachkundeprüfung für Taxi- und Mietwagenunternehmer mit Erklärungen auf Deutsch und Arabisch, Quizfragen, Prüfungssimulation, Rechentrainer und Video-Lektionen. Dunkelblaue Kopfzeile, große farbige 3D-Kacheln und eine Navigationsleiste unten, wie eine mobile Lern-App.">
 <meta name="theme-color" content="#23246B">
 <link rel="manifest" href="manifest.json">
@@ -125,7 +125,7 @@ details.card summary{cursor:pointer;min-height:28px}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><a href="#home" class="logo" id="logo" aria-label="Start">T</a><a href="#home" class="brand"><b id="bname">Taxameter Akademie</b><small id="btag">Taxi &amp; Mietwagen · Fachkunde</small></a><button id="langBtn" type="button">DE + عربي</button></div></header>
+<header class="top"><div class="in"><a href="#home" class="logo" id="logo" aria-label="Start">M</a><a href="#home" class="brand"><b id="bname">MOSIS Akademie</b><small id="btag">Taxi &amp; Mietwagen · Fachkunde</small></a><button id="langBtn" type="button">DE + عربي</button></div></header>
 <main id="app"><p>Lädt …</p></main>
 <nav class="nav" aria-label="Hauptmenü"><div class="in" id="nav"></div></nav>
 <script>
@@ -154,7 +154,7 @@ function readNum(v){v=String(v).trim().replace(/\s|€|%/g,'');if(!v)return NaN;
 function near(n,a,dec){if(!isFinite(n))return false;const d=Math.abs(n-a);
   return d<=(dec?0.011:0.5)||Math.round(n)===Math.round(a)||d<=Math.abs(a)*0.001}
 // ---------- Brand (name still open: change it here only) ----------
-const BRAND={name:'Taxameter Akademie',letter:'T',tag:'Taxi & Mietwagen · Fachkunde'};
+const BRAND={name:'MOSIS Akademie',letter:'M',tag:'Taxi & Mietwagen · Fachkunde'};
 $('#bname').textContent=BRAND.name;$('#btag').textContent=BRAND.tag;$('#logo').textContent=BRAND.letter;
 let V={subjects:{}}; // video catalog (videos.json)
 const COL=['c0','c1','c2','c3'],HEX=['#4F46E5','#0E9F8A','#F26B3A','#7C4DDB'];
@@ -231,17 +231,43 @@ function play(id,k){
   app.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{vlang=b.dataset.l;store.set('vlang',vlang);play(id,k)});
   scrollTo(0,0);
 }
-// ---------- Über uns ----------
+// ---------- Über uns (DE / AR / TR) ----------
+const ABOUT={
+de:{dir:'ltr',tab:'Deutsch',title:'Über uns',lead:'Eine Idee mit einem klaren Ziel',blocks:[
+ ['',`Mein Name ist Ahmad Jamil Mosis. Ich habe Computer Engineering studiert (B.Sc.) und interessiere mich besonders für Technologie, digitale Lösungen und Bildung.`,`Mit ${BRAND.name} habe ich eine Lernplattform entwickelt, die Menschen dabei unterstützt, sich einfacher und besser auf die IHK-Fachkundeprüfung für den Taxi- und Mietwagenverkehr vorzubereiten.`],
+ ['Warum haben wir diese App entwickelt?','Die Vorbereitung auf eine Prüfung ist nicht immer einfach – besonders dann, wenn die Lernmaterialien kompliziert sind oder eine Sprachbarriere besteht.','Deshalb entstand die Idee einer modernen, benutzerfreundlichen Lernplattform, die das Lernen einfacher, verständlicher und flexibler macht. Unser Ziel: Jeder soll in seinem eigenen Tempo lernen und sich Schritt für Schritt auf die Prüfung vorbereiten können.'],
+ ['Lernen in drei Sprachen','Deutsch · العربية (Arabisch) · Türkçe (Türkisch). So kann jeder die Sprache wählen, in der er am besten lernt.','Die App verbindet übersichtliche Lerntexte, verständliche Erklärungen, Lernvideos und Übungsfragen. Rechenaufgaben, Fallstudien und Prüfungssimulationen helfen, das Gelernte zu festigen.'],
+ ['Unsere Vision','Wir möchten Lernen einfacher und für mehr Menschen zugänglich machen – mit einer zuverlässigen digitalen Lernplattform, die Menschen auf ihrem Weg zur beruflichen Qualifikation begleitet.']],
+ motto:'Einfach lernen. Besser verstehen. Sicher vorbereitet sein.',role:'Gründer & Entwickler',
+ note:`${BRAND.name} ist ein unabhängiges Lernangebot und steht in keiner Verbindung zur IHK.`},
+ar:{dir:'rtl',tab:'العربية',title:'من نحن',lead:'فكرة بهدف واضح',blocks:[
+ ['',`اسمي أحمد جميل موسيس. درستُ هندسة الحاسوب (بكالوريوس)، ويهمّني بشكل خاص مجال التكنولوجيا والحلول الرقمية والتعليم.`,`من خلال ${BRAND.name} طوّرتُ منصّة تعليمية تساعد الناس على التحضير بشكل أسهل وأفضل لامتحان الكفاءة المهنية (Fachkundeprüfung) لدى غرفة التجارة والصناعة IHK في مجال التاكسي وسيارات الأجرة (Mietwagen).`],
+ ['لماذا طوّرنا هذا التطبيق؟','التحضير للامتحان ليس سهلاً دائماً، خصوصاً عندما تكون المواد الدراسية معقّدة أو عندما تكون اللغة عائقاً.','لذلك جاءت فكرة منصّة تعليمية حديثة وسهلة الاستخدام، تجعل التعلّم أسهل وأوضح وأكثر مرونة. هدفنا أن يتمكّن كل شخص من التعلّم بالسرعة التي تناسبه، والتحضير للامتحان خطوة بخطوة.'],
+ ['التعلّم بثلاث لغات','الألمانية · العربية · التركية. هكذا يختار كل شخص اللغة التي يتعلّم بها بشكل أفضل.','يجمع التطبيق بين نصوص تعليمية واضحة، وشروحات مفهومة، وفيديوهات تعليمية، وأسئلة تدريبية. كما تساعد التمارين الحسابية ودراسات الحالة والامتحانات التجريبية على تثبيت ما تعلّمته.'],
+ ['رؤيتنا','نريد أن نجعل التعلّم أسهل ومتاحاً لعدد أكبر من الناس، من خلال منصّة تعليمية رقمية موثوقة ترافق الناس في طريقهم نحو التأهيل المهني.']],
+ motto:'تعلّم بسهولة. افهم بشكل أفضل. كن مستعداً بثقة.',role:'المؤسس والمطوّر',
+ note:`${BRAND.name} منصّة تعليمية مستقلة، وليس لها أي ارتباط بغرفة التجارة والصناعة IHK.`},
+tr:{dir:'ltr',tab:'Türkçe',title:'Hakkımızda',lead:'Net bir hedefi olan bir fikir',blocks:[
+ ['',`Benim adım Ahmad Jamil Mosis. Bilgisayar Mühendisliği okudum (lisans) ve özellikle teknoloji, dijital çözümler ve eğitimle ilgileniyorum.`,`${BRAND.name} ile insanların taksi ve kiralık araç (Mietwagen) işletmeciliği için IHK yeterlilik sınavına (Fachkundeprüfung) daha kolay ve daha iyi hazırlanmalarına yardımcı olan bir öğrenme platformu geliştirdim.`],
+ ['Bu uygulamayı neden geliştirdik?','Bir sınava hazırlanmak her zaman kolay değildir – özellikle ders materyalleri karmaşık olduğunda ya da dil bir engel oluşturduğunda.','Bu yüzden öğrenmeyi daha kolay, daha anlaşılır ve daha esnek hâle getiren modern ve kullanıcı dostu bir öğrenme platformu fikri doğdu. Hedefimiz: Herkes kendi hızında öğrenebilmeli ve sınava adım adım hazırlanabilmeli.'],
+ ['Üç dilde öğrenme','Almanca · Arapça · Türkçe. Böylece herkes en iyi öğrendiği dili seçebilir.','Uygulama anlaşılır ders metinlerini, kolay açıklamaları, eğitim videolarını ve alıştırma sorularını bir araya getirir. Hesaplama alıştırmaları, vaka çalışmaları ve sınav simülasyonları öğrendiklerinizi pekiştirmenize yardımcı olur.'],
+ ['Vizyonumuz','Öğrenmeyi daha kolay ve daha çok insan için erişilebilir kılmak istiyoruz – insanlara mesleki yeterlilik yolunda eşlik eden güvenilir bir dijital öğrenme platformuyla.']],
+ motto:'Kolay öğren. Daha iyi anla. Sınava güvenle hazırlan.',role:'Kurucu ve Geliştirici',
+ note:`${BRAND.name} bağımsız bir eğitim platformudur ve IHK ile hiçbir bağlantısı yoktur.`}
+};
+let aboutLang=store.get('aboutLang',lang==='ar'?'ar':'de');
 function about(){
-  app.innerHTML=`<section class="card founder"><div class="photo" id="fphoto">AM</div>
-  <div><h1 style="margin:0">Ahmad Mosis</h1><span class="hint">Gründer von ${esc(BRAND.name)} · مؤسس التطبيق</span></div></section>
-  <article class="card" style="margin-top:14px"><h2>Warum diese App?</h2>
-  <p>Ich lebe in Paderborn und arbeite in der Personenbeförderung. Als ich mich selbst auf die Fachkundeprüfung für Taxi und Mietwagen vorbereitet habe, habe ich gemerkt: Die Bücher sind schwer, und fast alles gibt es nur auf Deutsch.</p>
-  <p>Viele Fahrer und Unternehmer sprechen gut Deutsch im Alltag – aber Paragrafen, Steuern und Kostenrechnung in einer Fremdsprache zu lernen, ist hart. Deshalb erklärt diese App jedes Thema in einfachem Deutsch und zusätzlich auf Arabisch, mit kurzen Videos und Übungsfragen wie in der Prüfung.</p>
-  <p>Ich arbeite auch als Sprachmittler. Mein Ziel: Niemand soll an der Prüfung scheitern, nur weil die Sprache im Weg ist.</p></article>
-  <article class="card" style="margin-top:14px"><h2 class="ari" style="text-align:right">ليش هالتطبيق؟</h2>
-  <p class="ar" style="margin:0">أنا أحمد موسيس، عايش بمدينة بادربورن وبشتغل بمجال نقل الركاب. لما كنت أحضّر لامتحان الـ IHK للتاكسي والميتفاغن، لاحظت إنه الكتب صعبة وكلها بالألماني بس. عشان هيك عملت هالتطبيق: شرح بالألماني البسيط وبالعربي، فيديوهات قصيرة، وأسئلة متل الامتحان. هدفي إنه ما حدا يرسب بس لأنه اللغة صعبة عليه.</p></article>
+  const L=ABOUT[aboutLang]||ABOUT.de,fs=L.dir==='rtl'?' style="font-family:\'IBM Plex Sans Arabic\',sans-serif"':'';
+  app.innerHTML=`<section class="card founder"><div class="photo"><img src="img/founder.jpg" alt="Ahmad Mosis" width="140" height="140"></div>
+  <div><h1 style="margin:0">Ahmad Mosis</h1><span class="hint" dir="${L.dir}">${esc(L.role)} · ${esc(BRAND.name)}</span></div></section>
+  <nav class="seg" aria-label="Sprache" style="margin-top:16px">${Object.entries(ABOUT).map(([k,x])=>`<button type="button" data-l="${k}" aria-pressed="${k===aboutLang}">${x.tab}</button>`).join('')}</nav>
+  <article class="card" dir="${L.dir}" lang="${aboutLang}"${fs}><h2 style="margin:0">${esc(L.title)}</h2><p style="color:var(--mute);font-weight:700;margin:.2em 0 1em">${esc(L.lead)}</p>
+  ${L.blocks.map(([h,...ps])=>`${h?`<h3 style="margin-top:1.1em">${esc(h)}</h3>`:''}${ps.map(t=>`<p>${esc(t)}</p>`).join('')}`).join('')}
+  <p class="qcard" style="text-align:center;font-weight:800;font-size:18px;margin:18px 0 8px">${esc(L.motto)}</p>
+  <p style="margin-top:14px"><b>Ahmad Mosis</b><br>${esc(L.role)}</p>
+  <p class="note">${esc(L.note)}</p></article>
   <div class="row"><a class="b o" href="#home">Zur Startseite</a></div>`;
+  app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{aboutLang=b.dataset.l;store.set('aboutLang',aboutLang);about()});
   scrollTo(0,0);
 }
 
