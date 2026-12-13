@@ -18,7 +18,7 @@
 --bg:#EEF0FA;--card:#FFFFFF;--ink:#1B1D3A;--mute:#5B5F7E;--navy:#23246B;--navy2:#C9CBF2;--line:#D9DCF2;--track:#E3E5F6;
 --indigo:#4F46E5;--teal:#0E9F8A;--teal2:#14B8A6;--coral:#F26B3A;--violet:#7C4DDB;
 --ok:#0B6E61;--okbg:#E6F7F4;--bad:#B42318;--badbg:#FDECEA;--y:#14B8A6;--blk:#23246B;--paper:#FFFFFF}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.2;margin:0 0 .4em;text-wrap:balance;font-weight:800}
 h1,h2,h3,b{hyphens:auto;overflow-wrap:break-word}
@@ -258,7 +258,7 @@ function drawQ(){
   ${it.sname?`<div class="hint" style="font-weight:700">${esc(it.sname)}</div>`:''}
   <div class="qcard"><div class="hint">${multi?'Mehrere Antworten richtig · أكتر من جواب صح':'Eine Antwort richtig · جواب واحد صح'}</div><div class="q">${esc(q.q)}</div></div>
   <form id="qf">${order.map(k=>`<label class="opt" data-k="${k}"><input type="${multi?'checkbox':'radio'}" name="a" value="${k}"><span>${esc(q.o[k])}</span></label>`).join('')}
-  <div id="fb"></div><div class="row"><button class="b" id="go" type="submit">Prüfen</button><a class="b o" href="${Q.back}">Beenden</a></div></form>`;
+  <div id="fb"></div><div class="row"><button class="b" id="go" type="submit">Prüfen</button><button class="b o" id="reveal" type="button">Antwort anzeigen</button><a class="b o" href="${Q.back}">Beenden</a></div></form>`;
   $('#qf').onsubmit=e=>{e.preventDefault();if(Q.answered){Q.i++;Q.answered=false;return drawQ()}
     const sel=[...app.querySelectorAll('input:checked')].map(x=>+x.value);if(!sel.length)return;
     const ok=sel.length===q.c.length&&sel.every(k=>q.c.includes(k));
@@ -266,7 +266,12 @@ function drawQ(){
     const st=stats[it.id]||{r:0,w:0};ok?st.r++:st.w++;st.last=ok;stats[it.id]=st;store.set('stats',stats);
     if(ok)Q.score++;
     $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Richtig! ✓ صح':'Leider falsch ✗ غلط'}</b><div class="ar">${esc(q.ex)}</div></div>`;
-    Q.answered=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';$('#go').focus()};
+    Q.answered=true;$('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';$('#go').focus()};
+  // show the right answer without answering (does not count as right or wrong)
+  $('#reveal').onclick=()=>{if(Q.answered)return;
+    app.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(q.c.includes(k))l.classList.add('right')});
+    $('#fb').innerHTML=`<div class="fb" style="background:#fff;box-shadow:0 3px 0 var(--line)"><b>Richtige Antwort${q.c.length>1?'en':''} · الجواب الصح</b>${q.c.map(k=>`<div>✓ ${esc(q.o[k])}</div>`).join('')}<div class="ar" style="margin-top:8px">${esc(q.ex)}</div></div>`;
+    Q.answered=true;$('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';$('#go').focus()};
   scrollTo(0,0);
 }
 function endQuiz(){
@@ -303,7 +308,23 @@ verkauf(){const AK=rnd(24000,48000,600),N=6,yrs=rnd(2,5),bw=AK-AK/N*yrs,vp=r2(bw
 zuschlag(){const g=r2(rnd(5500,8500)/100),vw=rnd(5,10),ri=rnd(3,8),gw=rnd(3,8),km=rnd(15,80),z=g*(vw+ri+gw)/100,tot=g+z,c=tot/100*km;return{t:'Zuschlagskalkulation Festpreis',ar:'حساب سعر ثابت بالإضافات',q:`Grundkosten ${fmt(g)} € je 100 km. Zuschläge: Verwaltung ${vw} %, Risiko ${ri} %, Gewinn ${gw} % (jeweils auf die Grundkosten). Welcher Nettopreis ergibt sich für eine Fahrt von ${km} km?`,a:r2(c),u:'€',s:[`Zuschläge: ${fmt(g)} × ${vw+ri+gw} % = ${fmt(z)} €`,`Je 100 km: ${fmt(g)} + ${fmt(z)} = ${fmt(tot)} €`,`${km} km: ${fmt(tot)} ÷ 100 × ${km} = ${fmt(c)} €`],x:'الإضافات نسبة من التكاليف الأساسية. بتحسب التكلفة لكل 100 كم، وبعدين للمسافة المطلوبة.'}},
 lohn(){const b=rnd(2200,3600,10),sv=r2(rnd(195,215)/10),ag=b*sv/100,t=b+ag;return{t:'Lohnkosten des Arbeitgebers',ar:'كلفة الموظف على صاحب العمل',q:`Bruttolohn ${fmt(b,0)} €. Der Arbeitgeberanteil zur Sozialversicherung beträgt ${fmt(sv,1)} %. Wie hoch sind die monatlichen Lohnkosten (ohne BG/Umlagen)?`,a:r2(t),u:'€',s:[`AG-Anteil: ${fmt(b,0)} × ${fmt(sv,1)} % = ${fmt(ag)} €`,`Lohnkosten: ${fmt(b,0)} + ${fmt(ag)} = ${fmt(t)} €`],x:'الراتب الإجمالي + حصة صاحب العمل من الضمان = الكلفة الحقيقية عليك.'}}
 };
-const GN=Object.keys(G);let calcSel=store.get('calcSel',GN),cur=null;
+// Warum rechnet man so? (kurz, einfache Sprache) – shown with every solution
+const W={
+reifen:'Ein Satz sind 4 Reifen. Rechne zuerst den Preis für den ganzen Satz aus. Dann teilst du durch die Kilometer, die der Satz hält. Das Ergebnis ist in €/km – mal 100 ergibt Cent/km.',
+ust:'Im Bruttopreis ist die Umsatzsteuer schon drin. Deshalb nicht einfach 7 % oder 19 % vom Brutto nehmen! Teile das Brutto durch 1,07 (bzw. 1,19): das ist der Nettopreis. Brutto minus Netto = enthaltene Umsatzsteuer.',
+ausland:'Bei einer Fahrt ins Ausland ist nur der Teil in Deutschland umsatzsteuerpflichtig. Rechne den Preis pro Kilometer aus (Preis ÷ alle km). Mal die Inlands-km ergibt den Inlandsanteil (brutto). Aus diesem Betrag rechnest du die Umsatzsteuer heraus: ÷ 1,07 × 0,07.',
+taxameter:'Fällt der Taxameter aus, gilt der Betrag bis zum Ausfall. Den Rest rechnest du selbst nach Tarif: Rest-Kilometer × Kilometerpreis. Die Wartezeit ist pro STUNDE angegeben, du hast aber MINUTEN. Deshalb Stundenpreis ÷ 60 = Preis pro Minute, dann mal die Minuten. Am Ende alles zusammenzählen.',
+ausfall:'Nutzungsausfall = Verdienst, der durch den Unfall fehlt, mal Ausfalltage. Pro Tag: Nettoumsatz (Jahresumsatz ÷ 1,07 ÷ Einsatztage) minus die variablen Kosten, die du sparst, weil das Taxi in der Werkstatt steht (km pro Tag × variable Kosten je km).',
+kraftstoff:'Zuerst die Liter pro Jahr: Kilometer × Verbrauch ÷ 100 (weil der Verbrauch pro 100 km angegeben ist). Dann mal den Literpreis.',
+fixtag:'Fixkosten fallen immer an, egal wie viel du fährst. Fixkosten pro Tag = Fixkosten ÷ Einsatztage. Mindestumsatz pro Tag = alle Kosten (fix + variabel) ÷ Einsatztage – weniger Umsatz heißt Verlust.',
+breakeven:'Gewinnschwelle = ab hier deckt der Umsatz alle Kosten. Jeder Kilometer bringt einen Deckungsbeitrag: Erlös je km minus variable Kosten je km. Fixkosten ÷ Deckungsbeitrag = nötige Kilometer. Immer AUFRUNDEN, denn ein Kilometer weniger wäre noch Verlust.',
+zinsen:'Deutsche Zinsmethode: Ein Jahr hat 360 Tage, ein Monat 30 Tage. Zinsen = Kapital × Zinssatz ÷ 100 × Tage ÷ 360.',
+afa:'Lineare AfA: Anschaffungskosten ÷ Nutzungsdauer = AfA pro Jahr. Im Kaufjahr gibt es nur einen Teil: ab dem Kaufmonat (der Kaufmonat zählt voll). Also Jahres-AfA ÷ 12 × Anzahl der Monate.',
+verkauf:'Buchwert = Anschaffungskosten minus die AfA der vergangenen Jahre. Verkaufspreis minus Buchwert = Gewinn (positiv) oder Verlust (negativ).',
+zuschlag:'Alle Zuschläge sind Prozent von den Grundkosten. Zähle die Prozente zusammen, rechne sie auf die Grundkosten drauf: das ist der Preis je 100 km. Dann ÷ 100 × gefahrene km.',
+lohn:'Der Arbeitgeber zahlt mehr als den Bruttolohn: dazu kommt sein Anteil zur Sozialversicherung. Lohnkosten = Bruttolohn + Bruttolohn × AG-Anteil in %.'
+};
+const GN=Object.keys(G);let lastAns=null;let calcSel=store.get('calcSel',GN),cur=null;
 function calc(){
   if(!calcSel.length)calcSel=GN;
   const k=calcSel[Math.floor(Math.random()*calcSel.length)];cur=G[k]();cur.k=k;const dec=cur.dec??2;
@@ -314,13 +335,13 @@ function calc(){
   <article class="card" style="margin-top:14px"><h2>${esc(cur.t)} <span class="arname" style="font-size:15px;color:var(--mute);font-family:'Noto Kufi Arabic'">${esc(cur.ar)}</span></h2>
   <p class="q" style="font-size:17px">${esc(cur.q)}</p>
   <form id="cf"><div class="row" style="align-items:center"><input type="text" inputmode="decimal" id="ans" aria-label="Antwort" autocomplete="off"><b>${esc(cur.u)}</b></div>
-  <div id="cfb"></div><div class="row"><button class="b" type="submit" id="cgo">Prüfen</button><button class="b o" type="button" id="show">Lösung zeigen</button><button class="b o" type="button" id="next">Neue Aufgabe</button></div></form></article>`;
+  <div id="cfb"></div><div class="row"><button class="b" type="submit" id="cgo">Prüfen</button><button class="b o" type="button" id="show">Lösung anzeigen</button><button class="b o" type="button" id="next">Neue Aufgabe</button></div></form></article>`;
   app.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const g=c.dataset.g;calcSel=calcSel.includes(g)?calcSel.filter(x=>x!==g):[...calcSel,g];store.set('calcSel',calcSel);c.setAttribute('aria-pressed',calcSel.includes(g))});
-  const sol=ok=>{$('#cfb').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:var(--paper);border:1px solid var(--line)':''}">${ok!=null?`<b>${ok?'Richtig! ✓ صح':'Nicht ganz ✗ مش مزبوط'}</b>`:''}<div>Lösung: <b>${fmt(cur.a,dec)} ${esc(cur.u)}</b></div><ol class="steps">${cur.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="ar" style="margin-top:8px">${esc(cur.x)}</div></div>`};
-  $('#cf').onsubmit=e=>{e.preventDefault();const n=readNum($('#ans').value);if(isNaN(n))return;
+  const sol=ok=>{$('#cfb').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:var(--paper);border:1px solid var(--line)':''}">${ok!=null?`<b>${ok?'Richtig! ✓ صح':'Nicht ganz ✗ مش مزبوط'}</b>`:''}${ok===false&&lastAns!=null?`<div>Deine Antwort: ${fmt(lastAns,dec)} ${esc(cur.u)}</div>`:''}<div>Lösung: <b>${fmt(cur.a,dec)} ${esc(cur.u)}</b></div><div class="expl" style="margin-top:10px"><b>So rechnest du:</b> ${esc(W[cur.k]||'')}</div><div style="margin-top:8px;font-weight:700">Schritt für Schritt:</div><ol class="steps">${cur.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="ar" style="margin-top:8px">${esc(cur.x)}</div></div>`};
+  $('#cf').onsubmit=e=>{e.preventDefault();const n=readNum($('#ans').value);if(isNaN(n))return;lastAns=n;
     const ok=near(n,cur.a,dec);
     const st=stats['calc#'+cur.k]||{r:0,w:0};ok?st.r++:st.w++;stats['calc#'+cur.k]=st;store.set('stats',stats);sol(ok)};
-  $('#show').onclick=()=>sol(null);$('#next').onclick=calc;
+  $('#show').onclick=()=>{lastAns=null;sol(null)};$('#next').onclick=calc;
   scrollTo(0,0);
 }
 
@@ -337,12 +358,12 @@ ${hof} % des Stroms lädt er auf dem Betriebshof für ${fmt(sp)} €/kWh, den Re
 Auf dem Betriebshof baut er ${lp} Ladepunkte für je ${fmt(lpk,0)} € netto; sie werden über ${lnd} Jahre linear abgeschrieben.`,
   arStory:`صاحب تاكسي عنده ${n} سيارات هايبرد، وبدّلهم كلهم مرة وحدة بسيارات كهربا. كل الأرقام اللي بتلزمك موجودة بالقصة: خدها وحلّ خطوة خطوة.`,
   qs:[
-   {q:'Wie hoch sind die Benzinkosten der ganzen Flotte (alte Fahrzeuge) pro Jahr?',a:r2(alt),u:'€',s:[`${n} × ${fmt(km,0)} km × ${fmt(l,1)} l ÷ 100 = ${fmt(n*km*l/100)} l`,`× ${fmt(bp)} €/l = ${fmt(alt)} €`]},
-   {q:'Wie hoch ist der durchschnittliche Strompreis pro kWh (gemischt aus Betriebshof und öffentlich)?',a:r2(mix),u:'€/kWh',s:[`${hof} % × ${fmt(sp)} + ${100-hof} % × ${fmt(op)}`,`= ${fmt(mix,4)} €/kWh`]},
-   {q:'Wie hoch sind die Stromkosten der ganzen Flotte pro Jahr?',a:r2(neu),u:'€',s:[`Pro Taxi: ${fmt(km,0)} × ${kwh} ÷ 100 = ${fmt(km*kwh/100,0)} kWh`,`× ${fmt(mix,4)} €/kWh = ${fmt(stromJ)} €`,`× ${n} Taxis = ${fmt(neu)} €`]},
-   {q:'Wie viel spart er pro Jahr bei den Energiekosten (Benzin minus Strom)?',a:r2(spar),u:'€',s:[`${fmt(alt)} − ${fmt(neu)} = ${fmt(spar)} €`]},
-   {q:'Wie hoch ist die jährliche Abschreibung (AfA) für alle neuen E-Taxis?',a:r2(afa),u:'€',s:[`${n} × ${fmt(pr,0)} € = ${fmt(n*pr,0)} €`,`÷ ${nd} Jahre = ${fmt(afa)} €`]},
-   {q:'Wie hoch ist die jährliche AfA für alle Ladepunkte auf dem Betriebshof?',a:r2(lafa),u:'€',s:[`${lp} × ${fmt(lpk,0)} € = ${fmt(lp*lpk,0)} €`,`÷ ${lnd} Jahre = ${fmt(lafa)} €`]}
+   {q:'Wie hoch sind die Benzinkosten der ganzen Flotte (alte Fahrzeuge) pro Jahr?',w:'Liter = Taxis × km × Verbrauch ÷ 100 (der Verbrauch gilt pro 100 km). Dann mal den Literpreis.',a:r2(alt),u:'€',s:[`${n} × ${fmt(km,0)} km × ${fmt(l,1)} l ÷ 100 = ${fmt(n*km*l/100)} l`,`× ${fmt(bp)} €/l = ${fmt(alt)} €`]},
+   {q:'Wie hoch ist der durchschnittliche Strompreis pro kWh (gemischt aus Betriebshof und öffentlich)?',w:'Mischpreis: Jeder Preis zählt so viel, wie oft dort geladen wird. Anteil Betriebshof × Preis Betriebshof + Anteil öffentlich × Preis öffentlich.',a:r2(mix),u:'€/kWh',s:[`${hof} % × ${fmt(sp)} + ${100-hof} % × ${fmt(op)}`,`= ${fmt(mix,4)} €/kWh`]},
+   {q:'Wie hoch sind die Stromkosten der ganzen Flotte pro Jahr?',w:'kWh pro Taxi = km × Verbrauch ÷ 100. Mal den Mischpreis aus Frage 2, dann mal die Anzahl der Taxis.',a:r2(neu),u:'€',s:[`Pro Taxi: ${fmt(km,0)} × ${kwh} ÷ 100 = ${fmt(km*kwh/100,0)} kWh`,`× ${fmt(mix,4)} €/kWh = ${fmt(stromJ)} €`,`× ${n} Taxis = ${fmt(neu)} €`]},
+   {q:'Wie viel spart er pro Jahr bei den Energiekosten (Benzin minus Strom)?',w:'Ersparnis = alte Energiekosten (Benzin, Frage 1) minus neue Energiekosten (Strom, Frage 3).',a:r2(spar),u:'€',s:[`${fmt(alt)} − ${fmt(neu)} = ${fmt(spar)} €`]},
+   {q:'Wie hoch ist die jährliche Abschreibung (AfA) für alle neuen E-Taxis?',w:'Lineare AfA: Kaufpreis aller Taxis ÷ Nutzungsdauer in Jahren.',a:r2(afa),u:'€',s:[`${n} × ${fmt(pr,0)} € = ${fmt(n*pr,0)} €`,`÷ ${nd} Jahre = ${fmt(afa)} €`]},
+   {q:'Wie hoch ist die jährliche AfA für alle Ladepunkte auf dem Betriebshof?',w:'Genauso wie bei den Taxis: Preis aller Ladepunkte ÷ Nutzungsdauer.',a:r2(lafa),u:'€',s:[`${lp} × ${fmt(lpk,0)} € = ${fmt(lp*lpk,0)} €`,`÷ ${lnd} Jahre = ${fmt(lafa)} €`]}
   ]}}
 };
 let CS=null;
@@ -353,10 +374,10 @@ function fallstudie(){
   <p class="ar">${esc(CS.arStory)}</p>
   ${CS.qs.map((x,i)=>`<form class="card cq" data-i="${i}" style="margin-top:12px"><b>${i+1}. ${esc(x.q)}</b>
    <div class="row" style="align-items:center;margin-top:10px"><input type="text" inputmode="decimal" aria-label="Antwort ${i+1}" autocomplete="off"><b>${esc(x.u)}</b></div>
-   <div class="out"></div><div class="row"><button class="b" type="submit">Prüfen</button><button class="b o" type="button" data-show>Lösung</button></div></form>`).join('')}
+   <div class="out"></div><div class="row"><button class="b" type="submit">Prüfen</button><button class="b o" type="button" data-show>Lösung anzeigen</button></div></form>`).join('')}
   <div class="row"><button class="b i" type="button" id="newcase">Neue Fallstudie (andere Zahlen)</button><a class="b o" href="#calc">Zum Rechentrainer</a></div>`;
   app.querySelectorAll('form.cq').forEach(f=>{const x=CS.qs[+f.dataset.i];
-    const show=ok=>{f.querySelector('.out').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:#fff;box-shadow:0 3px 0 var(--line)':''}">${ok!=null?`<b>${ok?'Richtig! ✓ صح':'Nicht ganz ✗ مش مزبوط'}</b>`:''}<div>Lösung: <b>${fmt(x.a,x.dec??2)} ${esc(x.u)}</b></div><ol class="steps">${x.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`};
+    const show=ok=>{f.querySelector('.out').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:#fff;box-shadow:0 3px 0 var(--line)':''}">${ok!=null?`<b>${ok?'Richtig! ✓ صح':'Nicht ganz ✗ مش مزبوط'}</b>`:''}<div>Lösung: <b>${fmt(x.a,x.dec??2)} ${esc(x.u)}</b></div><div class="expl" style="margin-top:10px"><b>So rechnest du:</b> ${esc(x.w||'')}</div><div style="margin-top:8px;font-weight:700">Schritt für Schritt:</div><ol class="steps">${x.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`};
     f.onsubmit=e=>{e.preventDefault();const n=readNum(f.querySelector('input').value);if(isNaN(n))return;const ok=near(n,x.a,x.dec??2);
       const st=stats['case#'+CS.t]||{r:0,w:0};ok?st.r++:st.w++;stats['case#'+CS.t]=st;store.set('stats',stats);show(ok)};
     f.querySelector('[data-show]').onclick=()=>show(null)});
