@@ -145,6 +145,14 @@ const langLabel={both:'DE + عربي',de:'Nur DE',ar:'عربي فقط'};
 $('#langBtn').textContent=langLabel[lang];
 $('#langBtn').onclick=()=>{lang={both:'de',de:'ar',ar:'both'}[lang];store.set('lang',lang);$('#langBtn').textContent=langLabel[lang];route()};
 const qid=q=>q.id; // stable question id from data.json (e.g. pbefg-q001)
+// Reads "1.421,72", "1421,72", "1421.72", "55.914", "1 421 €" the way a German user means it.
+function readNum(v){v=String(v).trim().replace(/\s|€|%/g,'');if(!v)return NaN;
+  if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');
+  return parseFloat(v)}
+// Approximate answers count as right: rounding to whole numbers or a tiny difference (0.1 %) is fine.
+function near(n,a,dec){if(!isFinite(n))return false;const d=Math.abs(n-a);
+  return d<=(dec?0.011:0.5)||Math.round(n)===Math.round(a)||d<=Math.abs(a)*0.001}
 // ---------- Brand (name still open: change it here only) ----------
 const BRAND={name:'Taxameter Akademie',letter:'T',tag:'Taxi & Mietwagen · Fachkunde'};
 $('#bname').textContent=BRAND.name;$('#btag').textContent=BRAND.tag;$('#logo').textContent=BRAND.letter;
@@ -161,7 +169,7 @@ const I={
  play:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>'
 };
 const white=x=>x.replace('stroke="currentColor"','stroke="#fff"');
-function nav(){const h=(location.hash.slice(1)||'home');const cur=h==='home'?'home':/^(learn|s-)/.test(h)?'learn':/^(videos|v-|p-)/.test(h)?'videos':/^(exam|q-|wrong|calc)/.test(h)?'exam':h==='about'?'about':'';
+function nav(){const h=(location.hash.slice(1)||'home');const cur=h==='home'?'home':/^(learn|s-)/.test(h)?'learn':/^(videos|v-|p-)/.test(h)?'videos':/^(exam|q-|wrong|calc|case)/.test(h)?'exam':h==='about'?'about':'';
   $('#nav').innerHTML=[['home','Start',I.home],['learn','Lernen',I.book],['videos','Videos',I.video],['exam','Prüfung',I.exam],['about','Über uns',I.user]].map(([k,t,ic])=>`<a href="#${k}"${cur===k?' aria-current="page"':''}>${ic}${t}</a>`).join('')}
 
 function subjStats(s){const n=s.quiz.length;let done=0,right=0;s.quiz.forEach(q=>{const t=stats[qid(q)];if(t){done++;if(t.last)right++}});return{n,done,right,pct:n?Math.round(right/n*100):0}}
@@ -181,7 +189,7 @@ function home(){
    <a class="tile" href="#exam"><span class="ic c1">${white(I.exam)}</span><b>Prüfung üben</b><span class="ari">امتحان تجريبي (40 سؤال)</span></a>
    <a class="tile" href="#calc"><span class="ic c3">${white(I.calc)}</span><b>Rechnen</b><span class="ari">تمارين الحساب</span></a>
   </div>
-  <div class="small-links"><a class="b o" href="#wrong">Fehler wiederholen${nWrong?` (${nWrong})`:''}</a><a class="b o" href="#about">Über uns</a></div>
+  <div class="small-links"><a class="b o" href="#wrong">Fehler wiederholen${nWrong?` (${nWrong})`:''}</a><a class="b o" href="#case">Fallstudie</a><a class="b o" href="#about">Über uns</a></div>
   <p class="note">Erklärungen und Fragen sind eigene Formulierungen auf Basis der Lerninhalte; Stand Nov. 2026. Örtliche Taxiordnung und Tarif immer selbst prüfen.</p>`;
 }
 function subjRow(s,i,href,extra){const t=subjStats(s);return `<a class="card subj" href="${href}"><span class="num ${COL[i%4]}">${i+1}</span><span class="t"><b>${esc(s.de)}</b><span class="ari">${esc(s.ar)}</span><small>${extra||`${s.sections.length} Kapitel · ${t.n} Fragen · ${t.done} bearbeitet`}</small></span><span class="pct">${t.pct}%<span class="bar"><i style="width:${t.pct}%"></i></span></span></a>`}
@@ -300,6 +308,7 @@ function calc(){
   if(!calcSel.length)calcSel=GN;
   const k=calcSel[Math.floor(Math.random()*calcSel.length)];cur=G[k]();cur.k=k;const dec=cur.dec??2;
   app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › Rechentrainer</div><h1>Rechentrainer</h1>
+  <a class="b i" href="#case" style="margin:0 0 14px">Fallstudie üben (wie Prüfungsteil 2)</a>
   <p class="ar" style="margin:0 0 10px">مسائل بأرقام جديدة كل مرة. اكتب الجواب بالأرقام (بفاصلة أو نقطة)، وبعدين شوف الحل خطوة بخطوة.</p>
   <details class="card"><summary><b>Aufgabentypen wählen</b></summary><div class="chips" style="margin-top:10px">${GN.map(g=>`<button type="button" class="chip" data-g="${g}" aria-pressed="${calcSel.includes(g)}">${esc(G[g]().t)}</button>`).join('')}</div></details>
   <article class="card" style="margin-top:14px"><h2>${esc(cur.t)} <span class="arname" style="font-size:15px;color:var(--mute);font-family:'Noto Kufi Arabic'">${esc(cur.ar)}</span></h2>
@@ -308,12 +317,50 @@ function calc(){
   <div id="cfb"></div><div class="row"><button class="b" type="submit" id="cgo">Prüfen</button><button class="b o" type="button" id="show">Lösung zeigen</button><button class="b o" type="button" id="next">Neue Aufgabe</button></div></form></article>`;
   app.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const g=c.dataset.g;calcSel=calcSel.includes(g)?calcSel.filter(x=>x!==g):[...calcSel,g];store.set('calcSel',calcSel);c.setAttribute('aria-pressed',calcSel.includes(g))});
   const sol=ok=>{$('#cfb').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:var(--paper);border:1px solid var(--line)':''}">${ok!=null?`<b>${ok?'Richtig! ✓ صح':'Nicht ganz ✗ مش مزبوط'}</b>`:''}<div>Lösung: <b>${fmt(cur.a,dec)} ${esc(cur.u)}</b></div><ol class="steps">${cur.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="ar" style="margin-top:8px">${esc(cur.x)}</div></div>`};
-  $('#cf').onsubmit=e=>{e.preventDefault();let v=$('#ans').value.trim().replace(/\s|€/g,'');if(!v)return;
-    if(/,\d{1,2}$/.test(v)||v.includes(','))v=v.replace(/\./g,'').replace(',','.');
-    const n=parseFloat(v);const ok=Math.abs(n-cur.a)<=(dec?0.011:0.5);
+  $('#cf').onsubmit=e=>{e.preventDefault();const n=readNum($('#ans').value);if(isNaN(n))return;
+    const ok=near(n,cur.a,dec);
     const st=stats['calc#'+cur.k]||{r:0,w:0};ok?st.r++:st.w++;stats['calc#'+cur.k]=st;store.set('stats',stats);sol(ok)};
   $('#show').onclick=()=>sol(null);$('#next').onclick=calc;
   scrollTo(0,0);
+}
+
+
+// ---------- Fallstudien (Prüfungsteil mit Geschichte: Daten aus dem Text nehmen, mehrere Fragen) ----------
+const F={
+etaxi(){const n=rnd(3,8),km=rnd(50000,90000,1000),l=r2(rnd(45,65)/10),bp=r2(rnd(165,195)/100),kwh=rnd(16,22),hof=rnd(60,80,5),sp=r2(rnd(25,32)/100),op=r2(rnd(49,69)/100),
+  pr=rnd(38000,52000,500),nd=6,lp=Math.ceil(n/2),lpk=rnd(2000,6000,250),lnd=5;
+  const alt=n*km*l/100*bp,mix=(hof*sp+(100-hof)*op)/100,stromJ=km*kwh/100*mix,neu=n*stromJ,spar=alt-neu,afa=n*pr/nd,lafa=lp*lpk/lnd;
+  return{t:'Umstellung auf E-Taxis',ar:'تحويل الأسطول لسيارات كهربا',
+  story:`Taxiunternehmer Yilmaz hat ${n} Hybrid-Taxis. Jedes Taxi fährt ${fmt(km,0)} km im Jahr und verbraucht ${fmt(l,1)} l Benzin auf 100 km. Der Liter kostet ${fmt(bp)} € netto.
+Er ersetzt alle Fahrzeuge auf einmal durch Elektro-Taxis. Ein E-Taxi kostet ${fmt(pr,0)} € netto und wird linear über ${nd} Jahre abgeschrieben. Ein E-Taxi verbraucht ${kwh} kWh auf 100 km; die Fahrleistung bleibt gleich.
+${hof} % des Stroms lädt er auf dem Betriebshof für ${fmt(sp)} €/kWh, den Rest an öffentlichen Ladesäulen für ${fmt(op)} €/kWh (alle Preise netto).
+Auf dem Betriebshof baut er ${lp} Ladepunkte für je ${fmt(lpk,0)} € netto; sie werden über ${lnd} Jahre linear abgeschrieben.`,
+  arStory:`صاحب تاكسي عنده ${n} سيارات هايبرد، وبدّلهم كلهم مرة وحدة بسيارات كهربا. كل الأرقام اللي بتلزمك موجودة بالقصة: خدها وحلّ خطوة خطوة.`,
+  qs:[
+   {q:'Wie hoch sind die Benzinkosten der ganzen Flotte (alte Fahrzeuge) pro Jahr?',a:r2(alt),u:'€',s:[`${n} × ${fmt(km,0)} km × ${fmt(l,1)} l ÷ 100 = ${fmt(n*km*l/100)} l`,`× ${fmt(bp)} €/l = ${fmt(alt)} €`]},
+   {q:'Wie hoch ist der durchschnittliche Strompreis pro kWh (gemischt aus Betriebshof und öffentlich)?',a:r2(mix),u:'€/kWh',s:[`${hof} % × ${fmt(sp)} + ${100-hof} % × ${fmt(op)}`,`= ${fmt(mix,4)} €/kWh`]},
+   {q:'Wie hoch sind die Stromkosten der ganzen Flotte pro Jahr?',a:r2(neu),u:'€',s:[`Pro Taxi: ${fmt(km,0)} × ${kwh} ÷ 100 = ${fmt(km*kwh/100,0)} kWh`,`× ${fmt(mix,4)} €/kWh = ${fmt(stromJ)} €`,`× ${n} Taxis = ${fmt(neu)} €`]},
+   {q:'Wie viel spart er pro Jahr bei den Energiekosten (Benzin minus Strom)?',a:r2(spar),u:'€',s:[`${fmt(alt)} − ${fmt(neu)} = ${fmt(spar)} €`]},
+   {q:'Wie hoch ist die jährliche Abschreibung (AfA) für alle neuen E-Taxis?',a:r2(afa),u:'€',s:[`${n} × ${fmt(pr,0)} € = ${fmt(n*pr,0)} €`,`÷ ${nd} Jahre = ${fmt(afa)} €`]},
+   {q:'Wie hoch ist die jährliche AfA für alle Ladepunkte auf dem Betriebshof?',a:r2(lafa),u:'€',s:[`${lp} × ${fmt(lpk,0)} € = ${fmt(lp*lpk,0)} €`,`÷ ${lnd} Jahre = ${fmt(lafa)} €`]}
+  ]}}
+};
+let CS=null;
+function fallstudie(){
+  const k=Object.keys(F)[Math.floor(Math.random()*Object.keys(F).length)];CS=F[k]();
+  app.innerHTML=`<div class="crumb"><a href="#calc">Rechnen</a> › Fallstudie</div><h1>${esc(CS.t)}</h1><p class="ar" style="margin:0 0 12px">${esc(CS.ar)}</p>
+  <article class="qcard"><div class="hint">Fallstudie · Prüfungsteil 2</div><div style="white-space:pre-line;line-height:1.6">${esc(CS.story)}</div></article>
+  <p class="ar">${esc(CS.arStory)}</p>
+  ${CS.qs.map((x,i)=>`<form class="card cq" data-i="${i}" style="margin-top:12px"><b>${i+1}. ${esc(x.q)}</b>
+   <div class="row" style="align-items:center;margin-top:10px"><input type="text" inputmode="decimal" aria-label="Antwort ${i+1}" autocomplete="off"><b>${esc(x.u)}</b></div>
+   <div class="out"></div><div class="row"><button class="b" type="submit">Prüfen</button><button class="b o" type="button" data-show>Lösung</button></div></form>`).join('')}
+  <div class="row"><button class="b i" type="button" id="newcase">Neue Fallstudie (andere Zahlen)</button><a class="b o" href="#calc">Zum Rechentrainer</a></div>`;
+  app.querySelectorAll('form.cq').forEach(f=>{const x=CS.qs[+f.dataset.i];
+    const show=ok=>{f.querySelector('.out').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:#fff;box-shadow:0 3px 0 var(--line)':''}">${ok!=null?`<b>${ok?'Richtig! ✓ صح':'Nicht ganz ✗ مش مزبوط'}</b>`:''}<div>Lösung: <b>${fmt(x.a,x.dec??2)} ${esc(x.u)}</b></div><ol class="steps">${x.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`};
+    f.onsubmit=e=>{e.preventDefault();const n=readNum(f.querySelector('input').value);if(isNaN(n))return;const ok=near(n,x.a,x.dec??2);
+      const st=stats['case#'+CS.t]||{r:0,w:0};ok?st.r++:st.w++;stats['case#'+CS.t]=st;store.set('stats',stats);show(ok)};
+    f.querySelector('[data-show]').onclick=()=>show(null)});
+  $('#newcase').onclick=fallstudie;scrollTo(0,0);
 }
 
 // ---------- One-time migration: progress keys "subject#index" -> stable ids "subject-q001" ----------
@@ -341,7 +388,7 @@ function migrateProgressKeys(){
 function route(){
   const h=location.hash.slice(1)||'home';
   if(h==='home')home();else if(h==='exam')exam();else if(h==='calc')calc();else if(h==='wrong')wrong();
-  else if(h==='learn')learn();else if(h==='videos')videos();else if(h==='about')about();
+  else if(h==='learn')learn();else if(h==='case')fallstudie();else if(h==='videos')videos();else if(h==='about')about();
   else if(h.startsWith('s-'))subject(h.slice(2));else if(h.startsWith('q-'))quizFor(h.slice(2));
   else if(h.startsWith('v-'))vsubj(h.slice(2));
   else if(h.startsWith('p-')){const [id,k]=h.slice(2).split('~');play(id,decodeURIComponent(k||''))}
