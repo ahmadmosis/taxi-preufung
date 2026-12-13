@@ -1,5 +1,5 @@
 {
- "note": "Video-Katalog. src leer = Video kommt bald. Sprachen: de, ar, tr.",
+ "note": "Video-Katalog. src leer = Video noch nicht hochgeladen. Sprachen: de, ar, tr. Videos liegen später bei einem Video-Hoster; dann zeigt src auf dessen URL.",
  "subjects": {
   "pbefg": [
    {
@@ -19,7 +19,7 @@
     "src": {
      "de": "videos/pbefg-k3-de.mp4",
      "ar": "videos/pbefg-k3-ar.mp4",
-     "tr": ""
+     "tr": "videos/pbefg-k3-tr.mp4"
     }
    },
    {
@@ -344,6 +344,26 @@
     "k": "4",
     "de": "Nutzungsausfall nach Unfall",
     "ar": "تعويض توقف السيارة بعد حادث",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "5",
+    "de": "Deckungsbeitrag und Gewinnschwelle",
+    "ar": "هامش المساهمة ونقطة التعادل",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "6",
+    "de": "Zinsen und Lohn",
+    "ar": "الفوائد والرواتب",
     "src": {
      "de": "",
      "ar": "",
