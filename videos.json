@@ -1,5 +1,5 @@
 {
- "note": "Video-Katalog. src leer = Video noch nicht hochgeladen. Sprachen: de, ar, tr. Videos liegen später bei einem Video-Hoster; dann zeigt src auf dessen URL.",
+ "note": "Video-Katalog. src leer = Video noch nicht hochgeladen. Sprachen: de, ar, tr. Videos liegen in Cloudflare R2 (Bucket ihk-taxi-videos); Testadresse r2.dev, später eigene Domain.",
  "subjects": {
   "pbefg": [
    {
@@ -7,9 +7,9 @@
     "de": "Allgemeines und Verkehrsarten",
     "ar": "أحكام عامة وأنواع النقل",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Deutsch/PBefG%20Kap.%201-2%20%E2%80%93%20Allgemeines%20und%20Verkehrsarten.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Arabisch/PBefG%20Kap.%201-2%20%E2%80%93%20Allgemeines%20und%20Verkehrsarten%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/T%C3%BCrkisch/PBefG%20Kap.%201-2%20%E2%80%93%20Allgemeines%20und%20Verkehrsarten%20%28TR%29.mp4"
     }
    },
    {
@@ -17,9 +17,9 @@
     "de": "Genehmigung",
     "ar": "الترخيص",
     "src": {
-     "de": "videos/pbefg-k3-de.mp4",
-     "ar": "videos/pbefg-k3-ar.mp4",
-     "tr": "videos/pbefg-k3-tr.mp4"
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Deutsch/PBefG%20Kap.%203%20%E2%80%93%20Genehmigung.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Arabisch/PBefG%20Kap.%203%20%E2%80%93%20Genehmigung%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/T%C3%BCrkisch/PBefG%20Kap.%203%20%E2%80%93%20Genehmigung%20%28TR%29.mp4"
     }
    },
    {
@@ -27,9 +27,9 @@
     "de": "Voraussetzungen",
     "ar": "شروط الترخيص",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Deutsch/PBefG%20Kap.%204%20%E2%80%93%20Voraussetzungen.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Arabisch/PBefG%20Kap.%204%20%E2%80%93%20Voraussetzungen%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/T%C3%BCrkisch/PBefG%20Kap.%204%20%E2%80%93%20Voraussetzungen%20%28TR%29.mp4"
     }
    },
    {
@@ -37,8 +37,8 @@
     "de": "Genehmigungsurkunde",
     "ar": "وثيقة الترخيص",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Deutsch/PBefG%20Kap.%205%20%E2%80%93%20Genehmigungsurkunde.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Arabisch/PBefG%20Kap.%205%20%E2%80%93%20Genehmigungsurkunde%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -47,9 +47,9 @@
     "de": "Pflichten Taxi und Mietwagen",
     "ar": "واجبات التاكسي والميتفاغن",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Deutsch/PBefG%20Kap.%206%20%E2%80%93%20Pflichten%20Taxi%20und%20Mietwagen.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Arabisch/PBefG%20Kap.%206%20%E2%80%93%20Pflichten%20Taxi%20und%20Mietwagen%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/T%C3%BCrkisch/PBefG%20Kap.%206%20%E2%80%93%20Pflichten%20Taxi%20und%20Mietwagen%20%28TR%29.mp4"
     }
    },
    {
@@ -57,9 +57,9 @@
     "de": "Mobilitätsdaten",
     "ar": "بيانات التنقل",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Deutsch/PBefG%20Kap.%207%20%E2%80%93%20Mobilit%C3%A4tsdaten.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Arabisch/PBefG%20Kap.%207%20%E2%80%93%20Mobilit%C3%A4tsdaten%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/T%C3%BCrkisch/PBefG%20Kap.%207%20%E2%80%93%20Mobilit%C3%A4tsdaten%20%28TR%29.mp4"
     }
    },
    {
@@ -67,9 +67,9 @@
     "de": "Datenschutz",
     "ar": "حماية البيانات",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Deutsch/PBefG%20Kap.%208%20%E2%80%93%20Datenschutz.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Arabisch/PBefG%20Kap.%208%20%E2%80%93%20Datenschutz%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/T%C3%BCrkisch/PBefG%20Kap.%208%20%E2%80%93%20Datenschutz%20%28TR%29.mp4"
     }
    },
    {
@@ -77,9 +77,9 @@
     "de": "Betriebsleiter",
     "ar": "مدير التشغيل",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Deutsch/PBefG%20Kap.%209%20%E2%80%93%20Betriebsleiter.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/Arabisch/PBefG%20Kap.%209%20%E2%80%93%20Betriebsleiter%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/01%20PBefG/T%C3%BCrkisch/PBefG%20Kap.%209%20%E2%80%93%20Betriebsleiter%20%28TR%29.mp4"
     }
    }
   ],
@@ -89,9 +89,9 @@
     "de": "Unternehmer, Gewerbe, Kaufmann",
     "ar": "صاحب العمل والمهنة والتاجر",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/Deutsch/Gewerberecht%20Kap.%201%20%E2%80%93%20Unternehmer%2C%20Gewerbe%2C%20Kaufmann.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/Arabisch/Gewerberecht%20Kap.%201%20%E2%80%93%20Unternehmer%2C%20Gewerbe%2C%20Kaufmann%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/T%C3%BCrkisch/Gewerberecht%20Kap.%201%20%E2%80%93%20Unternehmer%2C%20Gewerbe%2C%20Kaufmann%20%28TR%29.mp4"
     }
    },
    {
@@ -99,9 +99,9 @@
     "de": "Rechtsformen und Haftung",
     "ar": "الأشكال القانونية والمسؤولية",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/Deutsch/Gewerberecht%20Kap.%202%20%E2%80%93%20Rechtsformen%20und%20Haftung.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/Arabisch/Gewerberecht%20Kap.%202%20%E2%80%93%20Rechtsformen%20und%20Haftung%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/T%C3%BCrkisch/Gewerberecht%20Kap.%202%20%E2%80%93%20Rechtsformen%20und%20Haftung%20%28TR%29.mp4"
     }
    },
    {
@@ -109,9 +109,9 @@
     "de": "Handelsregister und Firmenname",
     "ar": "السجل التجاري واسم الشركة",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/Deutsch/Gewerberecht%20Kap.%203%20%E2%80%93%20Handelsregister%20und%20Firmenname.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/Arabisch/Gewerberecht%20Kap.%203%20%E2%80%93%20Handelsregister%20und%20Firmenname%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/T%C3%BCrkisch/Gewerberecht%20Kap.%203%20%E2%80%93%20Handelsregister%20und%20Firmenname%20%28TR%29.mp4"
     }
    },
    {
@@ -119,9 +119,9 @@
     "de": "Verbände, Vereine, Genossenschaft",
     "ar": "الاتحادات والجمعيات والتعاونيات",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/Deutsch/Gewerberecht%20Kap.%204%20%E2%80%93%20Verb%C3%A4nde%2C%20Vereine%2C%20Genossenschaft.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/Arabisch/Gewerberecht%20Kap.%204%20%E2%80%93%20Verb%C3%A4nde%2C%20Vereine%2C%20Genossenschaft%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/T%C3%BCrkisch/Gewerberecht%20Kap.%204%20%E2%80%93%20Verb%C3%A4nde%2C%20Vereine%2C%20Genossenschaft%20%28TR%29.mp4"
     }
    },
    {
@@ -129,9 +129,9 @@
     "de": "Taxizentrale und Funk",
     "ar": "مركز التاكسي والاتصال",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/Deutsch/Gewerberecht%20Kap.%205%20%E2%80%93%20Taxizentrale%20und%20Funk.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/Arabisch/Gewerberecht%20Kap.%205%20%E2%80%93%20Taxizentrale%20und%20Funk%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/T%C3%BCrkisch/Gewerberecht%20Kap.%205%20%E2%80%93%20Taxizentrale%20und%20Funk%20%28TR%29.mp4"
     }
    },
    {
@@ -139,9 +139,9 @@
     "de": "Verträge und Unternehmensverkauf",
     "ar": "العقود وبيع الشركة",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/Deutsch/Gewerberecht%20Kap.%206%20%E2%80%93%20Vertr%C3%A4ge%20und%20Unternehmensverkauf.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/Arabisch/Gewerberecht%20Kap.%206%20%E2%80%93%20Vertr%C3%A4ge%20und%20Unternehmensverkauf%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/02%20Gewerberecht/T%C3%BCrkisch/Gewerberecht%20Kap.%206%20%E2%80%93%20Vertr%C3%A4ge%20und%20Unternehmensverkauf%20%28TR%29.mp4"
     }
    }
   ],
@@ -151,9 +151,9 @@
     "de": "Grundlagen, Betriebsrat, Arbeitsgericht",
     "ar": "الأساسيات ومجلس العمال ومحكمة العمل",
     "src": {
-     "de": "",
-     "ar": "",
-     "tr": ""
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Deutsch/Arbeitsrecht%20Kap.%201%20%E2%80%93%20Grundlagen%2C%20Betriebsrat%2C%20Arbeitsgericht.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Arabisch/Arbeitsrecht%20Kap.%201%20%E2%80%93%20Grundlagen%2C%20Betriebsrat%2C%20Arbeitsgericht%20%28AR%29.mp4",
+     "tr": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/T%C3%BCrkisch/Arbeitsrecht%20Kap.%201%20%E2%80%93%20Grundlagen%2C%20Betriebsrat%2C%20Arbeitsgericht%20%28TR%29.mp4"
     }
    },
    {
@@ -161,8 +161,8 @@
     "de": "Arbeitsvertrag, Urlaub, Probezeit, Befristung",
     "ar": "عقد العمل والإجازة وفترة التجربة",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Deutsch/Arbeitsrecht%20Kap.%202%20%E2%80%93%20Arbeitsvertrag%2C%20Urlaub%2C%20Probezeit%2C%20Befristung.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Arabisch/Arbeitsrecht%20Kap.%202%20%E2%80%93%20Arbeitsvertrag%2C%20Urlaub%2C%20Probezeit%2C%20Befristung%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -171,8 +171,8 @@
     "de": "Kündigung",
     "ar": "إنهاء العقد",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Deutsch/Arbeitsrecht%20Kap.%203%20%E2%80%93%20K%C3%BCndigung.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Arabisch/Arbeitsrecht%20Kap.%203%20%E2%80%93%20K%C3%BCndigung%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -181,8 +181,8 @@
     "de": "Arbeitszeit und Pausen",
     "ar": "ساعات العمل والاستراحات",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Deutsch/Arbeitsrecht%20Kap.%204%20%E2%80%93%20Arbeitszeit%20und%20Pausen.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Arabisch/Arbeitsrecht%20Kap.%204%20%E2%80%93%20Arbeitszeit%20und%20Pausen%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -191,8 +191,8 @@
     "de": "Einstellung, Lohnsteuer, Minijob",
     "ar": "التوظيف وضريبة الأجور والميني جوب",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Deutsch/Arbeitsrecht%20Kap.%205%20%E2%80%93%20Einstellung%2C%20Lohnsteuer%2C%20Minijob.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Arabisch/Arbeitsrecht%20Kap.%205%20%E2%80%93%20Einstellung%2C%20Lohnsteuer%2C%20Minijob%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -201,8 +201,8 @@
     "de": "Sozialversicherung",
     "ar": "التأمينات الاجتماعية",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Deutsch/Arbeitsrecht%20Kap.%206%20%E2%80%93%20Sozialversicherung.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Arabisch/Arbeitsrecht%20Kap.%206%20%E2%80%93%20Sozialversicherung%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -211,8 +211,8 @@
     "de": "BG Verkehr, Umlagen, Krankheit, Mutterschutz",
     "ar": "BG والمرض وحماية الأمومة",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Deutsch/Arbeitsrecht%20Kap.%207%20%E2%80%93%20BG%20Verkehr%2C%20Umlagen%2C%20Krankheit%2C%20Mutterschutz.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/03%20Arbeitsrecht/Arabisch/Arbeitsrecht%20Kap.%207%20%E2%80%93%20BG%20Verkehr%2C%20Umlagen%2C%20Krankheit%2C%20Mutterschutz%20%28AR%29.mp4",
      "tr": ""
     }
    }
@@ -223,8 +223,8 @@
     "de": "Buchführungspflicht und Grundsätze",
     "ar": "واجب المحاسبة ومبادئها",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Deutsch/Finanzen%20Kap.%201%20%E2%80%93%20Buchf%C3%BChrungspflicht%20und%20Grunds%C3%A4tze.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Arabisch/Finanzen%20Kap.%201%20%E2%80%93%20Buchf%C3%BChrungspflicht%20und%20Grunds%C3%A4tze%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -233,8 +233,8 @@
     "de": "Kassenbuch, Journal, GuV, Bilanz",
     "ar": "دفتر الصندوق والميزانية",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Deutsch/Finanzen%20Kap.%202%20%E2%80%93%20Kassenbuch%2C%20Journal%2C%20GuV%2C%20Bilanz.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Arabisch/Finanzen%20Kap.%202%20%E2%80%93%20Kassenbuch%2C%20Journal%2C%20GuV%2C%20Bilanz%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -243,8 +243,8 @@
     "de": "Abschreibung (AfA)",
     "ar": "الإهلاك",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Deutsch/Finanzen%20Kap.%203%20%E2%80%93%20Abschreibung%20%28AfA%29.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Arabisch/Finanzen%20Kap.%203%20%E2%80%93%20Abschreibung%20%28AfA%29%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -253,8 +253,8 @@
     "de": "Betriebsfahrzeug, Privatnutzung, Leasing",
     "ar": "سيارة الشركة والاستخدام الخاص والليزنغ",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Deutsch/Finanzen%20Kap.%204%20%E2%80%93%20Betriebsfahrzeug%2C%20Privatnutzung%2C%20Leasing.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Arabisch/Finanzen%20Kap.%204%20%E2%80%93%20Betriebsfahrzeug%2C%20Privatnutzung%2C%20Leasing%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -263,8 +263,8 @@
     "de": "Steuerarten",
     "ar": "أنواع الضرائب",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Deutsch/Finanzen%20Kap.%205%20%E2%80%93%20Steuerarten.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Arabisch/Finanzen%20Kap.%205%20%E2%80%93%20Steuerarten%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -273,8 +273,8 @@
     "de": "Umsatzsteuer 7 oder 19 Prozent",
     "ar": "ضريبة المبيعات 7 أو 19 بالمية",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Deutsch/Finanzen%20Kap.%206%20%E2%80%93%20Umsatzsteuer%207%20oder%2019%20Prozent.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Arabisch/Finanzen%20Kap.%206%20%E2%80%93%20Umsatzsteuer%207%20oder%2019%20Prozent%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -283,8 +283,8 @@
     "de": "Quittung, Rechnung, E-Rechnung",
     "ar": "الإيصال والفاتورة",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Deutsch/Finanzen%20Kap.%207%20%E2%80%93%20Quittung%2C%20Rechnung%2C%20E-Rechnung.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Arabisch/Finanzen%20Kap.%207%20%E2%80%93%20Quittung%2C%20Rechnung%2C%20E-Rechnung%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -293,8 +293,8 @@
     "de": "Zahlungsverkehr, Kredite, Sicherheiten",
     "ar": "الدفع والقروض والضمانات",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Deutsch/Finanzen%20Kap.%208%20%E2%80%93%20Zahlungsverkehr%2C%20Kredite%2C%20Sicherheiten.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Arabisch/Finanzen%20Kap.%208%20%E2%80%93%20Zahlungsverkehr%2C%20Kredite%2C%20Sicherheiten%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -303,8 +303,8 @@
     "de": "Mahnung, Verjährung, Geschäftsfähigkeit, Insolvenz",
     "ar": "الإنذار والتقادم والإفلاس",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Deutsch/Finanzen%20Kap.%209%20%E2%80%93%20Mahnung%2C%20Verj%C3%A4hrung%2C%20Gesch%C3%A4ftsf%C3%A4higkeit%2C%20Insolvenz.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/04%20Finanzen/Arabisch/Finanzen%20Kap.%209%20%E2%80%93%20Mahnung%2C%20Verj%C3%A4hrung%2C%20Gesch%C3%A4ftsf%C3%A4higkeit%2C%20Insolvenz%20%28AR%29.mp4",
      "tr": ""
     }
    }
@@ -315,8 +315,8 @@
     "de": "Grundregeln für die Prüfung",
     "ar": "قواعد أساسية للامتحان",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/05%20Kostenrechnung/Deutsch/Kostenrechnung%20Kap.%201%20%E2%80%93%20Grundregeln%20f%C3%BCr%20die%20Pr%C3%BCfung.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/05%20Kostenrechnung/Arabisch/Kostenrechnung%20Kap.%201%20%E2%80%93%20Grundregeln%20f%C3%BCr%20die%20Pr%C3%BCfung%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -325,8 +325,8 @@
     "de": "Umsatzsteuer herausrechnen",
     "ar": "استخراج الضريبة",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/05%20Kostenrechnung/Deutsch/Kostenrechnung%20Kap.%202%20%E2%80%93%20Umsatzsteuer%20herausrechnen.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/05%20Kostenrechnung/Arabisch/Kostenrechnung%20Kap.%202%20%E2%80%93%20Umsatzsteuer%20herausrechnen%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -335,8 +335,8 @@
     "de": "Fixe und variable Kosten",
     "ar": "التكاليف الثابتة والمتغيرة",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/05%20Kostenrechnung/Deutsch/Kostenrechnung%20Kap.%203%20%E2%80%93%20Fixe%20und%20variable%20Kosten.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/05%20Kostenrechnung/Arabisch/Kostenrechnung%20Kap.%203%20%E2%80%93%20Fixe%20und%20variable%20Kosten%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -345,8 +345,8 @@
     "de": "Nutzungsausfall nach Unfall",
     "ar": "تعويض توقف السيارة بعد حادث",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/05%20Kostenrechnung/Deutsch/Kostenrechnung%20Kap.%204%20%E2%80%93%20Nutzungsausfall%20nach%20Unfall.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/05%20Kostenrechnung/Arabisch/Kostenrechnung%20Kap.%204%20%E2%80%93%20Nutzungsausfall%20nach%20Unfall%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -355,8 +355,8 @@
     "de": "Deckungsbeitrag und Gewinnschwelle",
     "ar": "هامش المساهمة ونقطة التعادل",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/05%20Kostenrechnung/Deutsch/Kostenrechnung%20Kap.%205%20%E2%80%93%20Deckungsbeitrag%20und%20Gewinnschwelle.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/05%20Kostenrechnung/Arabisch/Kostenrechnung%20Kap.%205%20%E2%80%93%20Deckungsbeitrag%20und%20Gewinnschwelle%20%28AR%29.mp4",
      "tr": ""
     }
    },
@@ -365,8 +365,8 @@
     "de": "Zinsen und Lohn",
     "ar": "الفوائد والرواتب",
     "src": {
-     "de": "",
-     "ar": "",
+     "de": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/05%20Kostenrechnung/Deutsch/Kostenrechnung%20Kap.%206%20%E2%80%93%20Zinsen%20und%20Lohn.mp4",
+     "ar": "https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev/05%20Kostenrechnung/Arabisch/Kostenrechnung%20Kap.%206%20%E2%80%93%20Zinsen%20und%20Lohn%20%28AR%29.mp4",
      "tr": ""
     }
    }
