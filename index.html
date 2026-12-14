@@ -3,84 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taxi-Prüfung Lernapp</title>
-<meta name="theme-color" content="#17150f">
+<title>Taxi Fachkunde – Lern-App Taxi &amp; Mietwagen</title>
+<meta name="claude:search" content="Lern-App zur Fachkundeprüfung für Taxi- und Mietwagenunternehmer mit Erklärungen auf Deutsch und Arabisch, Quizfragen, Prüfungssimulation, Rechentrainer und Video-Lektionen. Dunkelblaue Kopfzeile, große farbige 3D-Kacheln und eine Navigationsleiste unten, wie eine mobile Lern-App.">
+<meta name="theme-color" content="#23246B">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-/* VOICE: friendly, focused study companion – a tool that opens mid-use
-   IDEA: the taxi roof sign + the IHK answer sheet: black/yellow sign band, ivory paper (RAL 1015)
-   PICTURE: the working thing itself – progress ring + subject list at the top
-   COLOUR and TYPE: taxi yellow #f7c81e, sign black #17150f, ivory #f4ecd6; Archivo headings, Inter body, Noto Kufi Arabic for AR
-   LAYOUT: sticky sign bar, one calm column up to 860px, cards stack on phones */
-:root{color-scheme:light dark;
---bg:light-dark(#f4ecd6,#14120c);--paper:light-dark(#fffaf0,#1f1c14);--ink:light-dark(#17150f,#f3ecd8);
---mute:light-dark(#6b6352,#b4aa92);--line:light-dark(#e2d6b6,#3a3426);--y:#f7c81e;--blk:#17150f;
---ok:light-dark(#1d7a46,#5fd08f);--okbg:light-dark(#e3f4e8,#173222);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fbe4e1,#3a1a17)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
-h1{font-size:clamp(28px,6vw,44px);font-weight:800}h2{font-size:24px;font-weight:700}h3{font-size:18px;font-weight:700}
-.ar{direction:rtl;text-align:right;font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.9;white-space:pre-line}
-.top{position:sticky;top:0;z-index:5;background:var(--blk);color:#fff;border-bottom:4px solid var(--y)}
-.top .in{max-width:860px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
-.sign{background:var(--y);color:var(--blk);font:800 15px Archivo,sans-serif;padding:4px 10px;border-radius:4px;letter-spacing:.04em}
-.top a{color:#fff;text-decoration:none}.top .sp{flex:1}
-.top button{background:none;border:1px solid #555;color:#fff;border-radius:999px;padding:6px 12px;font:600 14px Inter;min-height:36px;cursor:pointer}
-main{max-width:860px;margin:auto;padding:20px 16px 80px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:center;background:var(--blk);color:#fff;border-radius:18px;padding:22px;margin-bottom:22px}
-.hero p{color:#d9cfb5;margin:.2em 0}.hero .ar{color:#f3e7c4;font-size:15px}
-.ring{width:150px;height:150px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:12px;border:2px solid var(--blk);background:var(--y);color:var(--blk);font:700 15px Archivo,sans-serif;cursor:pointer;text-decoration:none}
-.b.o{background:transparent;color:var(--ink);border-color:var(--line)}
-.hero .b.o{color:#fff;border-color:#5a523f}
-.b:focus-visible,button:focus-visible,label:focus-within{outline:3px solid var(--y);outline-offset:2px}
+/* DESIGN v1 (approved 13.12.2026): soft 3D tiles, deep navy + indigo / teal / coral / violet accents on a cool light ground.
+   Big targets (>=44px), every action = icon + German word + Arabic helper. Brand name lives in BRAND (one place). */
+:root{color-scheme:light;
+--bg:#EEF0FA;--card:#FFFFFF;--ink:#1B1D3A;--mute:#5B5F7E;--navy:#23246B;--navy2:#C9CBF2;--line:#D9DCF2;--track:#E3E5F6;
+--indigo:#4F46E5;--teal:#0E9F8A;--teal2:#14B8A6;--coral:#F26B3A;--violet:#7C4DDB;
+--ok:#0B6E61;--okbg:#E6F7F4;--bad:#B42318;--badbg:#FDECEA;--y:#14B8A6;--blk:#23246B;--paper:#FFFFFF}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em;text-wrap:balance;font-weight:800}
+h1,h2,h3,b{hyphens:auto;overflow-wrap:break-word}
+h1{font-size:clamp(24px,5.5vw,32px)}h2{font-size:20px}h3{font-size:17px}
+a{color:inherit}
+.ar{direction:rtl;text-align:right;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.85;white-space:pre-line}
+.ari{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;direction:rtl;unicode-bidi:isolate}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(35,36,107,.25)}
+.top .in{max-width:720px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--teal2);color:#0B2F2B;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 4px 10px rgba(20,184,166,.45);text-decoration:none;flex:none}
+.brand{display:flex;flex-direction:column;text-decoration:none;color:#fff;flex:1}
+.brand b{font-size:16px;letter-spacing:.01em}.brand small{font-size:12px;color:var(--navy2)}
+.top button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:700 13px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+main{max-width:720px;margin:auto;padding:18px 16px 120px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 5px 0 var(--line),0 10px 18px rgba(35,36,107,.06)}
 .list{display:grid;gap:10px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.subj{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;color:inherit}
-.num{width:44px;height:44px;border-radius:10px;background:var(--y);color:var(--blk);display:grid;place-items:center;font:800 18px Archivo}
-.subj small{display:block;color:var(--mute);font-size:13px}
-.subj .arname{display:block;font-family:"Noto Kufi Arabic",sans-serif;font-size:13px;color:var(--mute)}
-.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px;width:90px}.bar i{display:block;height:100%;background:var(--ok)}
-.pct{font:700 14px Archivo;text-align:right;white-space:nowrap}
-.tabs{display:flex;gap:6px;margin:10px 0 16px;flex-wrap:wrap}
-.tabs button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px Inter;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--blk);color:var(--y);border-color:var(--blk)}
-.sec{margin-bottom:14px}.sec h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.sec h3 span{font-family:"Noto Kufi Arabic",sans-serif;font-weight:600;font-size:15px;color:var(--mute)}
-.sec ul{margin:.4em 0 0;padding-inline-start:1.2em}.sec li{margin:.25em 0}
-.expl{margin-top:12px;padding:12px 14px;border-radius:10px;background:light-dark(#fbf3d9,#29241a);border-inline-end:4px solid var(--y)}
-.crumb{color:var(--mute);font-size:14px;margin-bottom:6px}.crumb a{color:inherit}
-.q{font:700 19px/1.35 Archivo,sans-serif;margin:6px 0 4px}
-.hint{color:var(--mute);font-size:13px;margin-bottom:12px}
-.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:8px 0;border:2px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;min-height:48px}
-.opt input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blk);flex:none}
-.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
-.fb{margin-top:12px;padding:12px 14px;border-radius:10px}.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
-.fb b{display:block;margin-bottom:4px}
-.prog{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:4px}
-.pbar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}.pbar i{display:block;height:100%;background:var(--y)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-input[type=text]{font:600 18px Inter;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-height:48px;width:200px}
+.crumb{color:var(--mute);font-size:14px;margin-bottom:8px}.crumb a{color:inherit;font-weight:700;text-decoration:none}
+/* home */
+.hello{background:var(--navy);color:#fff;border-radius:24px;padding:20px;margin:-4px 0 18px;box-shadow:0 10px 24px rgba(35,36,107,.28)}
+.hello h1{font-size:24px;margin:0}.hello .ari{color:var(--navy2);font-size:14px;display:block;margin:2px 0 14px}
+.cont{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px;text-decoration:none;box-shadow:0 6px 0 #C5C8EC}
+.cont .k{font-size:12px;font-weight:800;color:var(--ok);text-transform:uppercase;letter-spacing:.06em}
+.cont>span:nth-child(2){flex:1}.cont b{display:block;font-size:16px}.cont small{color:var(--mute);font-size:13px}
+.go{width:44px;height:44px;border-radius:14px;background:var(--teal);display:grid;place-items:center;flex:none;margin-inline-start:auto;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{background:#fff;border-radius:22px;padding:16px;min-height:150px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);box-shadow:0 6px 0 var(--line),0 12px 20px rgba(35,36,107,.10);transition:transform .12s}
+.tile:active{transform:translateY(3px);box-shadow:0 3px 0 var(--line)}
+.tile b{font-size:18px}.tile .ari{font-size:13px;color:var(--mute)}
+.ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.25)}
+.ic{color:#fff}.ic svg{width:28px;height:28px}
+.c0{background:var(--indigo)}.c1{background:var(--teal)}.c2{background:var(--coral)}.c3{background:var(--violet)}
+.ring{width:58px;height:58px;flex:none}
+.small-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+/* subject rows */
+.subj{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:10px 12px;border-radius:18px}
+.num{width:44px;height:44px;border-radius:13px;color:#fff;display:grid;place-items:center;font-weight:800;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.25)}
+.subj .t{flex:1;display:flex;flex-direction:column}.subj .t b{font-size:15px}
+.subj .ari,.subj small{font-size:12px;color:var(--mute)}
+.pct{font-weight:800;font-size:13px;text-align:end;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.bar{height:6px;background:var(--track);border-radius:6px;overflow:hidden;width:56px}.bar i{display:block;height:100%;background:var(--teal)}
+/* subject page */
+.shead{color:#fff;border-radius:24px;padding:18px;margin-bottom:16px;box-shadow:0 10px 24px rgba(35,36,107,.25)}
+.shead h1{margin:0}.shead .ari{color:rgba(255,255,255,.85);display:block}
+.shead .crumb{color:rgba(255,255,255,.8)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#DDE0F3;border-radius:16px;padding:5px;margin:0 0 16px}
+.seg button,.seg a{min-height:46px;border-radius:12px;border:0;background:transparent;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--mute);cursor:pointer;display:grid;place-items:center;text-decoration:none}
+.seg [aria-pressed=true],.seg [aria-current=page]{background:#fff;color:var(--ink);box-shadow:0 3px 0 #C5C8EC}
+.sec{margin-bottom:12px}.sec h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec h3 span{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:15px;color:var(--mute)}
+.sec ul{margin:.4em 0 0;padding-inline-start:1.2em}.sec li{margin:.3em 0}
+.expl{margin-top:12px;padding:12px 14px;border-radius:14px;background:#EEEDFF}
+/* buttons */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 18px;border-radius:16px;border:0;background:var(--teal);color:#fff;font:800 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 6px 12px rgba(14,159,138,.25)}
+.b.o{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.b.i{background:var(--indigo);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 6px 12px rgba(79,70,229,.25)}
+.b.co{background:var(--coral);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 6px 12px rgba(242,107,58,.3)}
+.b:focus-visible,button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--indigo);outline-offset:2px}
+.btns,.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+/* videos */
+.vrow{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.vrow .play{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:#FFF1EB;color:#B8431A}
+.vrow.off{opacity:.55}
+.vrow .t{flex:1}.vrow small{color:var(--mute);font-size:12px}
+.player{border-radius:22px;overflow:hidden;background:#1E1F55;box-shadow:0 8px 0 #C5C8EC,0 16px 28px rgba(35,36,107,.25)}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.soon{aspect-ratio:16/9;display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.langs button{min-height:62px;border-radius:16px;border:2px solid #fff;background:#fff;color:var(--ink);font:800 15px "Plus Jakarta Sans",sans-serif;box-shadow:0 4px 0 var(--line);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.langs button small{font-size:11px;font-weight:600;opacity:.8}
+.langs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.langs button:disabled{opacity:.45;cursor:default}
+/* quiz + calc (same markup as before, new look) */
+.q{font-weight:800;font-size:19px;line-height:1.35;margin:6px 0 4px}
+.qcard{background:var(--navy);color:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 0 #C5C8EC;margin-bottom:6px}
+.qcard .hint{color:var(--navy2)}
+.hint{color:var(--mute);font-size:13px;margin-bottom:8px}
+.opt{display:flex;gap:12px;align-items:center;padding:12px 14px;margin:10px 0;border:3px solid #fff;border-radius:18px;background:#fff;cursor:pointer;min-height:60px;box-shadow:0 4px 0 var(--line);font-weight:600}
+.opt input{width:22px;height:22px;margin:0;accent-color:var(--indigo);flex:none}
+.opt:has(input:checked){border-color:var(--indigo)}
+.opt.right{border-color:var(--teal);background:var(--okbg)}.opt.wrong{border-color:#D23C2C;background:var(--badbg)}
+.fb{margin-top:12px;padding:14px 16px;border-radius:18px}.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb b{display:block;margin-bottom:4px}.fb.ok>b{color:var(--ok)}.fb.no>b{color:var(--bad)}
+.prog{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700;margin-bottom:6px}
+.pbar{height:10px;background:#DDE0F3;border-radius:10px;overflow:hidden;margin-bottom:14px}.pbar i{display:block;height:100%;background:var(--teal);border-radius:10px}
+input[type=text]{font:700 18px "Plus Jakarta Sans",sans-serif;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:54px;width:220px}
 .steps{margin:.4em 0 0;padding-inline-start:1.3em}.steps li{margin:.3em 0;font-variant-numeric:tabular-nums}
-.big{font:800 clamp(40px,10vw,64px) Archivo;color:var(--ink)}
+.big{font-weight:800;font-size:clamp(44px,12vw,64px);color:var(--navy)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px Inter;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--y);color:var(--blk);border-color:var(--blk)}
+.chip{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid #fff;background:#fff;color:var(--ink);font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.chip[aria-pressed=true]{background:var(--violet);color:#fff;border-color:var(--violet)}
+details.card summary{cursor:pointer;min-height:28px}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
-@media(max-width:600px){.hero{grid-template-columns:1fr}.ring{width:120px;height:120px;justify-self:start}.bar{width:60px}}
+/* about */
+.founder{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.photo{width:140px;height:140px;border-radius:36px;background:var(--indigo);color:#fff;display:grid;place-items:center;font-size:48px;font-weight:800;box-shadow:inset 0 -8px 0 rgba(0,0,0,.2),0 14px 28px rgba(79,70,229,.35);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:0 10px max(10px,env(safe-area-inset-bottom))}
+.nav .in{max-width:560px;margin:auto;background:#fff;border-radius:24px;padding:7px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;box-shadow:0 10px 26px rgba(35,36,107,.18)}
+.nav a{min-height:56px;border-radius:18px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:700;text-decoration:none}
+.nav a svg{width:22px;height:22px}
+.nav a[aria-current=page]{background:var(--navy);color:#fff}
 @media(prefers-reduced-motion:no-preference){.pbar i,.bar i{transition:width .4s}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><a href="#home" class="sign">TAXI</a><a href="#home"><b>Unternehmerprüfung</b></a><span class="sp"></span><button id="langBtn" type="button">DE + عربي</button></div></header>
+<header class="top"><div class="in"><a href="#home" class="logo" id="logo" aria-label="Start">T</a><a href="#home" class="brand"><b id="bname">Taxi Fachkunde</b><small id="btag">Taxi &amp; Mietwagen · Fachkunde</small></a><button id="langBtn" type="button">DE + عربي</button></div></header>
 <main id="app"><p>Lädt …</p></main>
+<nav class="nav" aria-label="Hauptmenü"><div class="in" id="nav"></div></nav>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -97,32 +144,198 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const langLabel={both:'DE + عربي',de:'Nur DE',ar:'عربي فقط'};
 $('#langBtn').textContent=langLabel[lang];
 $('#langBtn').onclick=()=>{lang={both:'de',de:'ar',ar:'both'}[lang];store.set('lang',lang);$('#langBtn').textContent=langLabel[lang];route()};
-const qid=(s,i)=>s+'#'+i;
-function subjStats(s){const n=s.quiz.length;let done=0,right=0;s.quiz.forEach((q,i)=>{const t=stats[qid(s.id,i)];if(t){done++;if(t.last)right++}});return{n,done,right,pct:n?Math.round(right/n*100):0}}
-function ring(p){const c=2*Math.PI*52;return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${p}% richtig"><circle cx="60" cy="60" r="52" fill="none" stroke="#3a3426" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#f7c81e" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" fill="#fff" font-family="Archivo" font-weight="800" font-size="28">${p}%</text><text x="60" y="80" text-anchor="middle" fill="#d9cfb5" font-family="Inter" font-size="11">richtig</text></svg>`}
+const qid=q=>q.id; // stable question id from data.json (e.g. pbefg-q001)
+// Reads "1.421,72", "1421,72", "1421.72", "55.914", "1 421 €" the way a German user means it.
+function readNum(v){v=String(v).trim().replace(/\s|€|%/g,'');if(!v)return NaN;
+  if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');
+  return parseFloat(v)}
+// Approximate answers count as right: rounding to whole numbers or a tiny difference (0.1 %) is fine.
+function near(n,a,dec){if(!isFinite(n))return false;const d=Math.abs(n-a);
+  return d<=(dec?0.011:0.5)||Math.round(n)===Math.round(a)||d<=Math.abs(a)*0.001}
+// ---------- Brand (name still open: change it here only) ----------
+const BRAND={name:'Taxi Fachkunde',letter:'T',tag:'Arbeitstitel · Name folgt',email:''}; // email: e.g. info@<domain>.de once the domain exists
+$('#bname').textContent=BRAND.name;$('#btag').textContent=BRAND.tag;$('#logo').textContent=BRAND.letter;
+let V={subjects:{}}; // video catalog (videos.json)
+const COL=['c0','c1','c2','c3'],HEX=['#4F46E5','#0E9F8A','#F26B3A','#7C4DDB'];
+const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={
+ home:svg('<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+ book:svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>'),
+ video:svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>'),
+ exam:svg('<path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="m9 13 2 2 4-4"/>'),
+ calc:svg('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h1M12 11h1M8.5 14.5h1M12 14.5h1M8.5 18h1M12 18h1M15.5 11v7"/>'),
+ user:svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
+ play:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>'
+};
+const white=x=>x.replace('stroke="currentColor"','stroke="#fff"');
+function nav(){const h=(location.hash.slice(1)||'home');const cur=h==='home'?'home':/^(learn|s-)/.test(h)?'learn':/^(videos|v-|p-)/.test(h)?'videos':/^(exam|q-|wrong|calc|case)/.test(h)?'exam':/^(konto|login|abo|about|kontakt|impressum|datenschutz)$/.test(h)?'konto':'';
+  $('#nav').innerHTML=[['home','Start',I.home],['learn','Lernen',I.book],['videos','Videos',I.video],['exam','Prüfung',I.exam],['konto','Konto',I.user]].map(([k,t,ic])=>`<a href="#${k}"${cur===k?' aria-current="page"':''}>${ic}${t}</a>`).join('')}
+
+function subjStats(s){const n=s.quiz.length;let done=0,right=0;s.quiz.forEach(q=>{const t=stats[qid(q)];if(t){done++;if(t.last)right++}});return{n,done,right,pct:n?Math.round(right/n*100):0}}
+function ring(p){const c=2*Math.PI*24;return `<svg class="ring" viewBox="0 0 58 58" role="img" aria-label="${p}% richtig"><circle cx="29" cy="29" r="24" fill="none" stroke="#E3E5F6" stroke-width="7"/><circle cx="29" cy="29" r="24" fill="none" stroke="#14B8A6" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="13" fill="#1B1D3A">${p}%</text></svg>`}
 
 function home(){
   let tot=0,ok=0;D.forEach(s=>{const t=subjStats(s);tot+=t.n;ok+=t.right});
   const p=tot?Math.round(ok/tot*100):0;
-  app.innerHTML=`<section class="hero"><div><h1>Fachkundeprüfung Taxi &amp; Mietwagen</h1>
-  <p>${D.length} Fächer · ${tot} Prüfungsfragen · unbegrenzte Rechenaufgaben</p>
-  <p class="ar">شرح بالألماني وبالعربي، وأسئلة على نمط امتحان IHK. ابدأ بمادة، أو جرّب امتحان تجريبي.</p>
-  <div class="btns"><a class="b" href="#exam">Prüfungssimulation</a><a class="b o" href="#calc">Rechentrainer</a><a class="b o" href="#wrong">Fehler wiederholen</a></div></div>${ring(p)}</section>
-  <h2>Fächer</h2><div class="list">${D.map((s,i)=>{const t=subjStats(s);return `<a class="card subj" href="#s-${s.id}"><span class="num">${i+1}</span><span><b>${esc(s.de)}</b><span class="arname">${esc(s.ar)}</span><small>${s.sections.length} Kapitel · ${t.n} Fragen · ${t.done} bearbeitet</small></span><span class="pct">${t.pct}%<span class="bar"><i style="width:${t.pct}%"></i></span></span></a>`}).join('')}</div>
+  const last=D.find(x=>x.id===store.get('last',''))||D[0];
+  const nWrong=allItems().filter(x=>stats[x.id]&&stats[x.id].last===false).length;
+  app.innerHTML=`<section class="hello"><h1>Hallo!</h1><span class="ari">أهلاً! كمّل من وين ما وقفت.</span>
+  <a class="cont" href="#s-${last.id}">${ring(p)}<span><span class="k">Weiterlernen</span><b>${esc(last.de)}</b><small>${D.length} Fächer · ${tot} Prüfungsfragen</small></span><span class="go">${I.play.replace('currentColor','#fff')}</span></a></section>
+  <h2>Was möchtest du machen?</h2>
+  <div class="tiles">
+   <a class="tile" href="#learn"><span class="ic c0">${white(I.book)}</span><b>Lernen</b><span class="ari">الدروس والشرح</span></a>
+   <a class="tile" href="#videos"><span class="ic c2">${white(I.video)}</span><b>Videos</b><span class="ari">فيديوهات قصيرة</span></a>
+   <a class="tile" href="#exam"><span class="ic c1">${white(I.exam)}</span><b>Prüfung üben</b><span class="ari">امتحان تجريبي (40 سؤال)</span></a>
+   <a class="tile" href="#calc"><span class="ic c3">${white(I.calc)}</span><b>Rechnen</b><span class="ari">تمارين الحساب</span></a>
+  </div>
+  <div class="small-links"><a class="b o" href="#wrong">Fehler wiederholen${nWrong?` (${nWrong})`:''}</a><a class="b o" href="#case">Fallstudie</a><a class="b o" href="#about">Über uns</a></div>
   <p class="note">Erklärungen und Fragen sind eigene Formulierungen auf Basis der Lerninhalte; Stand Nov. 2026. Örtliche Taxiordnung und Tarif immer selbst prüfen.</p>`;
 }
-
+function subjRow(s,i,href,extra){const t=subjStats(s);return `<a class="card subj" href="${href}"><span class="num ${COL[i%4]}">${i+1}</span><span class="t"><b>${esc(s.de)}</b><span class="ari">${esc(s.ar)}</span><small>${extra||`${s.sections.length} Kapitel · ${t.n} Fragen · ${t.done} bearbeitet`}</small></span><span class="pct">${t.pct}%<span class="bar"><i style="width:${t.pct}%"></i></span></span></a>`}
+function learn(){
+  app.innerHTML=`<h1>Lernen</h1><p class="ar" style="margin:0 0 12px">${D.length} مادة · اختار مادة وابدأ</p><div class="list">${D.map((s,i)=>subjRow(s,i,'#s-'+s.id)).join('')}</div>`;scrollTo(0,0);
+}
+function shead(s,tab){const i=D.indexOf(s);return `<section class="shead" style="background:${HEX[i%4]}"><div class="crumb"><a href="#learn">Lernen</a> › Fach ${i+1} von ${D.length}</div><h1>${esc(s.de)}</h1><span class="ari">${esc(s.ar)}</span></section>
+  <nav class="seg" aria-label="Bereich"><a href="#s-${s.id}"${tab==='read'?' aria-current="page"':''}>Lesen</a><a href="#v-${s.id}"${tab==='video'?' aria-current="page"':''}>Videos</a><a href="#q-${s.id}">Quiz</a></nav>`}
 function subject(id){
   const s=D.find(x=>x.id===id);if(!s)return home();
+  store.set('last',id);
   const t=subjStats(s);
-  app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › ${esc(s.de)}</div><h1>${esc(s.de)}</h1><p class="ar" style="margin:0">${esc(s.ar)}</p>
-  <div class="btns"><a class="b" href="#q-${s.id}">Quiz starten (${t.n} Fragen)</a>${s.id==='kostenrechnung'?'<a class="b o" href="#calc">Rechentrainer</a>':''}</div>
-  <div class="tabs" role="group" aria-label="Sprache">${['both','de','ar'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${lang===l}">${langLabel[l]}</button>`).join('')}</div>
-  ${s.sections.map((x,i)=>`<article class="card sec"><h3>${i+1}. ${esc(x.de)} <span>${esc(x.ar)}</span></h3>
+  app.innerHTML=shead(s,'read')+`${s.sections.map((x,i)=>`<article class="card sec"><h3>${i+1}. ${esc(x.de)} <span>${esc(x.ar)}</span></h3>
   ${lang!=='ar'?`<ul>${x.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
   ${lang!=='de'?`<div class="expl ar">${esc(x.exp)}</div>`:''}</article>`).join('')}
-  <div class="btns"><a class="b" href="#q-${s.id}">Weiter zum Quiz</a></div>`;
-  app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);$('#langBtn').textContent=langLabel[lang];subject(id)});
+  <div class="btns"><a class="b" href="#q-${s.id}">Quiz starten (${t.n} Fragen)</a>${s.id==='kostenrechnung'?'<a class="b o" href="#calc">Rechentrainer</a>':''}</div>`;
+  scrollTo(0,0);
+}
+// ---------- Videos ----------
+const VL=[['de','Deutsch','Einfache Sprache'],['ar','العربية','شرح بالعربي'],['tr','Türkçe','Türkçe anlatım']];
+let vlang=store.get('vlang',lang==='ar'?'ar':'de');
+const vcount=id=>(V.subjects[id]||[]).filter(c=>c.src[vlang]).length;
+function videos(){
+  app.innerHTML=`<h1>Videos</h1><p class="ar" style="margin:0 0 12px">فيديو قصير لكل فصل. اختار اللغة جوا الفيديو.</p><div class="list">${D.map((s,i)=>{const ch=V.subjects[s.id]||[];return subjRow(s,i,'#v-'+s.id,ch.length?`${ch.length} Videos`:'Videos kommen bald')}).join('')}</div>`;scrollTo(0,0);
+}
+function vsubj(id){
+  const s=D.find(x=>x.id===id);if(!s)return videos();
+  const ch=V.subjects[id]||[];
+  app.innerHTML=shead(s,'video')+(ch.length?`<div class="list">${ch.map(c=>{const any=c.src.de||c.src.ar||c.src.tr;return `<a class="card vrow${any?'':' off'}" href="#p-${id}~${encodeURIComponent(c.k)}"><span class="play">${I.play}</span><span class="t"><b>Kap. ${esc(c.k)} – ${esc(c.de)}</b><br><span class="ari" style="font-size:13px;color:var(--mute)">${esc(c.ar)}</span><br><small>${any?['de','ar','tr'].filter(l=>c.src[l]).map(l=>l.toUpperCase()).join(' · '):'kommt bald · قريباً'}</small></span></a>`}).join('')}</div>`:`<div class="card"><b>Videos kommen bald.</b><p class="ar" style="margin:4px 0 0">الفيديوهات لهالمادة قيد التحضير.</p></div>`);
+  scrollTo(0,0);
+}
+function play(id,k){
+  const s=D.find(x=>x.id===id),ch=V.subjects[id]||[],i=ch.findIndex(c=>c.k===k);if(!s||i<0)return vsubj(id);
+  const c=ch[i],src=c.src[vlang],prev=ch[i-1],next=ch[i+1];
+  app.innerHTML=`<div class="crumb"><a href="#v-${id}">${esc(s.de)}</a> › Kapitel ${esc(c.k)}</div><h1>${esc(c.de)}</h1><p class="ar" style="margin:0 0 12px">${esc(c.ar)}</p>
+  <section class="player" aria-label="Video">${src?`<video controls playsinline preload="metadata" src="${esc(src)}"></video>`:`<div class="soon"><div><b>Dieses Video kommt bald.</b><br><span class="ari">هالفيديو رح يكون جاهز قريباً</span></div></div>`}</section>
+  <div class="langs" role="group" aria-label="Sprache des Videos">${VL.map(([l,n,h])=>`<button type="button" data-l="${l}" aria-pressed="${vlang===l}">${n}<small>${c.src[l]?h:'bald · قريباً'}</small></button>`).join('')}</div>
+  <div class="row"><a class="b" href="#q-${id}">Quiz zum Fach</a>${next?`<a class="b o" href="#p-${id}~${encodeURIComponent(next.k)}">Nächstes Video</a>`:''}${prev?`<a class="b o" href="#p-${id}~${encodeURIComponent(prev.k)}">Vorheriges</a>`:''}</div>`;
+  app.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{vlang=b.dataset.l;store.set('vlang',vlang);play(id,k)});
+  scrollTo(0,0);
+}
+
+// ---------- Konto: Anmelden / Registrieren, Abo, Kontakt, Rechtliches (Vorschau: noch ohne Backend) ----------
+const PREVIEW_NOTE='Vorschau: Anmelden und Bezahlen funktionieren erst, wenn das Backend (Supabase) angeschlossen ist. · معاينة: التسجيل والدفع بيشتغلوا بعد ربط السيرفر.';
+const row=(href,ic,t,ar)=>`<a class="card vrow" href="${href}"><span class="play" style="background:#EEEDFF;color:#3730A3">${ic}</span><span class="t"><b>${t}</b><br><span class="ari" style="font-size:13px;color:var(--mute)">${ar}</span></span></a>`;
+function konto(){
+  app.innerHTML=`<section class="hello"><h1>Konto</h1><span class="ari">حسابك والاشتراك</span>
+  <div class="row" style="margin-top:0"><a class="b" href="#login" data-tab="in">Anmelden</a><a class="b o" href="#login" data-tab="up">Registrieren</a></div></section>
+  <div class="list">
+   ${row('#abo',I.exam,'Abo &amp; Preise','الاشتراك والأسعار')}
+   ${row('#about',I.user,'Über uns','من نحن')}
+   ${row('#kontakt',svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/>'),'Kontakt','تواصل معنا')}
+   ${row('#impressum',I.book,'Impressum','بيانات الناشر')}
+   ${row('#datenschutz',I.book,'Datenschutz','حماية البيانات')}
+  </div>`;
+  app.querySelectorAll('[data-tab]').forEach(a=>a.onclick=()=>store.set('loginTab',a.dataset.tab));
+  scrollTo(0,0);
+}
+function login(){
+  const up=store.get('loginTab','in')==='up';
+  app.innerHTML=`<div class="crumb"><a href="#konto">Konto</a> › ${up?'Registrieren':'Anmelden'}</div>
+  <nav class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))" aria-label="Anmelden oder registrieren"><button type="button" data-t="in" aria-pressed="${!up}">Anmelden</button><button type="button" data-t="up" aria-pressed="${up}">Registrieren</button></nav>
+  <form class="card" id="lf">${up?`<label style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px"><b>Vorname</b><input type="text" autocomplete="given-name" style="width:100%"></label>`:''}
+   <label style="display:flex;flex-direction:column;gap:6px"><b>E-Mail-Adresse</b><input type="text" inputmode="email" autocomplete="email" placeholder="name@beispiel.de" style="width:100%"></label>
+   <p class="ar" style="margin:8px 0 0">ما في كلمة سر. بنبعتلك كود على الإيميل وبتدخل فيه.</p>
+   ${up?`<label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px"><input type="checkbox" style="width:22px;height:22px;flex:none"><span>Ich akzeptiere die <a href="#impressum">AGB</a> und die <a href="#datenschutz">Datenschutzerklärung</a>.</span></label>`:''}
+   <div class="row"><button class="b i" type="submit" style="flex:1">${up?'Konto erstellen':'Code senden'}</button></div>
+   <div id="lmsg"></div></form>
+  <div class="row"><a class="b o" href="#home" style="flex:1">Ohne Konto weiter (Gast)</a></div>`;
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{store.set('loginTab',b.dataset.t);login()});
+  $('#lf').onsubmit=e=>{e.preventDefault();$('#lmsg').innerHTML=`<div class="fb" style="background:#EEEDFF">${esc(PREVIEW_NOTE)}</div>`};
+  scrollTo(0,0);
+}
+function abo(){
+  const ok='<span style="color:var(--teal);font-weight:800">✓</span>',no='<span style="color:#9AA0C4">–</span>';
+  const F=[['PBefG komplett lernen',1,1],['Alle 11 Fächer',0,1],['Alle 189+ Prüfungsfragen',0,1],['Videos (DE · AR · TR)',0,1],['Rechentrainer &amp; Fallstudien',0,1],['Prüfungssimulation',0,1],['Fortschritt auf allen Geräten',0,1]];
+  app.innerHTML=`<div class="crumb"><a href="#konto">Konto</a> › Abo</div><h1>Abo &amp; Preise</h1><p class="ar" style="margin:0 0 14px">جرّب مجاناً، وبعدين اختار الاشتراك اللي بيناسبك.</p>
+  <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+   <article class="card"><h2>Kostenlos</h2><div class="big" style="font-size:36px">0 €</div><p class="hint">Zum Ausprobieren · للتجربة</p>
+    <ul class="steps" style="list-style:none;padding:0">${F.map(f=>`<li>${f[1]?ok:no} ${f[0]}</li>`).join('')}</ul><a class="b o" href="#home" style="width:100%">Weiter kostenlos</a></article>
+   <article class="card" style="outline:3px solid var(--indigo)"><span class="hint" style="font-weight:800;color:var(--indigo)">EMPFOHLEN · الأفضل</span><h2>Premium</h2>
+    <div class="big" style="font-size:36px">[Preis] €</div><p class="hint">pro Monat oder bis zur Prüfung · شهري أو لحد الامتحان</p>
+    <ul class="steps" style="list-style:none;padding:0">${F.map(f=>`<li>${f[2]?ok:no} ${f[0]}</li>`).join('')}</ul><button class="b i" type="button" id="buy" style="width:100%">Premium starten</button></article>
+  </div><div id="amsg"></div>
+  <p class="note">Preise werden vor dem Start festgelegt. In der App für iPhone/Android läuft das Abo über den App Store bzw. Google Play.</p>`;
+  $('#buy').onclick=()=>{$('#amsg').innerHTML=`<div class="fb" style="background:#EEEDFF;margin-top:12px">${esc(PREVIEW_NOTE)}</div>`};
+  scrollTo(0,0);
+}
+function kontakt(){
+  const mail=BRAND.email;
+  app.innerHTML=`<div class="crumb"><a href="#konto">Konto</a> › Kontakt</div><h1>Kontakt</h1><p class="ar" style="margin:0 0 14px">عندك سؤال أو اقتراح؟ اكتبلنا.</p>
+  <article class="card"><b>E-Mail</b><p style="margin:.3em 0 0;font-size:18px;font-weight:800">${mail?`<a href="mailto:${esc(mail)}">${esc(mail)}</a>`:'info@[name-der-app].de'}</p>
+   <p class="hint" style="margin-top:6px">${mail?'Wir antworten in der Regel innerhalb von 2 Werktagen.':'Die Adresse folgt, sobald Name und Domain feststehen.'}</p></article>
+  <form class="card" id="kf" style="margin-top:14px"><h2>Nachricht schreiben</h2>
+   <label style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px"><b>Name</b><input type="text" autocomplete="name" style="width:100%"></label>
+   <label style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px"><b>E-Mail</b><input type="text" inputmode="email" autocomplete="email" style="width:100%"></label>
+   <label style="display:flex;flex-direction:column;gap:6px"><b>Nachricht</b><textarea rows="5" style="font:500 16px 'Plus Jakarta Sans',sans-serif;padding:12px 14px;border-radius:16px;border:2px solid var(--line);width:100%"></textarea></label>
+   <div class="row"><button class="b" type="submit" style="flex:1">Senden</button></div><div id="kmsg"></div></form>`;
+  $('#kf').onsubmit=e=>{e.preventDefault();$('#kmsg').innerHTML=`<div class="fb" style="background:#EEEDFF;margin-top:12px">Vorschau: Das Formular wird mit dem Backend verbunden. · المعاينة: النموذج بيشتغل بعد ربط السيرفر.</div>`};
+  scrollTo(0,0);
+}
+function legal(kind){
+  const t=kind==='impressum'?'Impressum':'Datenschutzerklärung';
+  app.innerHTML=`<div class="crumb"><a href="#konto">Konto</a> › ${t}</div><h1>${t}</h1>
+  <article class="card"><p><b>Wird vor dem Start ergänzt.</b></p><p>${kind==='impressum'?'Pflichtangaben nach § 5 DDG: Name und Anschrift des Anbieters, E-Mail-Adresse, ggf. Umsatzsteuer-ID.':'Welche Daten die App speichert (z. B. E-Mail, Lernfortschritt), wo (Server in der EU), wie lange, und welche Rechte Nutzer haben (DSGVO).'}</p>
+  <p class="ar">${kind==='impressum'?'بيانات الناشر الإلزامية بألمانيا، بتنضاف قبل إطلاق التطبيق.':'سياسة الخصوصية حسب قانون حماية البيانات الأوروبي، بتنضاف قبل الإطلاق.'}</p></article>`;
+  scrollTo(0,0);
+}
+
+// ---------- Über uns (DE / AR / TR) ----------
+const ABOUT={
+de:{dir:'ltr',tab:'Deutsch',title:'Über uns',lead:'Eine Idee mit einem klaren Ziel',blocks:[
+ ['',`Mein Name ist Ahmad Jamil Mosis. Ich habe Computer Engineering studiert (B.Sc.) und interessiere mich besonders für Technologie, digitale Lösungen und Bildung.`,`Mit ${BRAND.name} habe ich eine Lernplattform entwickelt, die Menschen dabei unterstützt, sich einfacher und besser auf die IHK-Fachkundeprüfung für den Taxi- und Mietwagenverkehr vorzubereiten.`],
+ ['Warum haben wir diese App entwickelt?','Die Vorbereitung auf eine Prüfung ist nicht immer einfach – besonders dann, wenn die Lernmaterialien kompliziert sind oder eine Sprachbarriere besteht.','Deshalb entstand die Idee einer modernen, benutzerfreundlichen Lernplattform, die das Lernen einfacher, verständlicher und flexibler macht. Unser Ziel: Jeder soll in seinem eigenen Tempo lernen und sich Schritt für Schritt auf die Prüfung vorbereiten können.'],
+ ['Lernen in drei Sprachen','Deutsch · العربية (Arabisch) · Türkçe (Türkisch). So kann jeder die Sprache wählen, in der er am besten lernt.','Die App verbindet übersichtliche Lerntexte, verständliche Erklärungen, Lernvideos und Übungsfragen. Rechenaufgaben, Fallstudien und Prüfungssimulationen helfen, das Gelernte zu festigen.'],
+ ['Unsere Vision','Wir möchten Lernen einfacher und für mehr Menschen zugänglich machen – mit einer zuverlässigen digitalen Lernplattform, die Menschen auf ihrem Weg zur beruflichen Qualifikation begleitet.']],
+ motto:'Einfach lernen. Besser verstehen. Sicher vorbereitet sein.',role:'Gründer & Entwickler',
+ note:`${BRAND.name} ist ein unabhängiges Lernangebot und steht in keiner Verbindung zur IHK.`},
+ar:{dir:'rtl',tab:'العربية',title:'من نحن',lead:'فكرة بهدف واضح',blocks:[
+ ['',`اسمي أحمد جميل موسيس. درستُ هندسة الحاسوب (بكالوريوس)، ويهمّني بشكل خاص مجال التكنولوجيا والحلول الرقمية والتعليم.`,`من خلال ${BRAND.name} طوّرتُ منصّة تعليمية تساعد الناس على التحضير بشكل أسهل وأفضل لامتحان الكفاءة المهنية (Fachkundeprüfung) لدى غرفة التجارة والصناعة IHK في مجال التاكسي وسيارات الأجرة (Mietwagen).`],
+ ['لماذا طوّرنا هذا التطبيق؟','التحضير للامتحان ليس سهلاً دائماً، خصوصاً عندما تكون المواد الدراسية معقّدة أو عندما تكون اللغة عائقاً.','لذلك جاءت فكرة منصّة تعليمية حديثة وسهلة الاستخدام، تجعل التعلّم أسهل وأوضح وأكثر مرونة. هدفنا أن يتمكّن كل شخص من التعلّم بالسرعة التي تناسبه، والتحضير للامتحان خطوة بخطوة.'],
+ ['التعلّم بثلاث لغات','الألمانية · العربية · التركية. هكذا يختار كل شخص اللغة التي يتعلّم بها بشكل أفضل.','يجمع التطبيق بين نصوص تعليمية واضحة، وشروحات مفهومة، وفيديوهات تعليمية، وأسئلة تدريبية. كما تساعد التمارين الحسابية ودراسات الحالة والامتحانات التجريبية على تثبيت ما تعلّمته.'],
+ ['رؤيتنا','نريد أن نجعل التعلّم أسهل ومتاحاً لعدد أكبر من الناس، من خلال منصّة تعليمية رقمية موثوقة ترافق الناس في طريقهم نحو التأهيل المهني.']],
+ motto:'تعلّم بسهولة. افهم بشكل أفضل. كن مستعداً بثقة.',role:'المؤسس والمطوّر',
+ note:`${BRAND.name} منصّة تعليمية مستقلة، وليس لها أي ارتباط بغرفة التجارة والصناعة IHK.`},
+tr:{dir:'ltr',tab:'Türkçe',title:'Hakkımızda',lead:'Net bir hedefi olan bir fikir',blocks:[
+ ['',`Benim adım Ahmad Jamil Mosis. Bilgisayar Mühendisliği okudum (lisans) ve özellikle teknoloji, dijital çözümler ve eğitimle ilgileniyorum.`,`${BRAND.name} ile insanların taksi ve kiralık araç (Mietwagen) işletmeciliği için IHK yeterlilik sınavına (Fachkundeprüfung) daha kolay ve daha iyi hazırlanmalarına yardımcı olan bir öğrenme platformu geliştirdim.`],
+ ['Bu uygulamayı neden geliştirdik?','Bir sınava hazırlanmak her zaman kolay değildir – özellikle ders materyalleri karmaşık olduğunda ya da dil bir engel oluşturduğunda.','Bu yüzden öğrenmeyi daha kolay, daha anlaşılır ve daha esnek hâle getiren modern ve kullanıcı dostu bir öğrenme platformu fikri doğdu. Hedefimiz: Herkes kendi hızında öğrenebilmeli ve sınava adım adım hazırlanabilmeli.'],
+ ['Üç dilde öğrenme','Almanca · Arapça · Türkçe. Böylece herkes en iyi öğrendiği dili seçebilir.','Uygulama anlaşılır ders metinlerini, kolay açıklamaları, eğitim videolarını ve alıştırma sorularını bir araya getirir. Hesaplama alıştırmaları, vaka çalışmaları ve sınav simülasyonları öğrendiklerinizi pekiştirmenize yardımcı olur.'],
+ ['Vizyonumuz','Öğrenmeyi daha kolay ve daha çok insan için erişilebilir kılmak istiyoruz – insanlara mesleki yeterlilik yolunda eşlik eden güvenilir bir dijital öğrenme platformuyla.']],
+ motto:'Kolay öğren. Daha iyi anla. Sınava güvenle hazırlan.',role:'Kurucu ve Geliştirici',
+ note:`${BRAND.name} bağımsız bir eğitim platformudur ve IHK ile hiçbir bağlantısı yoktur.`}
+};
+let aboutLang=store.get('aboutLang',lang==='ar'?'ar':'de');
+function about(){
+  const L=ABOUT[aboutLang]||ABOUT.de,fs=L.dir==='rtl'?' style="font-family:\'IBM Plex Sans Arabic\',sans-serif"':'';
+  app.innerHTML=`<section class="card founder"><div class="photo"><img src="img/founder.jpg" alt="Ahmad Mosis" width="140" height="140"></div>
+  <div><h1 style="margin:0">Ahmad Mosis</h1><span class="hint" dir="${L.dir}">${esc(L.role)} · ${esc(BRAND.name)}</span></div></section>
+  <nav class="seg" aria-label="Sprache" style="margin-top:16px">${Object.entries(ABOUT).map(([k,x])=>`<button type="button" data-l="${k}" aria-pressed="${k===aboutLang}">${x.tab}</button>`).join('')}</nav>
+  <article class="card" dir="${L.dir}" lang="${aboutLang}"${fs}><h2 style="margin:0">${esc(L.title)}</h2><p style="color:var(--mute);font-weight:700;margin:.2em 0 1em">${esc(L.lead)}</p>
+  ${L.blocks.map(([h,...ps])=>`${h?`<h3 style="margin-top:1.1em">${esc(h)}</h3>`:''}${ps.map(t=>`<p>${esc(t)}</p>`).join('')}`).join('')}
+  <p class="qcard" style="text-align:center;font-weight:800;font-size:18px;margin:18px 0 8px">${esc(L.motto)}</p>
+  <p style="margin-top:14px"><b>Ahmad Mosis</b><br>${esc(L.role)}</p>
+  <p class="note">${esc(L.note)}</p></article>
+  <div class="row"><a class="b" href="#kontakt">Kontakt</a><a class="b o" href="#home">Zur Startseite</a></div>`;
+  app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{aboutLang=b.dataset.l;store.set('aboutLang',aboutLang);about()});
   scrollTo(0,0);
 }
 
@@ -136,10 +349,10 @@ function drawQ(){
   const multi=q.c.length>1;
   app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › ${esc(Q.title)}</div>
   <div class="prog"><span>Frage ${Q.i+1} / ${Q.list.length}</span><span>${Q.score} richtig</span></div><div class="pbar"><i style="width:${Q.i/Q.list.length*100}%"></i></div>
-  ${it.sname?`<div class="hint">${esc(it.sname)}</div>`:''}
-  <div class="q">${esc(q.q)}</div><div class="hint">${multi?'Mehrere Antworten richtig · أكتر من جواب صح':'Eine Antwort richtig · جواب واحد صح'}</div>
+  ${it.sname?`<div class="hint" style="font-weight:700">${esc(it.sname)}</div>`:''}
+  <div class="qcard"><div class="hint">${multi?'Mehrere Antworten richtig · أكتر من جواب صح':'Eine Antwort richtig · جواب واحد صح'}</div><div class="q">${esc(q.q)}</div></div>
   <form id="qf">${order.map(k=>`<label class="opt" data-k="${k}"><input type="${multi?'checkbox':'radio'}" name="a" value="${k}"><span>${esc(q.o[k])}</span></label>`).join('')}
-  <div id="fb"></div><div class="row"><button class="b" id="go" type="submit">Prüfen</button><a class="b o" href="${Q.back}">Beenden</a></div></form>`;
+  <div id="fb"></div><div class="row"><button class="b" id="go" type="submit">Prüfen</button><button class="b o" id="reveal" type="button">Antwort anzeigen</button><a class="b o" href="${Q.back}">Beenden</a></div></form>`;
   $('#qf').onsubmit=e=>{e.preventDefault();if(Q.answered){Q.i++;Q.answered=false;return drawQ()}
     const sel=[...app.querySelectorAll('input:checked')].map(x=>+x.value);if(!sel.length)return;
     const ok=sel.length===q.c.length&&sel.every(k=>q.c.includes(k));
@@ -147,7 +360,12 @@ function drawQ(){
     const st=stats[it.id]||{r:0,w:0};ok?st.r++:st.w++;st.last=ok;stats[it.id]=st;store.set('stats',stats);
     if(ok)Q.score++;
     $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Richtig! ✓ صح':'Leider falsch ✗ غلط'}</b><div class="ar">${esc(q.ex)}</div></div>`;
-    Q.answered=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';$('#go').focus()};
+    Q.answered=true;$('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';$('#go').focus()};
+  // show the right answer without answering (does not count as right or wrong)
+  $('#reveal').onclick=()=>{if(Q.answered)return;
+    app.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(q.c.includes(k))l.classList.add('right')});
+    $('#fb').innerHTML=`<div class="fb" style="background:#fff;box-shadow:0 3px 0 var(--line)"><b>Richtige Antwort${q.c.length>1?'en':''} · الجواب الصح</b>${q.c.map(k=>`<div>✓ ${esc(q.o[k])}</div>`).join('')}<div class="ar" style="margin-top:8px">${esc(q.ex)}</div></div>`;
+    Q.answered=true;$('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';$('#go').focus()};
   scrollTo(0,0);
 }
 function endQuiz(){
@@ -157,11 +375,11 @@ function endQuiz(){
   <div class="row"><button class="b" id="again" type="button">Nochmal</button><a class="b o" href="#wrong">Fehler wiederholen</a><a class="b o" href="${Q.back}">Zurück</a></div>`;
   $('#again').onclick=()=>{const l=shuffle(Q.list).map(x=>({...x,order:null}));startQuiz(l,Q.title,Q.back)};
 }
-function allItems(){const a=[];D.forEach(s=>s.quiz.forEach((q,i)=>a.push({q,id:qid(s.id,i),sname:s.de})));return a}
-function quizFor(id){const s=D.find(x=>x.id===id);if(!s)return home();startQuiz(shuffle(s.quiz.map((q,i)=>({q,id:qid(s.id,i)}))),s.de,'#s-'+id)}
+function allItems(){const a=[];D.forEach(s=>s.quiz.forEach(q=>a.push({q,id:qid(q),sname:s.de})));return a}
+function quizFor(id){const s=D.find(x=>x.id===id);if(!s)return home();startQuiz(shuffle(s.quiz.map(q=>({q,id:qid(q)}))),s.de,'#s-'+id)}
 function exam(){
   // like IHK: questions from all subjects, weighted, 40 questions
-  const total=D.reduce((a,s)=>a+s.quiz.length,0);const pick=[];D.forEach(s=>{const n=Math.max(2,Math.round(s.quiz.length/total*40));pick.push(...shuffle(s.quiz.map((q,i)=>({q,id:qid(s.id,i),sname:s.de}))).slice(0,n))});
+  const total=D.reduce((a,s)=>a+s.quiz.length,0);const pick=[];D.forEach(s=>{const n=Math.max(2,Math.round(s.quiz.length/total*40));pick.push(...shuffle(s.quiz.map(q=>({q,id:qid(q),sname:s.de}))).slice(0,n))});
   startQuiz(shuffle(pick).slice(0,40),'Prüfungssimulation','#home');
 }
 function wrong(){const l=allItems().filter(x=>stats[x.id]&&stats[x.id].last===false);
@@ -184,36 +402,118 @@ verkauf(){const AK=rnd(24000,48000,600),N=6,yrs=rnd(2,5),bw=AK-AK/N*yrs,vp=r2(bw
 zuschlag(){const g=r2(rnd(5500,8500)/100),vw=rnd(5,10),ri=rnd(3,8),gw=rnd(3,8),km=rnd(15,80),z=g*(vw+ri+gw)/100,tot=g+z,c=tot/100*km;return{t:'Zuschlagskalkulation Festpreis',ar:'حساب سعر ثابت بالإضافات',q:`Grundkosten ${fmt(g)} € je 100 km. Zuschläge: Verwaltung ${vw} %, Risiko ${ri} %, Gewinn ${gw} % (jeweils auf die Grundkosten). Welcher Nettopreis ergibt sich für eine Fahrt von ${km} km?`,a:r2(c),u:'€',s:[`Zuschläge: ${fmt(g)} × ${vw+ri+gw} % = ${fmt(z)} €`,`Je 100 km: ${fmt(g)} + ${fmt(z)} = ${fmt(tot)} €`,`${km} km: ${fmt(tot)} ÷ 100 × ${km} = ${fmt(c)} €`],x:'الإضافات نسبة من التكاليف الأساسية. بتحسب التكلفة لكل 100 كم، وبعدين للمسافة المطلوبة.'}},
 lohn(){const b=rnd(2200,3600,10),sv=r2(rnd(195,215)/10),ag=b*sv/100,t=b+ag;return{t:'Lohnkosten des Arbeitgebers',ar:'كلفة الموظف على صاحب العمل',q:`Bruttolohn ${fmt(b,0)} €. Der Arbeitgeberanteil zur Sozialversicherung beträgt ${fmt(sv,1)} %. Wie hoch sind die monatlichen Lohnkosten (ohne BG/Umlagen)?`,a:r2(t),u:'€',s:[`AG-Anteil: ${fmt(b,0)} × ${fmt(sv,1)} % = ${fmt(ag)} €`,`Lohnkosten: ${fmt(b,0)} + ${fmt(ag)} = ${fmt(t)} €`],x:'الراتب الإجمالي + حصة صاحب العمل من الضمان = الكلفة الحقيقية عليك.'}}
 };
-const GN=Object.keys(G);let calcSel=store.get('calcSel',GN),cur=null;
+// Warum rechnet man so? (kurz, einfache Sprache) – shown with every solution
+const W={
+reifen:'Ein Satz sind 4 Reifen. Rechne zuerst den Preis für den ganzen Satz aus. Dann teilst du durch die Kilometer, die der Satz hält. Das Ergebnis ist in €/km – mal 100 ergibt Cent/km.',
+ust:'Im Bruttopreis ist die Umsatzsteuer schon drin. Deshalb nicht einfach 7 % oder 19 % vom Brutto nehmen! Teile das Brutto durch 1,07 (bzw. 1,19): das ist der Nettopreis. Brutto minus Netto = enthaltene Umsatzsteuer.',
+ausland:'Bei einer Fahrt ins Ausland ist nur der Teil in Deutschland umsatzsteuerpflichtig. Rechne den Preis pro Kilometer aus (Preis ÷ alle km). Mal die Inlands-km ergibt den Inlandsanteil (brutto). Aus diesem Betrag rechnest du die Umsatzsteuer heraus: ÷ 1,07 × 0,07.',
+taxameter:'Fällt der Taxameter aus, gilt der Betrag bis zum Ausfall. Den Rest rechnest du selbst nach Tarif: Rest-Kilometer × Kilometerpreis. Die Wartezeit ist pro STUNDE angegeben, du hast aber MINUTEN. Deshalb Stundenpreis ÷ 60 = Preis pro Minute, dann mal die Minuten. Am Ende alles zusammenzählen.',
+ausfall:'Nutzungsausfall = Verdienst, der durch den Unfall fehlt, mal Ausfalltage. Pro Tag: Nettoumsatz (Jahresumsatz ÷ 1,07 ÷ Einsatztage) minus die variablen Kosten, die du sparst, weil das Taxi in der Werkstatt steht (km pro Tag × variable Kosten je km).',
+kraftstoff:'Zuerst die Liter pro Jahr: Kilometer × Verbrauch ÷ 100 (weil der Verbrauch pro 100 km angegeben ist). Dann mal den Literpreis.',
+fixtag:'Fixkosten fallen immer an, egal wie viel du fährst. Fixkosten pro Tag = Fixkosten ÷ Einsatztage. Mindestumsatz pro Tag = alle Kosten (fix + variabel) ÷ Einsatztage – weniger Umsatz heißt Verlust.',
+breakeven:'Gewinnschwelle = ab hier deckt der Umsatz alle Kosten. Jeder Kilometer bringt einen Deckungsbeitrag: Erlös je km minus variable Kosten je km. Fixkosten ÷ Deckungsbeitrag = nötige Kilometer. Immer AUFRUNDEN, denn ein Kilometer weniger wäre noch Verlust.',
+zinsen:'Deutsche Zinsmethode: Ein Jahr hat 360 Tage, ein Monat 30 Tage. Zinsen = Kapital × Zinssatz ÷ 100 × Tage ÷ 360.',
+afa:'Lineare AfA: Anschaffungskosten ÷ Nutzungsdauer = AfA pro Jahr. Im Kaufjahr gibt es nur einen Teil: ab dem Kaufmonat (der Kaufmonat zählt voll). Also Jahres-AfA ÷ 12 × Anzahl der Monate.',
+verkauf:'Buchwert = Anschaffungskosten minus die AfA der vergangenen Jahre. Verkaufspreis minus Buchwert = Gewinn (positiv) oder Verlust (negativ).',
+zuschlag:'Alle Zuschläge sind Prozent von den Grundkosten. Zähle die Prozente zusammen, rechne sie auf die Grundkosten drauf: das ist der Preis je 100 km. Dann ÷ 100 × gefahrene km.',
+lohn:'Der Arbeitgeber zahlt mehr als den Bruttolohn: dazu kommt sein Anteil zur Sozialversicherung. Lohnkosten = Bruttolohn + Bruttolohn × AG-Anteil in %.'
+};
+const GN=Object.keys(G);let lastAns=null;let calcSel=store.get('calcSel',GN),cur=null;
 function calc(){
   if(!calcSel.length)calcSel=GN;
   const k=calcSel[Math.floor(Math.random()*calcSel.length)];cur=G[k]();cur.k=k;const dec=cur.dec??2;
   app.innerHTML=`<div class="crumb"><a href="#home">Start</a> › Rechentrainer</div><h1>Rechentrainer</h1>
+  <a class="b i" href="#case" style="margin:0 0 14px">Fallstudie üben (wie Prüfungsteil 2)</a>
   <p class="ar" style="margin:0 0 10px">مسائل بأرقام جديدة كل مرة. اكتب الجواب بالأرقام (بفاصلة أو نقطة)، وبعدين شوف الحل خطوة بخطوة.</p>
   <details class="card"><summary><b>Aufgabentypen wählen</b></summary><div class="chips" style="margin-top:10px">${GN.map(g=>`<button type="button" class="chip" data-g="${g}" aria-pressed="${calcSel.includes(g)}">${esc(G[g]().t)}</button>`).join('')}</div></details>
   <article class="card" style="margin-top:14px"><h2>${esc(cur.t)} <span class="arname" style="font-size:15px;color:var(--mute);font-family:'Noto Kufi Arabic'">${esc(cur.ar)}</span></h2>
   <p class="q" style="font-size:17px">${esc(cur.q)}</p>
   <form id="cf"><div class="row" style="align-items:center"><input type="text" inputmode="decimal" id="ans" aria-label="Antwort" autocomplete="off"><b>${esc(cur.u)}</b></div>
-  <div id="cfb"></div><div class="row"><button class="b" type="submit" id="cgo">Prüfen</button><button class="b o" type="button" id="show">Lösung zeigen</button><button class="b o" type="button" id="next">Neue Aufgabe</button></div></form></article>`;
+  <div id="cfb"></div><div class="row"><button class="b" type="submit" id="cgo">Prüfen</button><button class="b o" type="button" id="show">Lösung anzeigen</button><button class="b o" type="button" id="next">Neue Aufgabe</button></div></form></article>`;
   app.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const g=c.dataset.g;calcSel=calcSel.includes(g)?calcSel.filter(x=>x!==g):[...calcSel,g];store.set('calcSel',calcSel);c.setAttribute('aria-pressed',calcSel.includes(g))});
-  const sol=ok=>{$('#cfb').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:var(--paper);border:1px solid var(--line)':''}">${ok!=null?`<b>${ok?'Richtig! ✓ صح':'Nicht ganz ✗ مش مزبوط'}</b>`:''}<div>Lösung: <b>${fmt(cur.a,dec)} ${esc(cur.u)}</b></div><ol class="steps">${cur.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="ar" style="margin-top:8px">${esc(cur.x)}</div></div>`};
-  $('#cf').onsubmit=e=>{e.preventDefault();let v=$('#ans').value.trim().replace(/\s|€/g,'');if(!v)return;
-    if(/,\d{1,2}$/.test(v)||v.includes(','))v=v.replace(/\./g,'').replace(',','.');
-    const n=parseFloat(v);const ok=Math.abs(n-cur.a)<=(dec?0.011:0.5);
+  const sol=ok=>{$('#cfb').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:var(--paper);border:1px solid var(--line)':''}">${ok!=null?`<b>${ok?'Richtig! ✓ صح':'Nicht ganz ✗ مش مزبوط'}</b>`:''}${ok===false&&lastAns!=null?`<div>Deine Antwort: ${fmt(lastAns,dec)} ${esc(cur.u)}</div>`:''}<div>Lösung: <b>${fmt(cur.a,dec)} ${esc(cur.u)}</b></div><div class="expl" style="margin-top:10px"><b>So rechnest du:</b> ${esc(W[cur.k]||'')}</div><div style="margin-top:8px;font-weight:700">Schritt für Schritt:</div><ol class="steps">${cur.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="ar" style="margin-top:8px">${esc(cur.x)}</div></div>`};
+  $('#cf').onsubmit=e=>{e.preventDefault();const n=readNum($('#ans').value);if(isNaN(n))return;lastAns=n;
+    const ok=near(n,cur.a,dec);
     const st=stats['calc#'+cur.k]||{r:0,w:0};ok?st.r++:st.w++;stats['calc#'+cur.k]=st;store.set('stats',stats);sol(ok)};
-  $('#show').onclick=()=>sol(null);$('#next').onclick=calc;
+  $('#show').onclick=()=>{lastAns=null;sol(null)};$('#next').onclick=calc;
   scrollTo(0,0);
 }
 
+
+// ---------- Fallstudien (Prüfungsteil mit Geschichte: Daten aus dem Text nehmen, mehrere Fragen) ----------
+const F={
+etaxi(){const n=rnd(3,8),km=rnd(50000,90000,1000),l=r2(rnd(45,65)/10),bp=r2(rnd(165,195)/100),kwh=rnd(16,22),hof=rnd(60,80,5),sp=r2(rnd(25,32)/100),op=r2(rnd(49,69)/100),
+  pr=rnd(38000,52000,500),nd=6,lp=Math.ceil(n/2),lpk=rnd(2000,6000,250),lnd=5;
+  const alt=n*km*l/100*bp,mix=(hof*sp+(100-hof)*op)/100,stromJ=km*kwh/100*mix,neu=n*stromJ,spar=alt-neu,afa=n*pr/nd,lafa=lp*lpk/lnd;
+  return{t:'Umstellung auf E-Taxis',ar:'تحويل الأسطول لسيارات كهربا',
+  story:`Taxiunternehmer Yilmaz hat ${n} Hybrid-Taxis. Jedes Taxi fährt ${fmt(km,0)} km im Jahr und verbraucht ${fmt(l,1)} l Benzin auf 100 km. Der Liter kostet ${fmt(bp)} € netto.
+Er ersetzt alle Fahrzeuge auf einmal durch Elektro-Taxis. Ein E-Taxi kostet ${fmt(pr,0)} € netto und wird linear über ${nd} Jahre abgeschrieben. Ein E-Taxi verbraucht ${kwh} kWh auf 100 km; die Fahrleistung bleibt gleich.
+${hof} % des Stroms lädt er auf dem Betriebshof für ${fmt(sp)} €/kWh, den Rest an öffentlichen Ladesäulen für ${fmt(op)} €/kWh (alle Preise netto).
+Auf dem Betriebshof baut er ${lp} Ladepunkte für je ${fmt(lpk,0)} € netto; sie werden über ${lnd} Jahre linear abgeschrieben.`,
+  arStory:`صاحب تاكسي عنده ${n} سيارات هايبرد، وبدّلهم كلهم مرة وحدة بسيارات كهربا. كل الأرقام اللي بتلزمك موجودة بالقصة: خدها وحلّ خطوة خطوة.`,
+  qs:[
+   {q:'Wie hoch sind die Benzinkosten der ganzen Flotte (alte Fahrzeuge) pro Jahr?',w:'Liter = Taxis × km × Verbrauch ÷ 100 (der Verbrauch gilt pro 100 km). Dann mal den Literpreis.',a:r2(alt),u:'€',s:[`${n} × ${fmt(km,0)} km × ${fmt(l,1)} l ÷ 100 = ${fmt(n*km*l/100)} l`,`× ${fmt(bp)} €/l = ${fmt(alt)} €`]},
+   {q:'Wie hoch ist der durchschnittliche Strompreis pro kWh (gemischt aus Betriebshof und öffentlich)?',w:'Mischpreis: Jeder Preis zählt so viel, wie oft dort geladen wird. Anteil Betriebshof × Preis Betriebshof + Anteil öffentlich × Preis öffentlich.',a:r2(mix),u:'€/kWh',s:[`${hof} % × ${fmt(sp)} + ${100-hof} % × ${fmt(op)}`,`= ${fmt(mix,4)} €/kWh`]},
+   {q:'Wie hoch sind die Stromkosten der ganzen Flotte pro Jahr?',w:'kWh pro Taxi = km × Verbrauch ÷ 100. Mal den Mischpreis aus Frage 2, dann mal die Anzahl der Taxis.',a:r2(neu),u:'€',s:[`Pro Taxi: ${fmt(km,0)} × ${kwh} ÷ 100 = ${fmt(km*kwh/100,0)} kWh`,`× ${fmt(mix,4)} €/kWh = ${fmt(stromJ)} €`,`× ${n} Taxis = ${fmt(neu)} €`]},
+   {q:'Wie viel spart er pro Jahr bei den Energiekosten (Benzin minus Strom)?',w:'Ersparnis = alte Energiekosten (Benzin, Frage 1) minus neue Energiekosten (Strom, Frage 3).',a:r2(spar),u:'€',s:[`${fmt(alt)} − ${fmt(neu)} = ${fmt(spar)} €`]},
+   {q:'Wie hoch ist die jährliche Abschreibung (AfA) für alle neuen E-Taxis?',w:'Lineare AfA: Kaufpreis aller Taxis ÷ Nutzungsdauer in Jahren.',a:r2(afa),u:'€',s:[`${n} × ${fmt(pr,0)} € = ${fmt(n*pr,0)} €`,`÷ ${nd} Jahre = ${fmt(afa)} €`]},
+   {q:'Wie hoch ist die jährliche AfA für alle Ladepunkte auf dem Betriebshof?',w:'Genauso wie bei den Taxis: Preis aller Ladepunkte ÷ Nutzungsdauer.',a:r2(lafa),u:'€',s:[`${lp} × ${fmt(lpk,0)} € = ${fmt(lp*lpk,0)} €`,`÷ ${lnd} Jahre = ${fmt(lafa)} €`]}
+  ]}}
+};
+let CS=null;
+function fallstudie(){
+  const k=Object.keys(F)[Math.floor(Math.random()*Object.keys(F).length)];CS=F[k]();
+  app.innerHTML=`<div class="crumb"><a href="#calc">Rechnen</a> › Fallstudie</div><h1>${esc(CS.t)}</h1><p class="ar" style="margin:0 0 12px">${esc(CS.ar)}</p>
+  <article class="qcard"><div class="hint">Fallstudie · Prüfungsteil 2</div><div style="white-space:pre-line;line-height:1.6">${esc(CS.story)}</div></article>
+  <p class="ar">${esc(CS.arStory)}</p>
+  ${CS.qs.map((x,i)=>`<form class="card cq" data-i="${i}" style="margin-top:12px"><b>${i+1}. ${esc(x.q)}</b>
+   <div class="row" style="align-items:center;margin-top:10px"><input type="text" inputmode="decimal" aria-label="Antwort ${i+1}" autocomplete="off"><b>${esc(x.u)}</b></div>
+   <div class="out"></div><div class="row"><button class="b" type="submit">Prüfen</button><button class="b o" type="button" data-show>Lösung anzeigen</button></div></form>`).join('')}
+  <div class="row"><button class="b i" type="button" id="newcase">Neue Fallstudie (andere Zahlen)</button><a class="b o" href="#calc">Zum Rechentrainer</a></div>`;
+  app.querySelectorAll('form.cq').forEach(f=>{const x=CS.qs[+f.dataset.i];
+    const show=ok=>{f.querySelector('.out').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:#fff;box-shadow:0 3px 0 var(--line)':''}">${ok!=null?`<b>${ok?'Richtig! ✓ صح':'Nicht ganz ✗ مش مزبوط'}</b>`:''}<div>Lösung: <b>${fmt(x.a,x.dec??2)} ${esc(x.u)}</b></div><div class="expl" style="margin-top:10px"><b>So rechnest du:</b> ${esc(x.w||'')}</div><div style="margin-top:8px;font-weight:700">Schritt für Schritt:</div><ol class="steps">${x.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`};
+    f.onsubmit=e=>{e.preventDefault();const n=readNum(f.querySelector('input').value);if(isNaN(n))return;const ok=near(n,x.a,x.dec??2);
+      const st=stats['case#'+CS.t]||{r:0,w:0};ok?st.r++:st.w++;stats['case#'+CS.t]=st;store.set('stats',stats);show(ok)};
+    f.querySelector('[data-show]').onclick=()=>show(null)});
+  $('#newcase').onclick=fallstudie;scrollTo(0,0);
+}
+
+// ---------- One-time migration: progress keys "subject#index" -> stable ids "subject-q001" ----------
+// Safe to run any number of times: it backs up the old stats once, never double-counts,
+// keeps keys it does not recognise (e.g. calc#...), and records a marker when done.
+function migrateProgressKeys(){
+  try{
+    const M=store.get('migrations',{});
+    if(M.qidV1)return;
+    const raw=localStorage.getItem('tp_stats');
+    if(raw&&localStorage.getItem('tp_stats_backup_v0')===null)localStorage.setItem('tp_stats_backup_v0',raw);
+    const old=raw?JSON.parse(raw):{};
+    const ids=new Set();D.forEach(s=>s.quiz.forEach(q=>ids.add(q.id)));
+    const out={};let moved=0;
+    Object.keys(old).forEach(k=>{
+      const m=/^([a-z]+)#(\d+)$/.exec(k);
+      const nk=m&&m[1]!=='calc'?m[1]+'-q'+String(+m[2]+1).padStart(3,'0'):null;
+      if(nk&&ids.has(nk)){if(!old[nk]&&!out[nk]){out[nk]=old[k];moved++}}
+      else if(!out[k])out[k]=old[k];
+    });
+    if(raw){localStorage.setItem('tp_stats',JSON.stringify(out));stats=out}
+    M.qidV1={at:new Date().toISOString(),moved};store.set('migrations',M);
+  }catch(e){/* never block the app; old data stays untouched in tp_stats_backup_v0 */}
+}
 function route(){
   const h=location.hash.slice(1)||'home';
   if(h==='home')home();else if(h==='exam')exam();else if(h==='calc')calc();else if(h==='wrong')wrong();
-  else if(h.startsWith('s-'))subject(h.slice(2));else if(h.startsWith('q-'))quizFor(h.slice(2));else home();
+  else if(h==='learn')learn();else if(h==='case')fallstudie();else if(h==='videos')videos();else if(h==='about')about();else if(h==='konto')konto();else if(h==='login')login();else if(h==='abo')abo();else if(h==='kontakt')kontakt();else if(h==='impressum'||h==='datenschutz')legal(h);
+  else if(h.startsWith('s-'))subject(h.slice(2));else if(h.startsWith('q-'))quizFor(h.slice(2));
+  else if(h.startsWith('v-'))vsubj(h.slice(2));
+  else if(h.startsWith('p-')){const [id,k]=h.slice(2).split('~');play(id,decodeURIComponent(k||''))}
+  else home();
+  nav();
 }
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();route()}});
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;route()}).catch(()=>{app.innerHTML='<p>Daten konnten nicht geladen werden.</p>'});
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('videos.json').then(r=>r.json()).catch(()=>({subjects:{}}))]).then(([d,v])=>{D=Array.isArray(d)?d:d.subjects;V=v&&v.subjects?v:{subjects:{}};migrateProgressKeys();route()}).catch(()=>{app.innerHTML='<p>Daten konnten nicht geladen werden.</p>'});
 }
 </script>
 </body>
