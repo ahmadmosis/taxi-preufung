@@ -121,6 +121,18 @@ details.card summary{cursor:pointer;min-height:28px}
 .nav a{min-height:56px;border-radius:18px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:700;text-decoration:none}
 .nav a svg{width:22px;height:22px}
 .nav a[aria-current=page]{background:var(--navy);color:#fff}
+/* desktop layout */
+@media(min-width:1000px){
+.top .in{max-width:none;padding:12px 32px}
+main{max-width:1140px;padding:32px 40px 56px;margin:0 0 0 max(256px,calc(256px + (100vw - 256px - 1140px)/2))}
+.nav{top:68px;bottom:0;left:0;right:auto;width:256px;padding:24px 16px;overflow:auto}
+.nav .in{max-width:none;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:22px}
+.nav a{flex-direction:row;justify-content:flex-start;gap:14px;min-height:54px;padding:0 18px;font-size:15.5px}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.list.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+.player{max-width:960px}
+h1{font-size:34px}
+}
 @media(prefers-reduced-motion:no-preference){.pbar i,.bar i{transition:width .4s}}
 </style>
 </head>
@@ -194,7 +206,7 @@ function home(){
 }
 function subjRow(s,i,href,extra){const t=subjStats(s);return `<a class="card subj" href="${href}"><span class="num ${COL[i%4]}">${i+1}</span><span class="t"><b>${esc(s.de)}</b><span class="ari">${esc(s.ar)}</span><small>${extra||`${s.sections.length} Kapitel · ${t.n} Fragen · ${t.done} bearbeitet`}</small></span><span class="pct">${t.pct}%<span class="bar"><i style="width:${t.pct}%"></i></span></span></a>`}
 function learn(){
-  app.innerHTML=`<h1>Lernen</h1><p class="ar" style="margin:0 0 12px">${D.length} مادة · اختار مادة وابدأ</p><div class="list">${D.map((s,i)=>subjRow(s,i,'#s-'+s.id)).join('')}</div>`;scrollTo(0,0);
+  app.innerHTML=`<h1>Lernen</h1><p class="ar" style="margin:0 0 12px">${D.length} مادة · اختار مادة وابدأ</p><div class="list wide">${D.map((s,i)=>subjRow(s,i,'#s-'+s.id)).join('')}</div>`;scrollTo(0,0);
 }
 function shead(s,tab){const i=D.indexOf(s);return `<section class="shead" style="background:${HEX[i%4]}"><div class="crumb"><a href="#learn">Lernen</a> › Fach ${i+1} von ${D.length}</div><h1>${esc(s.de)}</h1><span class="ari">${esc(s.ar)}</span></section>
   <nav class="seg" aria-label="Bereich"><a href="#s-${s.id}"${tab==='read'?' aria-current="page"':''}>Lesen</a><a href="#v-${s.id}"${tab==='video'?' aria-current="page"':''}>Videos</a><a href="#q-${s.id}">Quiz</a></nav>`}
@@ -213,12 +225,12 @@ const VL=[['de','Deutsch','Einfache Sprache'],['ar','العربية','شرح ب�
 let vlang=store.get('vlang',lang==='ar'?'ar':'de');
 const vcount=id=>(V.subjects[id]||[]).filter(c=>c.src[vlang]).length;
 function videos(){
-  app.innerHTML=`<h1>Videos</h1><p class="ar" style="margin:0 0 12px">فيديو قصير لكل فصل. اختار اللغة جوا الفيديو.</p><div class="list">${D.map((s,i)=>{const ch=V.subjects[s.id]||[];return subjRow(s,i,'#v-'+s.id,ch.length?`${ch.length} Videos`:'Videos kommen bald')}).join('')}</div>`;scrollTo(0,0);
+  app.innerHTML=`<h1>Videos</h1><p class="ar" style="margin:0 0 12px">فيديو قصير لكل فصل. اختار اللغة جوا الفيديو.</p><div class="list wide">${D.map((s,i)=>{const ch=V.subjects[s.id]||[];return subjRow(s,i,'#v-'+s.id,ch.length?`${ch.length} Videos`:'Videos kommen bald')}).join('')}</div>`;scrollTo(0,0);
 }
 function vsubj(id){
   const s=D.find(x=>x.id===id);if(!s)return videos();
   const ch=V.subjects[id]||[];
-  app.innerHTML=shead(s,'video')+(ch.length?`<div class="list">${ch.map(c=>{const any=c.src.de||c.src.ar||c.src.tr;return `<a class="card vrow${any?'':' off'}" href="#p-${id}~${encodeURIComponent(c.k)}"><span class="play">${I.play}</span><span class="t"><b>Kap. ${esc(c.k)} – ${esc(c.de)}</b><br><span class="ari" style="font-size:13px;color:var(--mute)">${esc(c.ar)}</span><br><small>${any?['de','ar','tr'].filter(l=>c.src[l]).map(l=>l.toUpperCase()).join(' · '):'kommt bald · قريباً'}</small></span></a>`}).join('')}</div>`:`<div class="card"><b>Videos kommen bald.</b><p class="ar" style="margin:4px 0 0">الفيديوهات لهالمادة قيد التحضير.</p></div>`);
+  app.innerHTML=shead(s,'video')+(ch.length?`<div class="list wide">${ch.map(c=>{const any=c.src.de||c.src.ar||c.src.tr;return `<a class="card vrow${any?'':' off'}" href="#p-${id}~${encodeURIComponent(c.k)}"><span class="play">${I.play}</span><span class="t"><b>Kap. ${esc(c.k)} – ${esc(c.de)}</b><br><span class="ari" style="font-size:13px;color:var(--mute)">${esc(c.ar)}</span><br><small>${any?['de','ar','tr'].filter(l=>c.src[l]).map(l=>l.toUpperCase()).join(' · '):'kommt bald · قريباً'}</small></span></a>`}).join('')}</div>`:`<div class="card"><b>Videos kommen bald.</b><p class="ar" style="margin:4px 0 0">الفيديوهات لهالمادة قيد التحضير.</p></div>`);
   scrollTo(0,0);
 }
 function play(id,k){
