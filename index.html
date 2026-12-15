@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taxi Fachkunde – Lern-App Taxi &amp; Mietwagen</title>
 <meta name="claude:search" content="Lern-App zur Fachkundeprüfung für Taxi- und Mietwagenunternehmer mit Erklärungen auf Deutsch und Arabisch, Quizfragen, Prüfungssimulation, Rechentrainer und Video-Lektionen. Dunkelblaue Kopfzeile, große farbige 3D-Kacheln und eine Navigationsleiste unten, wie eine mobile Lern-App.">
-<meta name="theme-color" content="#15171C">
+<meta name="theme-color" content="#1C1917">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -16,13 +16,13 @@
    Schwarz + Taxi-Gelb + klassisches Blau auf warmem Papierweiß. Ruhige Flächen, dünne Linien, wenig Schatten.
    Große Ziele (>=44px). Zweitsprache (Arabisch oder Türkisch) erscheint nur, wenn gewählt. */
 :root{color-scheme:light;
---bg:#F5F3EE;--card:#FFFFFF;--ink:#15171C;--mute:#5E6168;--line:#E4E0D6;--track:#ECE8DE;
---blk:#15171C;--blk2:#23262E;--yel:#F5B800;--yel2:#FFE07A;--yelbg:#FFF6D6;--blue:#1E4FA0;--bluebg:#E9EFF9;
+--bg:#F7F4EE;--card:#FFFFFF;--ink:#1C1917;--mute:#6B6259;--line:#E7E0D3;--track:#EDE6D9;
+--blk:#1C1917;--blk2:#292524;--yel:#B7791F;--yel2:#D9A441;--yelbg:#F6EEDC;--blue:#8A5A0B;--bluebg:#F6EEDC;--serif:Fraunces,Georgia,'Times New Roman',serif;
 --ok:#1C6B3A;--okbg:#E7F3EA;--bad:#B42318;--badbg:#FBEAE8;--paper:#FFFFFF;
 --r:14px;--sh:0 1px 2px rgba(21,23,28,.06),0 6px 18px rgba(21,23,28,.06)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.2;margin:0 0 .4em;text-wrap:balance;font-weight:800;letter-spacing:-.01em}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em;text-wrap:balance;font-family:var(--serif);font-weight:700;letter-spacing:-.005em}
 h1,h2,h3,b{hyphens:auto;overflow-wrap:break-word}
 h1{font-size:clamp(24px,5.5vw,32px)}h2{font-size:20px}h3{font-size:17px}
 a{color:inherit}
@@ -31,15 +31,15 @@ a{color:inherit}
 .tr2{white-space:pre-line;line-height:1.7}.tri{font-style:normal}
 .l2{color:var(--mute)}
 /* checker strip like a taxi sign */
-.checker{height:8px;background:repeating-linear-gradient(90deg,var(--blk) 0 8px,var(--yel) 8px 16px);background-size:16px 8px}
+.checker{display:none;height:8px;background:repeating-linear-gradient(90deg,var(--blk) 0 8px,var(--yel) 8px 16px);background-size:16px 8px}
 .top{position:sticky;top:0;z-index:5;background:var(--blk);color:#fff}
-.top::after{content:"";display:block;height:4px;background:repeating-conic-gradient(var(--blk) 0 25%,var(--yel) 0 50%) 0 0/8px 8px}
+.top::after{content:"";display:block;height:3px;background:var(--yel)}
 .top .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
-.logo{width:40px;height:40px;border-radius:10px;background:var(--yel);color:var(--blk);display:grid;place-items:center;font-weight:800;font-size:18px;text-decoration:none;flex:none}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--yel);color:var(--blk);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:20px;text-decoration:none;flex:none}
 .brand{display:flex;flex-direction:column;text-decoration:none;color:#fff;flex:1}
-.brand b{font-size:16px;letter-spacing:.01em}.brand small{font-size:12px;color:#A9ADB7}
+.brand b{font-size:17px;letter-spacing:.005em;font-family:var(--serif);font-weight:700}.brand small{font-size:12px;color:#A8A29E}
 .lsw{display:flex;background:var(--blk2);border-radius:999px;padding:3px;gap:2px;flex:none}
-.lsw button{min-height:38px;min-width:44px;padding:0 10px;border-radius:999px;border:0;background:transparent;color:#C9CCD3;font:700 13px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.lsw button{min-height:38px;min-width:44px;padding:0 10px;border-radius:999px;border:0;background:transparent;color:#D6D3D1;font:700 13px "Plus Jakarta Sans",sans-serif;cursor:pointer}
 .lsw button[aria-pressed=true]{background:var(--yel);color:var(--blk)}
 .lsw button .ari{font-size:13px}
 main{max-width:760px;margin:auto;padding:18px 16px 120px}
@@ -48,8 +48,8 @@ main{max-width:760px;margin:auto;padding:18px 16px 120px}
 .crumb{color:var(--mute);font-size:14px;margin-bottom:8px}.crumb a{color:inherit;font-weight:700;text-decoration:none}
 /* home (mobile) */
 .hello{background:var(--blk);color:#fff;border-radius:18px;padding:20px;margin:-4px 0 18px;position:relative;overflow:hidden}
-.hello h1{font-size:24px;margin:0}.hello .l2{color:#C9CCD3;font-size:14px;display:block;margin:2px 0 14px}
-.hello h1 em,.hero h1 em{font-style:normal;color:var(--yel)}
+.hello h1{font-size:24px;margin:0}.hello .l2{color:#D6D3D1;font-size:14px;display:block;margin:2px 0 14px}
+.hello h1 em,.hero h1 em{font-style:italic;color:var(--yel2)}
 .cont{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;text-decoration:none;border:1px solid var(--line)}
 .cont .k{font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
 .cont>span:nth-child(2){flex:1}.cont b{display:block;font-size:16px}.cont small{color:var(--mute);font-size:13px}
@@ -72,9 +72,9 @@ main{max-width:760px;margin:auto;padding:18px 16px 120px}
 .bar{height:6px;background:var(--track);border-radius:6px;overflow:hidden;width:60px}.bar i{display:block;height:100%;background:var(--blue)}
 /* subject page */
 .shead{background:var(--blk);color:#fff;border-radius:18px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden}
-.shead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--yel)}
-.shead h1{margin:0}.shead .l2{color:#C9CCD3;display:block;margin-top:4px}
-.shead .crumb{color:#A9ADB7}
+.shead{border-bottom:3px solid var(--yel)}
+.shead h1{margin:0}.shead .l2{color:#D6D3D1;display:block;margin-top:4px}
+.shead .crumb{color:#A8A29E}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#EAE6DB;border-radius:12px;padding:4px;margin:0 0 16px}
 .seg button,.seg a{min-height:44px;border-radius:9px;border:0;background:transparent;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--mute);cursor:pointer;display:grid;place-items:center;text-decoration:none}
 .seg [aria-pressed=true],.seg [aria-current=page]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -87,7 +87,7 @@ main{max-width:760px;margin:auto;padding:18px 16px 120px}
 /* buttons */
 .b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 18px;border-radius:12px;border:2px solid var(--blk);background:var(--blk);color:#fff;font:800 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none;transition:background .12s}
 .b:hover{background:var(--blk2)}
-.b.y{background:var(--yel);border-color:var(--yel);color:var(--blk)}.b.y:hover{background:#FFC71F}
+.b.y{background:var(--yel);border-color:var(--yel);color:var(--blk)}.b.y:hover{background:#A16207;border-color:#A16207}
 .b.o{background:#fff;color:var(--ink);border:1px solid var(--line)}.b.o:hover{border-color:var(--ink)}
 .b.i{background:var(--blue);border-color:var(--blue);color:#fff}
 .b:focus-visible,button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
@@ -107,8 +107,8 @@ main{max-width:760px;margin:auto;padding:18px 16px 120px}
 .langs button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--blk)}
 /* quiz + calc */
 .q{font-weight:800;font-size:19px;line-height:1.35;margin:6px 0 4px}
-.qcard{background:var(--blk);color:#fff;border-radius:16px;padding:18px;margin-bottom:6px;border-top:5px solid var(--yel)}
-.qcard .hint{color:#A9ADB7}
+.qcard{background:var(--blk);color:#fff;border-radius:16px;padding:18px;margin-bottom:6px;border-top:3px solid var(--yel)}
+.qcard .hint{color:#A8A29E}
 .hint{color:var(--mute);font-size:13px;margin-bottom:8px}
 .opt{display:flex;gap:12px;align-items:center;padding:12px 14px;margin:10px 0;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;min-height:58px;font-weight:600}
 .opt:hover{border-color:#C9C3B3}
@@ -144,7 +144,7 @@ details.card summary{cursor:pointer;min-height:28px}
 /* bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:0 10px max(10px,env(safe-area-inset-bottom))}
 .nav .in{max-width:560px;margin:auto;background:var(--blk);border-radius:18px;padding:6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;box-shadow:0 10px 26px rgba(21,23,28,.25)}
-.nav .in a{min-height:56px;border-radius:13px;color:#A9ADB7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:700;text-decoration:none}
+.nav .in a{min-height:56px;border-radius:13px;color:#A8A29E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:700;text-decoration:none}
 .nav .in a svg{width:22px;height:22px}
 .nav .in a[aria-current=page]{background:var(--yel);color:var(--blk)}
 .side-foot{display:none}
@@ -154,14 +154,14 @@ details.card summary{cursor:pointer;min-height:28px}
 .top .in{max-width:none;padding:12px 28px 12px 22px}
 .nav{top:72px;bottom:0;left:0;right:auto;width:248px;padding:18px 14px 20px;overflow:auto;display:flex;flex-direction:column;background:var(--blk)}
 .nav .in{max-width:none;width:100%;margin:0;display:flex;flex-direction:column;gap:4px;padding:0;background:none;box-shadow:none;border-radius:0}
-.nav .in a{flex-direction:row;justify-content:flex-start;gap:14px;min-height:50px;padding:0 14px;font-size:15px;color:#C9CCD3;border-radius:10px}
+.nav .in a{flex-direction:row;justify-content:flex-start;gap:14px;min-height:50px;padding:0 14px;font-size:15px;color:#D6D3D1;border-radius:10px}
 .nav .in a:hover{background:var(--blk2);color:#fff}
 .nav .in a[aria-current=page]{background:var(--yel);color:var(--blk)}
 .side-foot{display:block;margin-top:auto;padding-top:18px}
-.promo{background:var(--blk2);border:1px solid #33363F;border-radius:14px;padding:16px;color:#fff;text-decoration:none;display:block}
-.promo b{display:block;font-size:15px;margin-bottom:4px}.promo span{font-size:13px;color:#C9CCD3;line-height:1.45;display:block}
+.promo{background:var(--blk2);border:1px solid #44403C;border-radius:14px;padding:16px;color:#fff;text-decoration:none;display:block}
+.promo b{display:block;font-size:15px;margin-bottom:4px}.promo span{font-size:13px;color:#D6D3D1;line-height:1.45;display:block}
 .promo i{display:inline-block;margin-top:12px;font-style:normal;font-weight:800;font-size:13px;background:var(--yel);color:var(--blk);padding:8px 12px;border-radius:9px}
-.side-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding-left:4px}.side-links a{color:#8E929C;font-size:12.5px;font-weight:700;text-decoration:none}
+.side-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding-left:4px}.side-links a{color:#A8A29E;font-size:12.5px;font-weight:700;text-decoration:none}
 main{max-width:none;margin:0 0 0 248px;padding:32px 44px 56px;min-height:calc(100vh - 72px)}
 main>*{max-width:1400px}
 h1{font-size:32px}
@@ -173,7 +173,7 @@ h1{font-size:32px}
 .hero{position:relative;overflow:hidden;border-radius:20px;padding:34px 36px 30px;color:#fff;background:var(--blk);min-height:270px}
 .hero .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blk);background:var(--yel);padding:4px 10px;border-radius:6px}
 .hero h1{font-size:38px;line-height:1.12;margin:14px 0 6px;max-width:560px}
-.hero .l2{color:#C9CCD3;font-size:16px;display:block;margin-bottom:22px}
+.hero .l2{color:#D6D3D1;font-size:16px;display:block;margin-bottom:22px}
 .hero .cont{max-width:520px;position:relative;z-index:2}
 .hero .taxi{position:absolute;right:-6px;bottom:18px;width:min(40%,360px);z-index:1;pointer-events:none}
 .hero .checker{position:absolute;left:0;right:0;bottom:0}
@@ -271,7 +271,7 @@ function nav(){const h=(location.hash.slice(1)||'home');const cur=h==='home'?'ho
   $('#nav').innerHTML=[['home','Start',I.home],['learn','Lernen',I.book],['videos','Videos',I.video],['exam','Prüfung',I.exam],['konto','Konto',I.user]].map(([k,t,ic])=>`<a href="#${k}"${cur===k?' aria-current="page"':''}>${ic}${t}</a>`).join('')}
 
 function subjStats(s){const n=s.quiz.length;let done=0,right=0;s.quiz.forEach(q=>{const t=stats[qid(q)];if(t){done++;if(t.last)right++}});return{n,done,right,pct:n?Math.round(right/n*100):0}}
-function ring(p,dark){const c=2*Math.PI*24;return `<svg class="ring" viewBox="0 0 58 58" role="img" aria-label="${p}% richtig"><circle cx="29" cy="29" r="24" fill="none" stroke="${dark?'#33363F':'#ECE8DE'}" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="#F5B800" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="13" fill="${dark?'#fff':'#15171C'}">${p}%</text></svg>`}
+function ring(p,dark){const c=2*Math.PI*24;return `<svg class="ring" viewBox="0 0 58 58" role="img" aria-label="${p}% richtig"><circle cx="29" cy="29" r="24" fill="none" stroke="${dark?'#44403C':'#EDE6D9'}" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="#B7791F" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="13" fill="${dark?'#fff':'#1C1917'}">${p}%</text></svg>`}
 const TAXI=`<svg class="taxi" viewBox="0 0 400 200" aria-hidden="true"><path d="M40 140c0-20 13-33 33-37l50-9 36-40c8-9 19-14 31-14h88c14 0 26 7 33 19l23 37 22 4c17 4 29 18 29 35v18c0 8-6 14-14 14H54c-8 0-14-6-14-14z" fill="#F5B800"/><path d="M165 60l-28 35h84V54h-38c-7 0-13 2-18 6zm68-6v41h82l-21-33c-4-5-10-8-16-8z" fill="#2A2E38"/><rect x="221" y="54" width="12" height="44" fill="#F5B800"/><g>${Array.from({length:16},(_,k)=>`<rect x="${44+k*22}" y="128" width="11" height="9" fill="${k%2?'#F5B800':'#15171C'}"/><rect x="${44+k*22+11}" y="128" width="11" height="9" fill="${k%2?'#15171C':'#F5B800'}"/>`).join('')}</g><rect x="188" y="26" width="64" height="22" rx="5" fill="#15171C" stroke="#F5B800" stroke-width="2"/><text x="220" y="42" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="13" fill="#F5B800" letter-spacing="2">TAXI</text><circle cx="108" cy="164" r="28" fill="#0C0D10"/><circle cx="108" cy="164" r="11" fill="#9EA3AD"/><circle cx="312" cy="164" r="28" fill="#0C0D10"/><circle cx="312" cy="164" r="11" fill="#9EA3AD"/><rect x="370" y="114" width="22" height="11" rx="4" fill="#FFF3C4"/></svg>`;
 function home(){
   let tot=0,ok=0,done=0;D.forEach(s=>{const t=subjStats(s);tot+=t.n;ok+=t.right;done+=t.done});
@@ -301,7 +301,7 @@ function home(){
   const dsk=`<div class="dsk"><div class="dgrid">
    <section class="hero"><span class="eyebrow">Fachkundeprüfung Taxi &amp; Mietwagen</span>
     <h1>Lern smart. <em>Bestehe sicher.</em></h1>${h2('تعلّم بذكاء ونجح بثقة.','Akıllıca öğren, güvenle geç.')}
-    ${cont}${TAXI}<div class="checker"></div></section>
+    ${cont}</section>
    <aside class="panel"><h3>Dein Fortschritt</h3><p class="sub">${pick2('Über alle Fächer','تقدّمك بكل المواد','Tüm derslerdeki ilerlemen')}</p>
     <div class="bigring">${ring(p)}<div class="ready"><b>${lv}</b>${ok} von ${tot} Fragen richtig beantwortet.</div></div>
     <div class="kpis"><div class="kpi"><b>${done}</b><small>bearbeitet</small></div><div class="kpi"><b>${nWrong}</b><small>Fehler offen</small></div><div class="kpi"><b>${nCases}</b><small>Fallstudien</small></div></div>
@@ -392,7 +392,7 @@ function login(){
   scrollTo(0,0);
 }
 function abo(){
-  const ok='<span style="color:var(--ok);font-weight:800">✓</span>',no='<span style="color:#A9ADB7">–</span>';
+  const ok='<span style="color:var(--ok);font-weight:800">✓</span>',no='<span style="color:#A8A29E">–</span>';
   const F=[['PBefG komplett lernen',1,1],['Alle 11 Fächer',0,1],['Alle 189+ Prüfungsfragen',0,1],['Videos (DE · AR · TR)',0,1],['Rechentrainer &amp; Fallstudien',0,1],['Prüfungssimulation',0,1],['Fortschritt auf allen Geräten',0,1]];
   app.innerHTML=`<div class="crumb"><a href="#konto">Konto</a> › Abo</div><h1>Abo &amp; Preise</h1>${p2('جرّب مجاناً، وبعدين اختار الاشتراك اللي بيناسبك.','Ücretsiz dene, sonra sana uygun aboneliği seç.','margin:0 0 14px')}
   <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
