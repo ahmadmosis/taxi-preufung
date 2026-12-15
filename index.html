@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taxi Fachkunde – Lern-App Taxi &amp; Mietwagen</title>
 <meta name="claude:search" content="Lern-App zur Fachkundeprüfung für Taxi- und Mietwagenunternehmer mit Erklärungen auf Deutsch und Arabisch, Quizfragen, Prüfungssimulation, Rechentrainer und Video-Lektionen. Dunkelblaue Kopfzeile, große farbige 3D-Kacheln und eine Navigationsleiste unten, wie eine mobile Lern-App.">
-<meta name="theme-color" content="#1C1917">
+<meta name="theme-color" content="#090C17">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -55,7 +55,7 @@ main{max-width:760px;margin:auto;padding:18px 16px 120px}
 .cont>span:nth-child(2){flex:1}.cont b{display:block;font-size:16px}.cont small{color:var(--mute);font-size:13px}
 .go{width:44px;height:44px;border-radius:12px;background:var(--yel);color:var(--blk);display:grid;place-items:center;flex:none;margin-inline-start:auto}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;min-height:140px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);box-shadow:var(--sh);transition:transform .12s,border-color .12s}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:140px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);box-shadow:var(--sh);transition:transform .12s,border-color .12s}
 .tile:hover{border-color:var(--yel)}.tile:active{transform:translateY(2px)}
 .tile b{font-size:18px}.tile .l2{font-size:13px}
 .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--blk);color:var(--yel)}
@@ -177,14 +177,14 @@ h1{font-size:32px}
 .hero .cont{max-width:520px;position:relative;z-index:2}
 .hero .taxi{position:absolute;right:-6px;bottom:18px;width:min(40%,360px);z-index:1;pointer-events:none}
 .hero .checker{position:absolute;left:0;right:0;bottom:0}
-.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--sh)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--sh)}
 .panel h3{margin:0 0 2px;font-size:18px}.panel .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
 .bigring{display:flex;align-items:center;gap:18px}.bigring svg{width:112px;height:112px;flex:none}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .kpi{background:var(--bg);border-radius:12px;padding:12px}.kpi b{display:block;font-size:22px}.kpi small{font-size:12px;color:var(--mute);font-weight:700}
 .ready{font-size:14px;color:var(--mute);line-height:1.5}.ready b{color:var(--ink);font-size:16px;display:block}
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}
-.act{position:relative;border-radius:16px;padding:20px;min-height:150px;color:var(--ink);background:#fff;border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-start;gap:3px;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+.act{position:relative;border-radius:16px;padding:20px;min-height:150px;color:var(--ink);background:var(--card);border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-start;gap:3px;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
 .act:hover{transform:translateY(-3px);border-color:var(--yel)}
 .act b{font-size:20px}.act .l2{font-size:14px}.act small{font-size:13px;color:var(--mute);font-weight:700}
 .act .bg{width:48px;height:48px;border-radius:12px;background:var(--blk);color:var(--yel);display:grid;place-items:center;margin-bottom:12px}
@@ -192,7 +192,7 @@ h1{font-size:32px}
 .act.feat{background:var(--yel);border-color:var(--yel)}.act.feat .bg{background:var(--blk)}.act.feat small,.act.feat .l2{color:#3A3209}
 .sech{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 14px}.sech h2{margin:0;font-size:21px}.sech a{font-weight:800;font-size:14px;color:var(--blue);text-decoration:none}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.sc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh);transition:border-color .15s}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh);transition:border-color .15s}
 .sc:hover{border-color:var(--yel)}
 .sc .h{display:flex;gap:10px;align-items:flex-start}.sc .n{width:34px;height:34px;border-radius:9px;background:var(--blk);color:var(--yel);font-weight:800;display:grid;place-items:center;flex:none;font-size:14px}
 .sc b{font-size:15px;line-height:1.3}.sc .l2{font-size:12.5px}
@@ -209,6 +209,61 @@ h1{font-size:32px}
 }
 @media(min-width:1000px) and (max-width:1250px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}.dgrid{grid-template-columns:1fr}.hero .taxi{width:280px}}
 @media(prefers-reduced-motion:no-preference){.pbar i,.bar i{transition:width .4s}}
+/* ===== DESIGN v3 „Dark Glass“ (Dez 2026): dunkler Grund, Glas-Karten, Verlauf Violett → Blau, Cyan als Licht ===== */
+:root{color-scheme:dark;
+--bg:#090C17;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--ink:#EEF0F8;--mute:#A6ADC4;--line:rgba(255,255,255,.11);--track:rgba(255,255,255,.10);
+--blk:#0E1224;--blk2:rgba(255,255,255,.07);--yel:#C4B5FD;--yel2:#67E8F9;--yelbg:rgba(139,92,246,.14);--blue:#93C5FD;--bluebg:rgba(99,102,241,.13);
+--grad:linear-gradient(135deg,#7C3AED 0%,#4F46E5 55%,#2563EB 100%);--glow:0 10px 30px rgba(99,102,241,.35);
+--ok:#4ADE80;--okbg:rgba(34,197,94,.13);--bad:#FCA5A5;--badbg:rgba(248,113,113,.13);--paper:rgba(255,255,255,.06);
+--sh:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.35);--serif:"Plus Jakarta Sans",system-ui,sans-serif}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 600px at 85% -10%,rgba(124,58,237,.28),transparent 60%),radial-gradient(800px 600px at -10% 20%,rgba(37,99,235,.22),transparent 60%),radial-gradient(700px 500px at 60% 110%,rgba(34,211,238,.12),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink)}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+.card,.tile,.panel,.sc,.act,.opt,.langs button,.b.o,.chip,input[type=text],textarea,.cont,.kpi{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.card,.tile,.panel,.sc,.act{box-shadow:var(--sh)}
+.tile:hover,.sc:hover,.act:hover,.subj:hover,.vrow:hover,.ccard:hover,.opt:hover{border-color:rgba(167,139,250,.55)!important;box-shadow:0 0 0 1px rgba(167,139,250,.25),var(--glow)}
+.top{background:rgba(9,12,23,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top::after{height:1px;background:linear-gradient(90deg,transparent,#8B5CF6,#22D3EE,transparent)}
+.brand b{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800}
+.logo,.go,.nav .in a[aria-current=page],.lsw button[aria-pressed=true],.b.y,.langs button[aria-pressed=true],.tag,.hero .eyebrow,.promo i,.chip[aria-pressed=true]{background:var(--grad)!important;color:#fff!important;border-color:transparent!important;box-shadow:var(--glow)}
+.b{background:rgba(255,255,255,.10);border:1px solid var(--line);color:var(--ink)}.b:hover{background:rgba(255,255,255,.16)}
+.b.y:hover{filter:brightness(1.12)}
+.b.i{background:var(--grad);border-color:transparent;color:#fff}
+.ic,.num,.vrow .play,.act .bg,.sc .n,.thumb{background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(37,99,235,.35))!important;color:#E9E4FF!important;border:1px solid rgba(167,139,250,.35)}
+.thumb em{background:#22D3EE;color:#05202A}
+.hello,.shead,.hero,.qcard{background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(37,99,235,.22) 55%,rgba(34,211,238,.12)),rgba(255,255,255,.04)!important;border:1px solid rgba(167,139,250,.30)!important;border-bottom-width:1px!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--glow)}
+.hello h1 em,.hero h1 em{font-style:normal;background:linear-gradient(90deg,#C4B5FD,#67E8F9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hello .l2,.hero .l2,.shead .l2,.shead .crumb,.qcard .hint{color:#C7CCE0}
+.cont{color:var(--ink)}.cont .k{color:#67E8F9}
+.seg{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.seg button,.seg a{color:var(--mute)}
+.seg [aria-pressed=true],.seg [aria-current=page]{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
+.expl{background:var(--bluebg);border-left:3px solid #818CF8}.expl.ar{border-right:3px solid #818CF8;border-left:0}
+.opt:has(input:checked){border-color:#A78BFA!important}
+.opt input{accent-color:#A78BFA}
+.opt.right{border-color:#4ADE80!important;background:var(--okbg)!important}.opt.wrong{border-color:#F87171!important;background:var(--badbg)!important}
+.pbar i,.bar i,.sc .trk i{background:linear-gradient(90deg,#8B5CF6,#22D3EE)}
+.player{background:#000;border:1px solid var(--line)}
+.nav .in{background:rgba(14,18,36,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line)}
+.nav .in a{color:var(--mute)}
+.lsw{background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.lsw button{color:var(--mute)}
+.cta{background:var(--grad);box-shadow:var(--glow)}.cta i{color:#4338CA}
+.big{background:linear-gradient(90deg,#C4B5FD,#67E8F9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.photo{border:3px solid transparent;background:var(--grad) border-box}
+a{color:inherit}.sech a{color:#A5B4FC}
+input[type=text]:focus{border-color:#A78BFA!important}
+.fb{border:1px solid var(--line)}
+.sec li::marker{color:#A78BFA}
+.act.feat{background:linear-gradient(135deg,rgba(124,58,237,.55),rgba(37,99,235,.45))!important;border-color:rgba(167,139,250,.5)!important}
+.act.feat small,.act.feat .l2{color:#E0E7FF}
+@media(min-width:1000px){
+.nav{background:rgba(9,12,23,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-right:1px solid var(--line)}
+.nav .in{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav .in a:hover{background:rgba(255,255,255,.07)}
+.promo{background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(37,99,235,.25));border:1px solid rgba(167,139,250,.35)}
+}
+@media(prefers-reduced-transparency:reduce){.card,.tile,.panel,.top,.nav .in{-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -271,7 +326,7 @@ function nav(){const h=(location.hash.slice(1)||'home');const cur=h==='home'?'ho
   $('#nav').innerHTML=[['home','Start',I.home],['learn','Lernen',I.book],['videos','Videos',I.video],['exam','Prüfung',I.exam],['konto','Konto',I.user]].map(([k,t,ic])=>`<a href="#${k}"${cur===k?' aria-current="page"':''}>${ic}${t}</a>`).join('')}
 
 function subjStats(s){const n=s.quiz.length;let done=0,right=0;s.quiz.forEach(q=>{const t=stats[qid(q)];if(t){done++;if(t.last)right++}});return{n,done,right,pct:n?Math.round(right/n*100):0}}
-function ring(p,dark){const c=2*Math.PI*24;return `<svg class="ring" viewBox="0 0 58 58" role="img" aria-label="${p}% richtig"><circle cx="29" cy="29" r="24" fill="none" stroke="${dark?'#44403C':'#EDE6D9'}" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="#B7791F" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="13" fill="${dark?'#fff':'#1C1917'}">${p}%</text></svg>`}
+function ring(p,dark){const c=2*Math.PI*24;return `<svg class="ring" viewBox="0 0 58 58" role="img" aria-label="${p}% richtig"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><circle cx="29" cy="29" r="24" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="url(#rg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="13" fill="#EEF0F8">${p}%</text></svg>`}
 const TAXI=`<svg class="taxi" viewBox="0 0 400 200" aria-hidden="true"><path d="M40 140c0-20 13-33 33-37l50-9 36-40c8-9 19-14 31-14h88c14 0 26 7 33 19l23 37 22 4c17 4 29 18 29 35v18c0 8-6 14-14 14H54c-8 0-14-6-14-14z" fill="#F5B800"/><path d="M165 60l-28 35h84V54h-38c-7 0-13 2-18 6zm68-6v41h82l-21-33c-4-5-10-8-16-8z" fill="#2A2E38"/><rect x="221" y="54" width="12" height="44" fill="#F5B800"/><g>${Array.from({length:16},(_,k)=>`<rect x="${44+k*22}" y="128" width="11" height="9" fill="${k%2?'#F5B800':'#15171C'}"/><rect x="${44+k*22+11}" y="128" width="11" height="9" fill="${k%2?'#15171C':'#F5B800'}"/>`).join('')}</g><rect x="188" y="26" width="64" height="22" rx="5" fill="#15171C" stroke="#F5B800" stroke-width="2"/><text x="220" y="42" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="13" fill="#F5B800" letter-spacing="2">TAXI</text><circle cx="108" cy="164" r="28" fill="#0C0D10"/><circle cx="108" cy="164" r="11" fill="#9EA3AD"/><circle cx="312" cy="164" r="28" fill="#0C0D10"/><circle cx="312" cy="164" r="11" fill="#9EA3AD"/><rect x="370" y="114" width="22" height="11" rx="4" fill="#FFF3C4"/></svg>`;
 function home(){
   let tot=0,ok=0,done=0;D.forEach(s=>{const t=subjStats(s);tot+=t.n;ok+=t.right;done+=t.done});
@@ -492,7 +547,7 @@ function drawQ(){
     Q.answered=true;$('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';$('#go').focus()};
   $('#reveal').onclick=()=>{if(Q.answered)return;
     app.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(q.c.includes(k))l.classList.add('right')});
-    $('#fb').innerHTML=`<div class="fb" style="background:#fff;border:1px solid var(--line)"><b>Richtige Antwort${q.c.length>1?'en':''}</b>${q.c.map(k=>`<div>✓ ${esc(q.o[k])}</div>`).join('')}${qex(q)}</div>`;
+    $('#fb').innerHTML=`<div class="fb" style="background:var(--card);border:1px solid var(--line)"><b>Richtige Antwort${q.c.length>1?'en':''}</b>${q.c.map(k=>`<div>✓ ${esc(q.o[k])}</div>`).join('')}${qex(q)}</div>`;
     Q.answered=true;$('#reveal').hidden=true;$('#go').textContent=Q.i+1<Q.list.length?'Nächste Frage':'Ergebnis';$('#go').focus()};
   scrollTo(0,0);
 }
@@ -559,7 +614,7 @@ verkauf:'Defter değeri = alış maliyeti eksi geçmiş yılların amortismanı.
 zuschlag:'Tüm zamlar temel maliyetlerin yüzdesidir. Yüzdeleri topla, temel maliyetlerin üzerine ekle: bu 100 km fiyatıdır. Sonra ÷ 100 × gidilen km.',
 lohn:'İşveren brüt ücretten fazlasını öder: buna sosyal sigortadaki işveren payı eklenir. İşçilik maliyeti = brüt ücret + brüt ücret × işveren payı (%).'};
 const GN=Object.keys(G);let lastAns=null;let calcSel=store.get('calcSel',GN),cur=null;
-function solBox(ok,a,dec,u,w,steps,ar,tr,mine){return `<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:#fff;border:1px solid var(--line)':''}">${ok!=null?`<b>${ok?OK():NEAR()}</b>`:''}${ok===false&&mine!=null?`<div>Deine Antwort: ${fmt(mine,dec)} ${esc(u)}</div>`:''}<div>Lösung: <b>${fmt(a,dec)} ${esc(u)}</b></div>${w?`<div class="expl" style="margin-top:10px"><b>So rechnest du:</b> ${esc(w)}</div>`:''}${steps&&steps.length?`<div style="margin-top:8px;font-weight:700">Schritt für Schritt:</div><ol class="steps">${steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${x2(ar,tr,'l2x')}</div>`}
+function solBox(ok,a,dec,u,w,steps,ar,tr,mine){return `<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:var(--card);border:1px solid var(--line)':''}">${ok!=null?`<b>${ok?OK():NEAR()}</b>`:''}${ok===false&&mine!=null?`<div>Deine Antwort: ${fmt(mine,dec)} ${esc(u)}</div>`:''}<div>Lösung: <b>${fmt(a,dec)} ${esc(u)}</b></div>${w?`<div class="expl" style="margin-top:10px"><b>So rechnest du:</b> ${esc(w)}</div>`:''}${steps&&steps.length?`<div style="margin-top:8px;font-weight:700">Schritt für Schritt:</div><ol class="steps">${steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${x2(ar,tr,'l2x')}</div>`}
 function calc(){
   calcSel=calcSel.filter(g=>GN.includes(g));if(!calcSel.length)calcSel=GN;
   const k=calcSel[Math.floor(Math.random()*calcSel.length)];cur=G[k]();cur.k=k;const dec=cur.dec??2;
@@ -614,7 +669,7 @@ function caseRun(id){
   app.querySelectorAll('form.cq').forEach(f=>{const i=+f.dataset.i,x=d.qs[i];
     if(x.type==='mc'){
       const show=(ok,sel)=>{f.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;l.querySelector('input').disabled=true;if(x.c.includes(k))l.classList.add('right');else if(sel&&sel.includes(k))l.classList.add('wrong')});
-        f.querySelector('.out').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:#fff;border:1px solid var(--line)':''}">${ok!=null?`<b>${ok?OK():NO()}</b>`:'<b>Richtige Antwort</b>'}<div class="expl" style="margin-top:8px">${esc(x.w)}</div>${x2(x.war,x.wtr,'l2x')}</div>`;f.querySelectorAll('button').forEach(b=>b.hidden=true)};
+        f.querySelector('.out').innerHTML=`<div class="fb ${ok===true?'ok':ok===false?'no':''}" style="${ok==null?'background:var(--card);border:1px solid var(--line)':''}">${ok!=null?`<b>${ok?OK():NO()}</b>`:'<b>Richtige Antwort</b>'}<div class="expl" style="margin-top:8px">${esc(x.w)}</div>${x2(x.war,x.wtr,'l2x')}</div>`;f.querySelectorAll('button').forEach(b=>b.hidden=true)};
       f.onsubmit=e=>{e.preventDefault();const sel=[...f.querySelectorAll('input:checked')].map(y=>+y.value);if(!sel.length)return;const ok=sel.length===x.c.length&&sel.every(k=>x.c.includes(k));CS.res[i]=ok;show(ok,sel);done()};
       f.querySelector('[data-show]').onclick=()=>{CS.res[i]=false;show(null);done()};
     }else{
