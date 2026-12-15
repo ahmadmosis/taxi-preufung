@@ -1,6 +1,6 @@
 // Service worker – offline cache for the app shell (same origin only).
 // Bump VERSION whenever any precached file changes; old caches of THIS app are removed on activate.
-const VERSION = '2026-12-15-gold1';
+const VERSION = '2026-12-15-calm1';
 const PREFIX = 'cabro-static-';
 const CACHE = PREFIX + VERSION;
 const LEGACY = ['taxi-v1']; // cache name used before Phase 0
