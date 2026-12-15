@@ -215,7 +215,7 @@ h1{font-size:32px}
 <header class="top"><div class="in"><a href="#home" class="logo" id="logo" aria-label="Start">T</a><a href="#home" class="brand"><b id="bname">Taxi Fachkunde</b><small id="btag">Taxi &amp; Mietwagen · Fachkunde</small></a><div class="lsw" id="lsw" role="group" aria-label="Sprache"></div></div></header>
 <main id="app"><p>Lädt …</p></main>
 <nav class="nav" aria-label="Hauptmenü"><div class="in" id="nav"></div><div class="side-foot dsk"><a class="promo" href="#exam"><b>Prüfungssimulation</b><span>40 Fragen wie in der echten IHK-Prüfung. Teste, ob du bereit bist.</span><i>Jetzt starten →</i></a><div class="side-links"><a href="#about">Über uns</a><a href="#kontakt">Kontakt</a><a href="#impressum">Impressum</a></div></div></nav>
-<script src="cases.js"></script>
+<script src="cases.js?v=2026-12-15-2"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -661,7 +661,7 @@ drawLang();
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();route()}});
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-Promise.all([fetch('data.json').then(r=>r.json()),fetch('videos.json').then(r=>r.json()).catch(()=>({subjects:{}}))]).then(([d,v])=>{D=Array.isArray(d)?d:d.subjects;V=v&&v.subjects?v:{subjects:{}};migrateProgressKeys();route()}).catch(e=>{app.innerHTML='<p>Daten konnten nicht geladen werden.</p>';console.error(e)});
+Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),fetch('videos.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({subjects:{}}))]).then(([d,v])=>{D=Array.isArray(d)?d:d.subjects;V=v&&v.subjects?v:{subjects:{}};migrateProgressKeys();route()}).catch(e=>{app.innerHTML='<p>Daten konnten nicht geladen werden.</p>';console.error(e)});
 }
 </script>
 </body>

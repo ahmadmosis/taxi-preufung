@@ -1,6 +1,6 @@
 // Service worker – offline cache for the app shell (same origin only).
 // Bump VERSION whenever any precached file changes; old caches of THIS app are removed on activate.
-const VERSION = '2026-12-15-taxi1';
+const VERSION = '2026-12-15-taxi2';
 const PREFIX = 'cabro-static-';
 const CACHE = PREFIX + VERSION;
 const LEGACY = ['taxi-v1']; // cache name used before Phase 0
@@ -21,7 +21,8 @@ const PRECACHE = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  // cache:'reload' = always fetch fresh files from the server, never from the browser's HTTP cache
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -47,7 +48,7 @@ self.addEventListener('fetch', e => {
 
   // Network first, cache as fallback (offline).
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then(res => {
         if (res.ok && res.type === 'basic') {
           const copy = res.clone();
