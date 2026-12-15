@@ -595,7 +595,7 @@ function drawWM(){const el=$('#wm');if(!el)return;const em=ACC.sub&&ACC.sess&&AC
   let h='';for(let y=0;y<14;y++)for(let x=0;x<5;x++)h+=`<span style="left:${x*24-6+(y%2)*12}%;top:${y*8}%">${esc(em)}</span>`;el.innerHTML=h;el.style.display='block'}
 async function boot(){
   takeSessionFromUrl();
-  try{await loadBundle();migrateProgressKeys();route()}
+  try{await loadBundle();migrateProgressKeys();window.__booted=true;route()}
   catch(e){console.error(e);app.innerHTML=e.rate?'<h1>Kurze Pause</h1><p>Zu viele Abrufe in kurzer Zeit. Bitte versuche es in einer Stunde wieder.</p>':'<h1>Keine Verbindung</h1><p>Die Lerninhalte werden geschützt vom Server geladen. Bitte prüfe deine Internetverbindung und lade die Seite neu.</p>'+p2('المحتوى بينحمّل من السيرفر. تأكد من الإنترنت وحدّث الصفحة.','İçerik sunucudan yüklenir. İnternet bağlantını kontrol et ve sayfayı yenile.')+'<div class="row"><button class="b y" onclick="location.reload()">Neu laden</button></div>'}
 }
 
@@ -1053,6 +1053,7 @@ function migrateProgressKeys(){
   }catch(e){/* never block the app; old data stays untouched in tp_stats_backup_v0 */}
 }
 function route(){
+  if(!window.__booted)return;
   const h=location.hash.slice(1)||'home';
   if(h==='home')home();else if(h==='exam')exam();else if(h==='calc')calc();else if(h==='wrong')wrong();
   else if(h==='learn')learn();else if(h==='case')caseList();else if(h==='videos')videos();else if(h==='about')about();else if(h==='konto')konto();else if(h==='login')login();else if(h==='abo')abo();else if(h==='kontakt')kontakt();else if(['impressum','datenschutz','agb','widerrufsbelehrung'].includes(h))legal(h);else if(h==='kuendigen')kuendigen();else if(h==='widerrufen')widerrufen();
