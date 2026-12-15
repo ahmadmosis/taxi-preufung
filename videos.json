@@ -406,6 +406,381 @@
      "tr": ""
     }
    }
+  ],
+  "strassenverkehr": [
+   {
+    "k": "1",
+    "de": "Gesetze und Fahrzeugpapiere",
+    "ar": "القوانين وأوراق السيارة",
+    "tr": "Kanunlar ve araç belgeleri",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "2",
+    "de": "P-Schein (§ 48 FeV)",
+    "ar": "رخصة نقل الركاب",
+    "tr": "Yolcu taşıma belgesi (P-Schein)",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "3",
+    "de": "Sonderrechte und Verhalten",
+    "ar": "حقوق خاصة للتاكسي وقواعد التصرف",
+    "tr": "Taksiye özel haklar ve davranış kuralları",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "4",
+    "de": "Kinderbeförderung",
+    "ar": "نقل الأطفال",
+    "tr": "Çocuk taşıma",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "5",
+    "de": "Mitführpflichten bei Kontrollen",
+    "ar": "الأوراق اللي لازم تكون معك",
+    "tr": "Kontrollerde yanında olması gereken belgeler",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "6",
+    "de": "Hauptuntersuchung (HU)",
+    "ar": "الفحص الفني الدوري",
+    "tr": "Periyodik teknik muayene (HU)",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "7",
+    "de": "Unfall und Panne",
+    "ar": "الحادث والعطل",
+    "tr": "Kaza ve arıza",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   }
+  ],
+  "umweltschutz": [
+   {
+    "k": "1",
+    "de": "BImSchG: Emissionen und Immissionen",
+    "ar": "قانون الحماية من الانبعاثات",
+    "tr": "Emisyon koruma kanunu (BImSchG)",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "2",
+    "de": "Umweltbewusstes Fahren",
+    "ar": "السواقة الصديقة للبيئة",
+    "tr": "Çevre dostu sürüş",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "3",
+    "de": "Umweltzonen und Plaketten",
+    "ar": "المناطق البيئية وملصقات الجزيئات",
+    "tr": "Çevre bölgeleri ve partikül etiketleri",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "4",
+    "de": "Wasser, Abfall, Sondermüll",
+    "ar": "المياه والنفايات الخطرة",
+    "tr": "Su, atık ve tehlikeli atık",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   }
+  ],
+  "versicherung": [
+   {
+    "k": "1",
+    "de": "Kfz-Haftpflichtversicherung",
+    "ar": "تأمين المسؤولية الإلزامي للسيارة",
+    "tr": "Zorunlu trafik sigortası",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "2",
+    "de": "Teilkasko und Vollkasko",
+    "ar": "التأمين الجزئي والشامل",
+    "tr": "Kısmi kasko ve tam kasko",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "3",
+    "de": "Weitere Versicherungen",
+    "ar": "تأمينات تانية مفيدة",
+    "tr": "Diğer faydalı sigortalar",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "4",
+    "de": "Haftung des Unternehmers",
+    "ar": "مسؤولية صاحب الشركة",
+    "tr": "İşletme sahibinin sorumluluğu",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   }
+  ],
+  "grenzverkehr": [
+   {
+    "k": "1",
+    "de": "Rechtsgrundlagen und bilaterale Abkommen",
+    "ar": "الأساس القانوني والاتفاقيات الثنائية",
+    "tr": "Hukuki temel ve ikili anlaşmalar",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "2",
+    "de": "Papiere und Vorbereitung",
+    "ar": "الأوراق والتحضير",
+    "tr": "Belgeler ve hazırlık",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "3",
+    "de": "Umsatzsteuer bei Auslandsfahrten",
+    "ar": "الضريبة على الرحلات للخارج",
+    "tr": "Yurt dışı yolculuklarda KDV",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "4",
+    "de": "Tiere, Zoll, Unfall im Ausland",
+    "ar": "الحيوانات، الجمارك، الحوادث بالخارج",
+    "tr": "Hayvanlar, gümrük, yurt dışında kaza",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   }
+  ],
+  "technik": [
+   {
+    "k": "1",
+    "de": "BOKraft, Aufsicht, Meldepflichten",
+    "ar": "لائحة BOKraft والرقابة",
+    "tr": "BOKraft yönetmeliği ve denetim",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "2",
+    "de": "Dienstanweisung und Betriebsleiter",
+    "ar": "تعليمات العمل ومدير التشغيل",
+    "tr": "Görev talimatı ve işletme müdürü",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "3",
+    "de": "Fahrzeuge und Untersuchungen",
+    "ar": "مواصفات السيارة والفحوصات",
+    "tr": "Araç özellikleri ve muayeneler",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "4",
+    "de": "Taxameter und Wegstreckenzähler",
+    "ar": "العداد وعدّاد المسافة",
+    "tr": "Taksimetre ve mesafe sayacı",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "5",
+    "de": "Kenntlichmachung",
+    "ar": "الشكل الخارجي والعلامات",
+    "tr": "Dış görünüş ve işaretler",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "6",
+    "de": "Werbung",
+    "ar": "الإعلانات على السيارة",
+    "tr": "Araç üzerindeki reklamlar",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "7",
+    "de": "Elektro, Hybrid, Verbrenner",
+    "ar": "كهربا، هايبرد، بنزين",
+    "tr": "Elektrik, hibrit, benzin",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   }
+  ],
+  "befoerderung": [
+   {
+    "k": "1",
+    "de": "Taxitarif und Taxameter",
+    "ar": "تعرفة التاكسي والعداد",
+    "tr": "Taksi tarifesi ve taksimetre",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "2",
+    "de": "Mietwagen-Preise",
+    "ar": "أسعار الـ Mietwagen",
+    "tr": "Mietwagen fiyatları",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "3",
+    "de": "Pflichtfahrgebiet und Bereithalten",
+    "ar": "منطقة الالتزام ووقوف التاكسي",
+    "tr": "Zorunlu bölge ve bekleme",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "4",
+    "de": "Verhalten des Fahrpersonals",
+    "ar": "تصرف السائق",
+    "tr": "Şoförün davranışı",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "5",
+    "de": "Fahrgäste, Gepäck, Sachen",
+    "ar": "الركاب والأمتعة",
+    "tr": "Yolcular ve eşyalar",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "6",
+    "de": "Krankenfahrten, Fahrschecks",
+    "ar": "توصيل المرضى",
+    "tr": "Hasta taşıma",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   },
+   {
+    "k": "7",
+    "de": "Probleme: Nichtzahlung, Verunreinigung, Verjährung",
+    "ar": "المشاكل: عدم الدفع، التوسيخ، التقادم",
+    "tr": "Sorunlar: ödememe, kirletme, zamanaşımı",
+    "src": {
+     "de": "",
+     "ar": "",
+     "tr": ""
+    }
+   }
   ]
  }
 }
