@@ -3,8 +3,8 @@
  "short_name": "Taxi Fachkunde",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#EEF0FA",
- "theme_color": "#23246B",
+ "background_color":"#F5F3EE",
+ "theme_color":"#15171C",
  "icons": [
   {
    "src": "icon.svg",
