@@ -6,6 +6,8 @@
 <title>Taxi Fachkunde – Lern-App Taxi &amp; Mietwagen</title>
 <meta name="claude:search" content="Lern-App zur Fachkundeprüfung für Taxi- und Mietwagenunternehmer mit Erklärungen auf Deutsch und Arabisch, Quizfragen, Prüfungssimulation, Rechentrainer und Video-Lektionen. Dunkelblaue Kopfzeile, große farbige 3D-Kacheln und eine Navigationsleiste unten, wie eine mobile Lern-App.">
 <meta name="theme-color" content="#0B1630">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vichknuruilztkyqqmcm.supabase.co; media-src 'self' https://pub-a1abd772154b4c8a9203834592d2afe1.r2.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -344,6 +346,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;outli
 .calcl{font-weight:800;font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
 .whyk{margin-top:6px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
 .why{color:#D5DCEB;line-height:1.55;margin-top:2px}.why.ar{margin-top:6px}
+.offbar{margin-bottom:14px;border-color:#7A5A1F!important;background:#2A2412!important}.offbar .b{margin-top:8px;min-height:40px}
 #wm{opacity:.035}
 @media(max-width:520px){.top .in{gap:8px;padding:8px 12px}.logo,.logo svg{width:36px;height:36px}.brand b{font-size:16px;white-space:nowrap;hyphens:none}.brand small{display:none}.lsw button{padding:0 7px;min-width:0;font-size:12px;gap:4px}.lsw .flag{width:16px;height:11px}}
 @media(min-width:1000px){
@@ -384,7 +387,7 @@ let stats=store.get('stats',{}); // {qid:{r:n,w:n,last}}
 // ---------- Sprache: de = nur Deutsch · ar = Deutsch + Arabisch · tr = Deutsch + Türkisch ----------
 let lang=store.get('lang2',null);
 if(!['de','ar','tr'].includes(lang)){const o=store.get('lang','both');lang=o==='de'?'de':'ar';store.set('lang2',lang)}
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // inline helper text in the chosen 2nd language (nothing in DE mode)
 const h2=(ar,tr,cls='l2')=>{if(lang==='de')return '';const t=lang==='ar'?ar:tr;if(!t)return '';return lang==='ar'?`<span class="${cls} ari">${esc(t)}</span>`:`<span class="${cls}" lang="tr">${esc(t)}</span>`};
 // paragraph in the chosen 2nd language
@@ -586,22 +589,30 @@ async function loadBundle(){
   if(b&&b.error==='rate_limit'){throw Object.assign(new Error('rate'),{rate:true})}
   ACC.sub=!!b.subscriber;ACC.devLimit=!!b.device_limit;
   D=b.subjects||[];V={subjects:b.videos||{}};
-  CASES=[];
-  if(b.cases){try{window.CASES_SRC=null;new Function(b.cases)();CASES=(window.CASES_SRC||[]).map(c=>c(HLP));window.CASES_SRC=null}catch(e){console.error(e)}}
+  CASES=[];CASE_META_OK=false;
+  window.__offline=false;saveOffline();
   drawWM();
 }
+// Offline: nur kostenlose Inhalte (frei zugängliche Fächer) + Titel der anderen Fächer werden lokal gemerkt.
+const FREE_OFFLINE=['pbefg'];
+function saveOffline(){try{const subs=D.map(s=>FREE_OFFLINE.includes(s.id)&&!s.locked?s:{id:s.id,de:s.de,ar:s.ar,tr:s.tr,locked:true,nq:s.locked?(s.nq||0):s.quiz.length,sections:s.sections.map(x=>({de:x.de,ar:x.ar,tr:x.tr})),quiz:[]});
+  const vids={};FREE_OFFLINE.forEach(k=>{if(V.subjects[k])vids[k]=V.subjects[k]});store.set('offline',{t:Date.now(),subjects:subs,videos:vids})}catch(e){}}
+function useOffline(){const o=store.get('offline',null);if(!o||!Array.isArray(o.subjects)||!o.subjects.length)return false;
+  D=o.subjects;V={subjects:o.videos||{}};ACC.sub=false;ACC.devLimit=false;CASES=[];window.__offline=true;drawWM();return true}
+function offlineBar(){return window.__offline?`<div class="card offbar"><b>Offline</b> – Nur kostenlose Inhalte (Fach 1) und der Rechentrainer sind verfügbar. Für alle Inhalte, Login und Fallstudien bitte Internet einschalten. <button class="b o" type="button" onclick="location.reload()">Neu verbinden</button>${p2('ما في إنترنت: بس المادة المجانية والآلة الحاسبة شغّالين.','İnternet yok: sadece ücretsiz içerik ve hesap alıştırmaları kullanılabilir.','margin:6px 0 0')}</div>`:''}
 function drawWM(){const el=$('#wm');if(!el)return;const em=ACC.sub&&ACC.sess&&ACC.sess.user&&ACC.sess.user.email;
   if(!em){el.style.display='none';el.innerHTML='';return}
   let h='';for(let y=0;y<14;y++)for(let x=0;x<5;x++)h+=`<span style="left:${x*24-6+(y%2)*12}%;top:${y*8}%">${esc(em)}</span>`;el.innerHTML=h;el.style.display='block'}
 async function boot(){
   takeSessionFromUrl();
-  try{await loadBundle();migrateProgressKeys();window.__booted=true;route()}
-  catch(e){console.error(e);app.innerHTML=e.rate?'<h1>Kurze Pause</h1><p>Zu viele Abrufe in kurzer Zeit. Bitte versuche es in einer Stunde wieder.</p>':'<h1>Keine Verbindung</h1><p>Die Lerninhalte werden geschützt vom Server geladen. Bitte prüfe deine Internetverbindung und lade die Seite neu.</p>'+p2('المحتوى بينحمّل من السيرفر. تأكد من الإنترنت وحدّث الصفحة.','İçerik sunucudan yüklenir. İnternet bağlantını kontrol et ve sayfayı yenile.')+'<div class="row"><button class="b y" onclick="location.reload()">Neu laden</button></div>'}
+  try{await loadBundle();migrateProgressKeys();window.__booted=true;route();if(ACC.sub)ensureCaseMeta().then(()=>{if(/^(#home|#s-|#case|#?$)/.test(location.hash||'#home'))route()}).catch(()=>{})}
+  catch(e){if(!e.rate&&!e.status&&useOffline()){console.warn('offline',e);migrateProgressKeys();window.__booted=true;route();return}console.error(e);app.innerHTML=e.rate?'<h1>Kurze Pause</h1><p>Zu viele Abrufe in kurzer Zeit. Bitte versuche es in einer Stunde wieder.</p>':'<h1>Keine Verbindung</h1><p>Die Lerninhalte werden geschützt vom Server geladen. Bitte prüfe deine Internetverbindung und lade die Seite neu.</p>'+p2('المحتوى بينحمّل من السيرفر. تأكد من الإنترنت وحدّث الصفحة.','İçerik sunucudan yüklenir. İnternet bağlantını kontrol et ve sayfayı yenile.')+'<div class="row"><button class="b y" onclick="location.reload()">Neu laden</button></div>'}
 }
 
 // ---------- Sperren (Premium) ----------
 const LOCKB=()=>'<span class="lk">🔒 Premium</span>';
 function lockCard(de,ar,tr){
+  if(window.__offline)return `<article class="card lockc" style="margin-top:14px"><div class="ic">📶</div><h2>Gerade offline</h2><p>Dieser Inhalt wird geschützt vom Server geladen und ist ohne Internet nicht verfügbar.</p>${p2('هالمحتوى بيحتاج إنترنت.','Bu içerik için internet gerekli.')}<div class="row" style="justify-content:center"><button class="b y" type="button" onclick="location.reload()">Neu verbinden</button></div></article>`;
   const dev=ACC.devLimit?`<p><b>Dein Konto ist schon auf 2 Geräten aktiv.</b> Ein Gerät wird automatisch frei, wenn es 14 Tage nicht benutzt wurde. Hilfe: <a href="#kontakt">Kontakt</a>.</p>${p2('حسابك شغّال على جهازين. الجهاز بيتحرّر لحاله إذا ما انستخدم 14 يوم.','Hesabın zaten 2 cihazda aktif. Bir cihaz 14 gün kullanılmazsa otomatik serbest kalır.')}`:'';
   return `<article class="card lockc" style="margin-top:14px"><div class="ic">🔒</div><h2>${esc(de)}</h2>${p2(ar,tr)}${dev}
   <div class="row" style="justify-content:center">${ACC.sess?'':'<a class="b o" href="#login" data-tab="in">Anmelden</a>'}<a class="b y" href="#abo">Premium ansehen</a></div>
@@ -986,9 +997,48 @@ function calc(){
 
 // ---------- Fallstudien: eine Geschichte, mehrere Fragen (Rechnen + Entscheiden) ----------
 const HLP={fmt,r2,rnd,shuffle};let CASES=[];
-function caseList(subj){
-  if(!CASES.length&&!ACC.sub){const s0=subj?D.find(x=>x.id===subj):null;app.innerHTML=(s0?shead(s0,'case'):`<div class="crumb"><a href="#home">Start</a> › Fallstudien</div><h1>Fallstudien</h1>`)+lockCard('Fallstudien gibt es mit Premium.','دراسات الحالة متوفرة مع الاشتراك.','Vaka çalışmaları Premium ile.');return scrollTo(0,0)}
+// ---------- Fallstudien: reine JSON-Daten von der Edge Function "case-instance" (kein Code-Download, kein eval) ----------
+const CASE_FN=SB_URL+'/functions/v1/case-instance';let CASE_META_OK=false,caseMetaP=null;
+const isStr=(x,max)=>typeof x==='string'&&x.length<=max;
+const isNum=x=>typeof x==='number'&&Number.isFinite(x);
+const isStrArr=(a,n,max)=>Array.isArray(a)&&a.length<=n&&a.every(x=>isStr(x,max));
+const isT3=(t,max)=>Array.isArray(t)&&t.length===3&&t.every(x=>isStr(x,max));
+function vMeta(m){return !!m&&typeof m==='object'&&typeof m.id==='string'&&/^[a-z0-9-]{2,60}$/.test(m.id)&&typeof m.subj==='string'&&/^[a-z0-9]{2,40}$/.test(m.subj)&&['calc','law','mix'].includes(m.kind)&&Number.isInteger(m.n)&&m.n>0&&m.n<=20&&['t','ar','tr','lead','arLead','trLead'].every(k=>isStr(m[k],600))}
+const pickMeta=m=>({id:m.id,subj:m.subj,kind:m.kind,n:m.n,t:m.t,ar:m.ar,tr:m.tr,lead:m.lead,arLead:m.arLead,trLead:m.trLead});
+function vQ(q){if(!q||typeof q!=='object'||!isStr(q.q,1200)||!['w','war','wtr'].every(k=>isStr(q[k],4000)))return false;
+  if(q.type==='num')return isNum(q.a)&&isStr(q.u,40)&&Number.isInteger(q.dec)&&q.dec>=0&&q.dec<=4&&isStrArr(q.s,12,500)&&(q.h===undefined||isT3(q.h,2000))&&(q.d===undefined||(Array.isArray(q.d)&&q.d.length<=12&&q.d.every(x=>isT3(x,2000))));
+  if(q.type==='mc')return isStrArr(q.o,8,800)&&q.o.length>=2&&Array.isArray(q.c)&&q.c.length>=1&&q.c.every(k=>Number.isInteger(k)&&k>=0&&k<q.o.length)&&new Set(q.c).size===q.c.length;
+  return false}
+const pickQ=q=>q.type==='num'?{type:'num',q:q.q,a:q.a,u:q.u,dec:q.dec,s:q.s.slice(),w:q.w,war:q.war,wtr:q.wtr,h:q.h,d:q.d}:{type:'mc',q:q.q,o:q.o.slice(),c:q.c.slice(),w:q.w,war:q.war,wtr:q.wtr};
+function vInst(d){return !!d&&d.v===1&&vMeta(d.meta)&&isStr(d.story,5000)&&isStr(d.arStory,8000)&&isStr(d.trStory,8000)&&Array.isArray(d.qs)&&d.qs.length>=1&&d.qs.length<=20&&d.qs.every(vQ)}
+async function caseApi(body){
+  if(!ACC.sess)throw {code:'login'};
+  await refreshIfNeeded();if(!ACC.sess)throw {code:'login'};
+  let r;try{r=await fetch(CASE_FN,{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+ACC.sess.access_token},body:JSON.stringify({...body,device:devId})})}catch(e){throw {code:'unavailable'}}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw {code:(j&&typeof j.error==='string'&&j.error)||'unavailable'};
+  return j;
+}
+function ensureCaseMeta(){
+  if(CASE_META_OK)return Promise.resolve();
+  if(!caseMetaP)caseMetaP=caseApi({action:'list'}).then(j=>{
+    if(!j||j.v!==1||!Array.isArray(j.cases)||j.cases.length>200||!j.cases.every(vMeta))throw {code:'invalid'};
+    CASES=j.cases.map(pickMeta);CASE_META_OK=true}).finally(()=>{caseMetaP=null});
+  return caseMetaP;
+}
+function caseErr(e,head){const c=e&&e.code;
+  if(c==='premium')return head+lockCard('Fallstudien gibt es mit Premium.','دراسات الحالة متوفرة مع الاشتراك.','Vaka çalışmaları Premium ile.');
+  if(c==='device_limit'){ACC.devLimit=true;return head+lockCard('Fallstudien gibt es mit Premium.','دراسات الحالة متوفرة مع الاشتراك.','Vaka çalışmaları Premium ile.')}
+  const m={login:['Bitte melde dich an.','سجّل دخول لو سمحت.','Lütfen giriş yap.'],rate_limit:['Kurze Pause: zu viele Abrufe. Bitte später erneut versuchen.','استراحة قصيرة: طلبات كتير. جرّب بعدين.','Kısa mola: çok fazla istek. Lütfen sonra tekrar dene.'],invalid:['Die Daten der Fallstudie sind fehlerhaft und werden aus Sicherheitsgründen nicht angezeigt.','بيانات الحالة فيها خطأ، وما بنعرضها للأمان.','Vaka verileri hatalı; güvenlik nedeniyle gösterilmiyor.']}[c]||['Fallstudien sind gerade nicht erreichbar. Bitte Internet prüfen und neu laden.','دراسات الحالة مش متاحة هلّق. تأكد من الإنترنت.','Vaka çalışmalarına şu an ulaşılamıyor. İnterneti kontrol et.'];
+  return head+`<article class="card lockc" style="margin-top:14px"><div class="ic">⚠️</div><h2>${esc(m[0])}</h2>${p2(m[1],m[2])}<div class="row" style="justify-content:center">${c==='login'?'<a class="b y" href="#login">Anmelden</a>':'<button class="b y" type="button" onclick="route()">Erneut versuchen</button>'}</div></article>`}
+
+async function caseList(subj){
+  if(!ACC.sub){const s0=subj?D.find(x=>x.id===subj):null;app.innerHTML=(s0?shead(s0,'case'):`<div class="crumb"><a href="#home">Start</a> › Fallstudien</div><h1>Fallstudien</h1>`)+lockCard('Fallstudien gibt es mit Premium.','دراسات الحالة متوفرة مع الاشتراك.','Vaka çalışmaları Premium ile.');return scrollTo(0,0)}
   const s=subj?D.find(x=>x.id===subj):null;
+  const head=s?shead(s,'case'):`<div class="crumb"><a href="#home">Start</a> › Fallstudien</div><h1>Fallstudien</h1>`;
+  if(!CASE_META_OK){const h0=location.hash;app.innerHTML=head+'<p class="hint">Lädt …</p>';
+    try{await ensureCaseMeta()}catch(e){if(location.hash===h0)app.innerHTML=caseErr(e,head);return}
+    if(location.hash!==h0)return}
   const list=CASES.filter(c=>!subj||c.subj===subj);
   const card=c=>{const st=stats['case#'+c.id];const sn=D.find(x=>x.id===c.subj);return `<a class="card ccard" href="#c-${c.id}"><span class="tag">${c.kind==='calc'?'Rechnen':c.kind==='mix'?'Rechnen + Recht':'Recht &amp; Praxis'}</span><b style="font-size:17px">${esc(c.t)}</b>${h2(c.ar,c.tr)}<span>${esc(pick2(c.lead,c.arLead,c.trLead))}</span><span class="meta">${sn?esc(sn.de)+' · ':''}${c.n} Fragen${st?` · zuletzt ${st.last}/${c.n} richtig`:''}</span></a>`};
   if(s){app.innerHTML=shead(s,'case')+`<div class="cgrid">${list.map(card).join('')}</div>`;return scrollTo(0,0)}
@@ -998,10 +1048,15 @@ function caseList(subj){
   ${groups.map(g=>`<h2 style="margin:22px 0 10px">${esc(g.s.de)} ${h2(g.s.ar,g.s.tr)}</h2><div class="cgrid">${g.cs.map(card).join('')}</div>`).join('')}`;
   scrollTo(0,0);
 }
-let CS=null;const CX2=(id,i)=>(window.CASES_X||{})[id+'#'+i];
-function caseRun(id){
-  const c=CASES.find(x=>x.id===id);if(!c)return caseList();
-  CS={c,d:c.make(HLP),res:{}};const d=CS.d;
+let CS=null;
+async function caseRun(id){
+  if(!ACC.sub)return caseList();
+  const h0=location.hash,head=`<div class="crumb"><a href="#case">Fallstudien</a></div>`;
+  app.innerHTML=head+'<p class="hint">Fallstudie wird geladen …</p>';
+  let inst;try{inst=await caseApi({action:'get',id});if(!vInst(inst))throw {code:'invalid'}}catch(e){if(location.hash===h0)app.innerHTML=caseErr(e,head);return}
+  if(location.hash!==h0)return;
+  const c=pickMeta(inst.meta);
+  CS={c,d:{story:inst.story,arStory:inst.arStory,trStory:inst.trStory,qs:inst.qs.map(pickQ)},res:{}};const d=CS.d;
   app.innerHTML=`<div class="crumb"><a href="#case">Fallstudien</a> › ${esc(c.t)}</div><h1>${esc(c.t)}</h1>${h2(c.ar,c.tr)}
   <article class="qcard" style="margin-top:10px"><div class="hint">Fallstudie · Lies die Geschichte genau. Alle Zahlen, die du brauchst, stehen im Text.</div><div class="story">${esc(d.story)}</div></article>
   ${x2(d.arStory,d.trStory,'card')}
@@ -1010,7 +1065,7 @@ function caseRun(id){
    <div class="out"></div><div class="row"><button class="b y" type="submit">Prüfen</button><button class="b o" type="button" data-show>Lösung anzeigen</button></div></form>`
    :`<form class="card cq" data-i="${i}" style="margin-top:12px"><b>${i+1}. ${esc(x.q)}</b>
    <div class="row" style="align-items:center;margin-top:10px"><input type="text" inputmode="decimal" aria-label="Antwort ${i+1}" autocomplete="off"><b>${esc(x.u)}</b></div>
-   <div class="hout"></div><div class="out"></div><div class="row"><button class="b y" type="submit">Prüfen</button>${CX2(c.id,i)?'<button class="b o" type="button" data-hint>💡 Lösungsansatz</button>':''}<button class="b o" type="button" data-show>Lösung anzeigen</button></div></form>`).join('')}
+   <div class="hout"></div><div class="out"></div><div class="row"><button class="b y" type="submit">Prüfen</button>${x.h?'<button class="b o" type="button" data-hint>💡 Lösungsansatz</button>':''}<button class="b o" type="button" data-show>Lösung anzeigen</button></div></form>`).join('')}
   <div id="csum"></div>
   <div class="row"><button class="b" type="button" id="newcase">Gleicher Fall, neue Zahlen</button><a class="b o" href="#case">Alle Fallstudien</a></div>`;
   const done=()=>{const n=d.qs.length,k=Object.keys(CS.res).length;if(k<n)return;const r=Object.values(CS.res).filter(Boolean).length;
@@ -1023,7 +1078,7 @@ function caseRun(id){
       f.onsubmit=e=>{e.preventDefault();const sel=[...f.querySelectorAll('input:checked')].map(y=>+y.value);if(!sel.length)return;const ok=sel.length===x.c.length&&sel.every(k=>x.c.includes(k));CS.res[i]=ok;show(ok,sel);done()};
       f.querySelector('[data-show]').onclick=()=>{CS.res[i]=false;show(null);done()};
     }else{
-      const X=CX2(c.id,i);const hb=f.querySelector('[data-hint]');if(hb)hb.onclick=()=>{const el=f.querySelector('.hout');el.innerHTML=el.innerHTML?'':hintHTML(X.h)};
+      const X=x.h?{h:x.h,d:x.d}:null;const hb=f.querySelector('[data-hint]');if(hb)hb.onclick=()=>{const el=f.querySelector('.hout');el.innerHTML=el.innerHTML?'':hintHTML(X.h)};
       const show=(ok,mine)=>{f.querySelector('.hout').innerHTML='';f.querySelector('.out').innerHTML=solBox(ok,x.a,x.dec??2,x.u,x.w,x.s,x.war,x.wtr,mine,X&&X.d)};
       f.onsubmit=e=>{e.preventDefault();const n=readNum(f.querySelector('input').value);if(isNaN(n))return;const ok=near(n,x.a,x.dec??2);CS.res[i]=ok;show(ok,n);done()};
       f.querySelector('[data-show]').onclick=()=>{CS.res[i]=false;show(null);done()};
@@ -1063,12 +1118,12 @@ function route(){
   else if(h.startsWith('p-')){const [id,k]=h.slice(2).split('~');play(id,decodeURIComponent(k||''))}
   else home();
   nav();
-  app.insertAdjacentHTML('beforeend',legalBar());
+  app.insertAdjacentHTML('beforeend',legalBar());if(window.__offline)app.insertAdjacentHTML('afterbegin',offlineBar());
 }
 drawLang();
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();route()}});
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 boot();
 }
 </script>
